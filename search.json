@@ -1,0 +1,1750 @@
+[
+  {
+    "objectID": "index.html",
+    "href": "index.html",
+    "title": "Decomposition, Layering, and Relation",
+    "section": "",
+    "text": "Preface\nThis book is about a single idea: that the most powerful way to understand a complex object is not to look at it all at once, but to break it into parts, understand the layers it sits on, and map the relations that hold it together.\nDecomposition, layering, and relation are not merely analytical techniques. They are how the human mind makes sense of anything beyond its immediate grasp. When we encounter a system too large to hold in working memory — a piece of software, an organization, a natural ecosystem, a body of knowledge — we instinctively divide it. The question is whether we divide it well.\nThis volume is the fourth in a series that examines the foundations of systematic thinking. Earlier volumes explored the nature of objects and boundaries, the structure of models, and the dynamics of change. Here we turn to the internal architecture of complex things: how they are built from parts, how those parts are organized, and how they relate.\nThe book is organized into six parts. The first three parts examine three fundamental operations: decomposition (breaking an object into parts), classification (grouping parts into categories), and layering (organizing parts into levels of abstraction). The fourth part studies the relations and dependencies that connect parts. The fifth part shows how to map these structures visually. The sixth and final part provides an audit framework for evaluating whether a decomposition is working.\nEach chapter follows a consistent pattern: a core question, a detailed discussion, concrete examples, and practical guidelines. The examples draw from software architecture, information design, systems engineering, and cognitive science — but the principles are intended to be general.\nThis book is written for anyone who needs to take something complex and make it manageable: architects, engineers, designers, researchers, and thinkers of all kinds. No specialized background is assumed beyond a willingness to think structurally.\nI am grateful to the many colleagues and readers whose questions and challenges sharpened the ideas in these pages. A book about decomposition is itself decomposed from a larger body of thought, and any errors or omissions are mine alone.\nNorah Jones\nApril 2026",
+    "crumbs": [
+      "Preface"
+    ]
+  },
+  {
+    "objectID": "intro.html",
+    "href": "intro.html",
+    "title": "1  Introduction",
+    "section": "",
+    "text": "1.1 What This Book Is About\nConsider a blank sheet of paper. It is one thing — undivided, uniform, simple. Now draw a line down the middle. Immediately there are two sides, a relation between them, and a boundary that separates and connects at once. This single act — dividing a whole into parts — is the most fundamental operation of thought. Before we can analyze, we must decompose.\nEvery field does this. The biologist divides an organism into organs, tissues, cells, molecules. The software architect divides a system into modules, services, layers, components. The writer divides a text into volumes, parts, chapters, sections, paragraphs. The project manager divides work into phases, tasks, milestones. We cannot reason about complex wholes without first breaking them into manageable pieces.\nBut decomposition is not neutral. How we divide shapes what we see. Cut a system one way and you reveal its functional components; cut it another way and you reveal its data flows. A poor decomposition obscures; a good one clarifies. A decomposition that is too coarse hides important detail; one that is too fine buries the structure in fragments.\nThis is the central problem this book addresses: how to break complexity into parts without breaking it into fragments.\nThis book studies three interconnected operations:\nThese three operations form a cycle. We decompose to identify parts. We classify and layer to organize those parts. We map relations to understand how those parts interact. The result is a model of a complex object that preserves both its structure and its coherence.",
+    "crumbs": [
+      "<span class='chapter-number'>1</span>  <span class='chapter-title'>Introduction</span>"
+    ]
+  },
+  {
+    "objectID": "intro.html#what-this-book-is-about",
+    "href": "intro.html#what-this-book-is-about",
+    "title": "1  Introduction",
+    "section": "",
+    "text": "Decomposition — the act of dividing a whole into parts\nLayering — the act of organizing parts into levels of abstraction\nRelation — the act of mapping how parts connect and depend on each other",
+    "crumbs": [
+      "<span class='chapter-number'>1</span>  <span class='chapter-title'>Introduction</span>"
+    ]
+  },
+  {
+    "objectID": "intro.html#what-this-book-is-not",
+    "href": "intro.html#what-this-book-is-not",
+    "title": "1  Introduction",
+    "section": "1.2 What This Book Is Not",
+    "text": "1.2 What This Book Is Not\nThis book is not a step-by-step methodology, though it contains many practical guidelines. It is not a software design book, though software examples are abundant. It is not a philosophical treatise, though it touches on ontological questions. It is, rather, a structural primer — a study of how complex things are built and how they can be understood through their architecture.",
+    "crumbs": [
+      "<span class='chapter-number'>1</span>  <span class='chapter-title'>Introduction</span>"
+    ]
+  },
+  {
+    "objectID": "intro.html#how-to-read-this-book",
+    "href": "intro.html#how-to-read-this-book",
+    "title": "1  Introduction",
+    "section": "1.3 How to Read This Book",
+    "text": "1.3 How to Read This Book\nThe parts are designed to be read in order, but readers familiar with one area may skip ahead and refer back as needed. Each chapter ends with a set of key takeaways and practical exercises. The examples are drawn from multiple domains to illustrate that these structural patterns are general.",
+    "crumbs": [
+      "<span class='chapter-number'>1</span>  <span class='chapter-title'>Introduction</span>"
+    ]
+  },
+  {
+    "objectID": "intro.html#a-note-on-terminology",
+    "href": "intro.html#a-note-on-terminology",
+    "title": "1  Introduction",
+    "section": "1.4 A Note on Terminology",
+    "text": "1.4 A Note on Terminology\nThroughout this book, the term object refers to any entity under study — a system, a concept, a design, a text, an organization. The term component refers to any part of a decomposed object. The term model refers to a simplified representation of an object created through decomposition, layering, and relation mapping.\nLet us begin.",
+    "crumbs": [
+      "<span class='chapter-number'>1</span>  <span class='chapter-title'>Introduction</span>"
+    ]
+  },
+  {
+    "objectID": "chapter-01.html",
+    "href": "chapter-01.html",
+    "title": "2  Why Decompose?",
+    "section": "",
+    "text": "2.1 The Problem of Wholes\nEvery complex object presents a challenge: it is too large to grasp all at once. The human mind can hold only a limited number of distinct elements in working memory — roughly seven, according to Miller’s classic formulation (Miller 1956). When an object exceeds this capacity, we cannot reason about it directly. We must reduce it.\nDecomposition is the most basic form of reduction. It takes a single, unmanageable whole and replaces it with multiple, manageable parts. The whole becomes a set of components; the single problem becomes a collection of smaller problems; the monolithic task becomes a sequence of subtasks.",
+    "crumbs": [
+      "Part I — Decomposition",
+      "<span class='chapter-number'>2</span>  <span class='chapter-title'>Why Decompose?</span>"
+    ]
+  },
+  {
+    "objectID": "chapter-01.html#why-we-decompose",
+    "href": "chapter-01.html#why-we-decompose",
+    "title": "2  Why Decompose?",
+    "section": "2.2 Why We Decompose",
+    "text": "2.2 Why We Decompose\nThere are four fundamental reasons to decompose:\n\n2.2.1 1. Cognitive Accessibility\nAn object that cannot be held in mind cannot be understood, analyzed, or modified. Decomposition brings an object within the reach of human cognition by reducing the amount of information that must be considered at one time.\nConsider a software system consisting of one million lines of code. No human can read one million lines and understand the system. But a developer can understand a module of five thousand lines, and within that module, a function of fifty lines. Decomposition makes the system cognitively accessible by creating nested levels of detail, each level small enough to grasp.\n\n\n2.2.2 2. Parallel Work\nWhen an object is decomposed into independent parts, those parts can be worked on simultaneously. A team of ten architects can design ten components at once — but only if the decomposition correctly identifies independent units. This is the principle behind modular design in engineering, parallel processing in computing, and division of labor in organizations.\n\n\n2.2.3 3. Error Isolation\nIn a decomposed system, faults can be contained. A bug in one module does not crash the entire application. A failure in one department does not shut down the entire organization. Decomposition creates boundaries that limit the propagation of errors, making systems more robust and easier to debug.\n\n\n2.2.4 4. Reuse and Substitution\nWhen components are well-defined, they can be reused in different contexts or replaced without affecting the rest of the system. A database module can be swapped from PostgreSQL to MySQL if the decomposition has properly isolated the database interface. This substitutability is the foundation of component-based engineering.",
+    "crumbs": [
+      "Part I — Decomposition",
+      "<span class='chapter-number'>2</span>  <span class='chapter-title'>Why Decompose?</span>"
+    ]
+  },
+  {
+    "objectID": "chapter-01.html#the-cost-of-decomposition",
+    "href": "chapter-01.html#the-cost-of-decomposition",
+    "title": "2  Why Decompose?",
+    "section": "2.3 The Cost of Decomposition",
+    "text": "2.3 The Cost of Decomposition\nDecomposition is not free. Every division creates a boundary, and every boundary introduces coordination cost. The parts must be integrated. Interfaces must be defined. Dependencies must be managed. The benefits of decomposition must be weighed against these costs.\nThe key insight is that decomposition has diminishing returns. The first few divisions — splitting a monolith into a handful of modules — usually produce large gains in understandability and maintainability. Further subdivision produces smaller gains, and eventually negative returns, as the cost of managing the parts exceeds the benefit of having smaller pieces.",
+    "crumbs": [
+      "Part I — Decomposition",
+      "<span class='chapter-number'>2</span>  <span class='chapter-title'>Why Decompose?</span>"
+    ]
+  },
+  {
+    "objectID": "chapter-01.html#when-decomposition-is-necessary",
+    "href": "chapter-01.html#when-decomposition-is-necessary",
+    "title": "2  Why Decompose?",
+    "section": "2.4 When Decomposition Is Necessary",
+    "text": "2.4 When Decomposition Is Necessary\nDecomposition is not always needed. For simple objects — a single function, a short document, a small team — the cost of decomposition exceeds the benefit. The rule of thumb is: decompose when the cost of understanding the whole exceeds the cost of managing the parts.\nThis threshold varies by context. A surgeon decomposes a procedure into steps not because the procedure is technically too large, but because the cost of error is high and each step must be verified. A novelist decomposes a book into chapters not because a novel exceeds cognitive capacity, but because the reader needs resting points.",
+    "crumbs": [
+      "Part I — Decomposition",
+      "<span class='chapter-number'>2</span>  <span class='chapter-title'>Why Decompose?</span>"
+    ]
+  },
+  {
+    "objectID": "chapter-01.html#summary",
+    "href": "chapter-01.html#summary",
+    "title": "2  Why Decompose?",
+    "section": "2.5 Summary",
+    "text": "2.5 Summary\nDecomposition transforms the unmanageable into the manageable. It makes complexity accessible, enables parallel work, isolates errors, and supports reuse. But it carries costs — coordination, interface definition, dependency management — that must be justified by the benefits. The art of decomposition lies not in dividing, but in dividing well.",
+    "crumbs": [
+      "Part I — Decomposition",
+      "<span class='chapter-number'>2</span>  <span class='chapter-title'>Why Decompose?</span>"
+    ]
+  },
+  {
+    "objectID": "chapter-01.html#key-takeaways",
+    "href": "chapter-01.html#key-takeaways",
+    "title": "2  Why Decompose?",
+    "section": "2.6 Key Takeaways",
+    "text": "2.6 Key Takeaways\n\nDecomposition is a cognitive necessity for objects that exceed working memory.\nThe four benefits of decomposition are accessibility, parallelism, isolation, and reusability.\nEvery decomposition introduces coordination costs that must be justified.\nDecompose only when the cost of understanding the whole exceeds the cost of managing the parts.",
+    "crumbs": [
+      "Part I — Decomposition",
+      "<span class='chapter-number'>2</span>  <span class='chapter-title'>Why Decompose?</span>"
+    ]
+  },
+  {
+    "objectID": "chapter-01.html#exercises",
+    "href": "chapter-01.html#exercises",
+    "title": "2  Why Decompose?",
+    "section": "2.7 Exercises",
+    "text": "2.7 Exercises\n\nIdentify a complex object in your work (a system, a document, a process). How is it currently decomposed? What are the parts?\nFor the same object, imagine a different decomposition. What would change?\nFind an example where decomposition has been over-applied — where the parts have become so numerous that the whole is harder to understand, not easier.\n\n\n\n\n\nMiller, George A. 1956. “The Magical Number Seven, Plus or Minus Two: Some Limits on Our Capacity for Processing Information.” Psychological Review 63 (2): 81–97. https://doi.org/10.1037/h0043158.",
+    "crumbs": [
+      "Part I — Decomposition",
+      "<span class='chapter-number'>2</span>  <span class='chapter-title'>Why Decompose?</span>"
+    ]
+  },
+  {
+    "objectID": "chapter-02.html",
+    "href": "chapter-02.html",
+    "title": "3  Good Decomposition",
+    "section": "",
+    "text": "3.1 The Anatomy of a Good Decomposition\nNot all decompositions are equal. A good decomposition reveals the natural structure of an object. A bad decomposition imposes an artificial structure that obscures it. The difference is the difference between a dissection that reveals the anatomy and a butchery that destroys it.\nA good decomposition has four properties:",
+    "crumbs": [
+      "Part I — Decomposition",
+      "<span class='chapter-number'>3</span>  <span class='chapter-title'>Good Decomposition</span>"
+    ]
+  },
+  {
+    "objectID": "chapter-02.html#the-anatomy-of-a-good-decomposition",
+    "href": "chapter-02.html#the-anatomy-of-a-good-decomposition",
+    "title": "3  Good Decomposition",
+    "section": "",
+    "text": "3.1.1 1. Cohesion\nEach component should be internally cohesive — its elements should belong together. A module in a software system should contain functions that serve a common purpose. A chapter in a book should cover a single topic. A phase in a project plan should produce a coherent outcome.\nCohesion is measured by the strength of the relationships within a component. High cohesion means the elements inside a component are strongly related to each other. Low cohesion means the component is a collection of unrelated elements — a “grab bag” that belongs to no natural category.\n\n\n3.1.2 2. Separation of Concerns\nEach component should address a distinct concern. There should be minimal overlap between the responsibilities of different components. If two components both handle the same concern, the decomposition is redundant. If one component handles multiple unrelated concerns, the decomposition is tangled.\nSeparation of concerns is the principle that a complex system should be divided into parts that are distinct in purpose, each responsible for one aspect of the system’s behavior.\n\n\n3.1.3 3. Information Hiding\nEach component should hide its internal details behind a well-defined interface. Other components should not need to know how a component works internally — only what it does and how to interact with it.\nInformation hiding is the principle behind encapsulation in software design. It allows components to change internally without affecting each other, as long as the interfaces remain stable.\n\n\n3.1.4 4. Balanced Size\nThe components of a decomposition should be roughly balanced in size and complexity. A decomposition that produces one enormous component and dozens of tiny ones has not really decomposed the large component.\nBalance does not mean uniformity — some components are naturally larger than others. But extreme imbalance is a warning sign that the decomposition has not been applied evenly.",
+    "crumbs": [
+      "Part I — Decomposition",
+      "<span class='chapter-number'>3</span>  <span class='chapter-title'>Good Decomposition</span>"
+    ]
+  },
+  {
+    "objectID": "chapter-02.html#finding-the-natural-structure",
+    "href": "chapter-02.html#finding-the-natural-structure",
+    "title": "3  Good Decomposition",
+    "section": "3.2 Finding the Natural Structure",
+    "text": "3.2 Finding the Natural Structure\nThe art of decomposition is finding the structure that already exists in the object rather than imposing one from outside. This requires understanding the object’s:\n\nFunctional boundaries — where one function ends and another begins\nTemporal boundaries — where one phase or stage gives way to the next\nPhysical boundaries — where one physical unit separates from another\nConceptual boundaries — where one idea or category ends and another begins\n\nIn practice, the natural structure is revealed by examining the object’s own behavior. Where does it change? Where does it connect? Where does it break? The boundaries of a good decomposition correspond to the object’s own fault lines.",
+    "crumbs": [
+      "Part I — Decomposition",
+      "<span class='chapter-number'>3</span>  <span class='chapter-title'>Good Decomposition</span>"
+    ]
+  },
+  {
+    "objectID": "chapter-02.html#example-decomposing-a-web-application",
+    "href": "chapter-02.html#example-decomposing-a-web-application",
+    "title": "3  Good Decomposition",
+    "section": "3.3 Example: Decomposing a Web Application",
+    "text": "3.3 Example: Decomposing a Web Application\nConsider a typical web application. A poor decomposition might divide it by page:\n\nLogin page\nDashboard page\nSettings page\nProfile page\n\nThis decomposition is poor because it mixes concerns: each page contains HTML, CSS, business logic, and data access. Changes to the authentication system must be made on every page.\nA better decomposition divides by layer:\n\nPresentation layer (UI components)\nBusiness logic layer (domain services)\nData access layer (repositories)\nInfrastructure layer (database, network)\n\nEach layer has a single concern. The layers communicate through well-defined interfaces. A change to the data access layer does not affect the presentation layer as long as the interface is preserved.\nAn even better decomposition divides by feature within each layer:\n\nAuthentication module (login, logout, session)\n\nPresentation: login page, logout button\nLogic: authentication service\nData: user repository\n\nDashboard module\n\nPresentation: dashboard page, widgets\nLogic: dashboard service\nData: dashboard repository\n\n\nThis decomposition combines the strengths of both approaches: it separates concerns by layer while maintaining cohesion by feature.",
+    "crumbs": [
+      "Part I — Decomposition",
+      "<span class='chapter-number'>3</span>  <span class='chapter-title'>Good Decomposition</span>"
+    ]
+  },
+  {
+    "objectID": "chapter-02.html#when-decomposition-fails",
+    "href": "chapter-02.html#when-decomposition-fails",
+    "title": "3  Good Decomposition",
+    "section": "3.4 When Decomposition Fails",
+    "text": "3.4 When Decomposition Fails\nA decomposition fails when it:\n\nCreates leaky abstractions — components whose interfaces reveal internal details\nProduces circular dependencies — component A depends on B, B depends on C, C depends on A\nMultiplies interfaces — so many connections between components that the component boundaries become meaningless\nViolates the object’s natural structure — forcing the object into a mold that does not fit",
+    "crumbs": [
+      "Part I — Decomposition",
+      "<span class='chapter-number'>3</span>  <span class='chapter-title'>Good Decomposition</span>"
+    ]
+  },
+  {
+    "objectID": "chapter-02.html#summary",
+    "href": "chapter-02.html#summary",
+    "title": "3  Good Decomposition",
+    "section": "3.5 Summary",
+    "text": "3.5 Summary\nGood decomposition follows the natural structure of the object. It produces components that are cohesive, separated by concern, information-hiding, and balanced in size. It reveals rather than obscures. It makes the object easier to understand, not harder.",
+    "crumbs": [
+      "Part I — Decomposition",
+      "<span class='chapter-number'>3</span>  <span class='chapter-title'>Good Decomposition</span>"
+    ]
+  },
+  {
+    "objectID": "chapter-02.html#key-takeaways",
+    "href": "chapter-02.html#key-takeaways",
+    "title": "3  Good Decomposition",
+    "section": "3.6 Key Takeaways",
+    "text": "3.6 Key Takeaways\n\nFour properties define a good decomposition: cohesion, separation of concerns, information hiding, and balanced size.\nGood decomposition follows the object’s natural boundaries.\nExamples from web architecture show that multiple valid decompositions exist, but some are clearly better than others.\nA decomposition fails when it creates leaky abstractions, circular dependencies, or excessive interfaces.",
+    "crumbs": [
+      "Part I — Decomposition",
+      "<span class='chapter-number'>3</span>  <span class='chapter-title'>Good Decomposition</span>"
+    ]
+  },
+  {
+    "objectID": "chapter-02.html#exercises",
+    "href": "chapter-02.html#exercises",
+    "title": "3  Good Decomposition",
+    "section": "3.7 Exercises",
+    "text": "3.7 Exercises\n\nTake a system you know well. Evaluate its decomposition against the four properties: cohesion, separation, hiding, balance.\nIdentify one “leaky abstraction” in a system you use. What internal detail leaks through its interface? How would you fix it?\nFind an example of circular dependency in a real or hypothetical system. Why is it problematic?",
+    "crumbs": [
+      "Part I — Decomposition",
+      "<span class='chapter-number'>3</span>  <span class='chapter-title'>Good Decomposition</span>"
+    ]
+  },
+  {
+    "objectID": "chapter-03.html",
+    "href": "chapter-03.html",
+    "title": "4  Over-Decomposition and Fragmentation",
+    "section": "",
+    "text": "4.1 The Fragmentation Trap\nIf decomposition is good, is more decomposition better? Intuitively, it seems so: finer granularity should give us more precision, more flexibility, more control. But there is a point beyond which further decomposition destroys the value of the decomposition itself. This is the fragmentation trap.\nFragmentation occurs when an object is divided into so many parts that the parts themselves become unmanageable. The whole is lost. The connections between parts overwhelm the parts themselves. The cost of integration exceeds the cost of comprehension.",
+    "crumbs": [
+      "Part I — Decomposition",
+      "<span class='chapter-number'>4</span>  <span class='chapter-title'>Over-Decomposition and Fragmentation</span>"
+    ]
+  },
+  {
+    "objectID": "chapter-03.html#signs-of-over-decomposition",
+    "href": "chapter-03.html#signs-of-over-decomposition",
+    "title": "4  Over-Decomposition and Fragmentation",
+    "section": "4.2 Signs of Over-Decomposition",
+    "text": "4.2 Signs of Over-Decomposition\nHow do you know when you have fragmented an object? Look for these warning signs:\n\n4.2.1 1. The Map Becomes Larger Than the Territory\nWhen the documentation of the decomposition — the list of components, their interfaces, and their dependencies — is larger and more complex than the original undivided object, the decomposition has failed its purpose. The cure has become worse than the disease.\n\n\n4.2.2 2. Interfaces Outnumber Implementations\nIn a well-decomposed system, each component has a small number of well-defined connections to other components. When the number of interfaces and dependencies exceeds the number of components, the decomposition has created more coordination overhead than it has saved in complexity reduction.\n\n\n4.2.3 3. Atomic Obsolescence\nWhen components become so fine-grained that they cannot exist independently — each tiny component depends on a web of other tiny components to do anything useful — the decomposition has reached the point of diminishing returns. Microservices architectures sometimes exhibit this problem when services are split too finely.\n\n\n4.2.4 4. The Herding Problem\nWhen modifying any behavior requires changes to dozens of components, the decomposition has become a hindrance rather than a help. Good decomposition isolates change. Over-decomposition distributes change across many components.",
+    "crumbs": [
+      "Part I — Decomposition",
+      "<span class='chapter-number'>4</span>  <span class='chapter-title'>Over-Decomposition and Fragmentation</span>"
+    ]
+  },
+  {
+    "objectID": "chapter-03.html#why-over-decomposition-happens",
+    "href": "chapter-03.html#why-over-decomposition-happens",
+    "title": "4  Over-Decomposition and Fragmentation",
+    "section": "4.3 Why Over-Decomposition Happens",
+    "text": "4.3 Why Over-Decomposition Happens\nOver-decomposition does not happen accidentally. It is driven by recognizable forces:\nThe purity reflex. The desire for a “pure” decomposition — one where every component has exactly one responsibility — can drive architects to split components that, in practice, are better kept together. A function that does two closely related things may be better left undivided than split into two functions that are always used together.\nThe anticipation trap. Decomposing for future needs that never materialize. The assumption that “we might need to swap this component someday” leads to boundaries that serve no current purpose but add complexity.\nThe organizational mirror. Conway’s Law states that organizations design systems that mirror their communication structures (Conway 1968). When a team is reorganized into smaller groups, the system tends to be decomposed into smaller components, regardless of whether the system benefits from further decomposition.",
+    "crumbs": [
+      "Part I — Decomposition",
+      "<span class='chapter-number'>4</span>  <span class='chapter-title'>Over-Decomposition and Fragmentation</span>"
+    ]
+  },
+  {
+    "objectID": "chapter-03.html#the-cost-of-fragmentation",
+    "href": "chapter-03.html#the-cost-of-fragmentation",
+    "title": "4  Over-Decomposition and Fragmentation",
+    "section": "4.4 The Cost of Fragmentation",
+    "text": "4.4 The Cost of Fragmentation\nFragmentation exacts real costs:\n\nCognitive cost. The human mind must keep track of more components, more interfaces, more relationships.\nPerformance cost. In software systems, communication between components is slower than communication within components.\nCoordination cost. Changes that cross component boundaries require coordination between component owners.\nIntegration cost. The effort to assemble parts into a working whole increases with the number of parts.",
+    "crumbs": [
+      "Part I — Decomposition",
+      "<span class='chapter-number'>4</span>  <span class='chapter-title'>Over-Decomposition and Fragmentation</span>"
+    ]
+  },
+  {
+    "objectID": "chapter-03.html#the-right-level-of-granularity",
+    "href": "chapter-03.html#the-right-level-of-granularity",
+    "title": "4  Over-Decomposition and Fragmentation",
+    "section": "4.5 The Right Level of Granularity",
+    "text": "4.5 The Right Level of Granularity\nHow fine should a decomposition be? The answer is contextual, but there are guidelines:\n\nDecompose until the components are understandable, then stop. If a component fits in your head, it is small enough.\nDecompose until the cost of splitting another component exceeds the benefit. This is the economic optimum.\nDecompose to match the natural boundaries of the object, not the convenience of the decomposer.",
+    "crumbs": [
+      "Part I — Decomposition",
+      "<span class='chapter-number'>4</span>  <span class='chapter-title'>Over-Decomposition and Fragmentation</span>"
+    ]
+  },
+  {
+    "objectID": "chapter-03.html#summary",
+    "href": "chapter-03.html#summary",
+    "title": "4  Over-Decomposition and Fragmentation",
+    "section": "4.6 Summary",
+    "text": "4.6 Summary\nOver-decomposition leads to fragmentation. Fragmentation destroys the coherence that decomposition is meant to preserve. The signs are clear: the map larger than the territory, interfaces outnumbering implementations, atomic obsolescence, and the herding problem. The antidote is restraint: decompose only as far as necessary, and always with the whole in view.",
+    "crumbs": [
+      "Part I — Decomposition",
+      "<span class='chapter-number'>4</span>  <span class='chapter-title'>Over-Decomposition and Fragmentation</span>"
+    ]
+  },
+  {
+    "objectID": "chapter-03.html#key-takeaways",
+    "href": "chapter-03.html#key-takeaways",
+    "title": "4  Over-Decomposition and Fragmentation",
+    "section": "4.7 Key Takeaways",
+    "text": "4.7 Key Takeaways\n\nMore decomposition is not always better; beyond a point, it destroys value.\nSigns of fragmentation include: excessive interfaces, atomic obsolescence, and the herding problem.\nOver-decomposition is driven by the purity reflex, the anticipation trap, and organizational structures.\nThe right level of granularity is the smallest number of components that makes each component understandable.",
+    "crumbs": [
+      "Part I — Decomposition",
+      "<span class='chapter-number'>4</span>  <span class='chapter-title'>Over-Decomposition and Fragmentation</span>"
+    ]
+  },
+  {
+    "objectID": "chapter-03.html#exercises",
+    "href": "chapter-03.html#exercises",
+    "title": "4  Over-Decomposition and Fragmentation",
+    "section": "4.8 Exercises",
+    "text": "4.8 Exercises\n\nFind a system that has been over-decomposed. What are the symptoms? What would you reunite?\nApply the “map larger than territory” test to a system you work with. Is the documentation simpler or more complex than the system itself?\nConsider a component you have thought about splitting. What would be the cost of not splitting it? What would be the cost of splitting it? Which is larger?\n\n\n\n\n\nConway, Melvin E. 1968. “How Do Committees Invent?” Datamation 14 (4): 28–31.",
+    "crumbs": [
+      "Part I — Decomposition",
+      "<span class='chapter-number'>4</span>  <span class='chapter-title'>Over-Decomposition and Fragmentation</span>"
+    ]
+  },
+  {
+    "objectID": "chapter-04.html",
+    "href": "chapter-04.html",
+    "title": "5  Classification",
+    "section": "",
+    "text": "5.1 The Need for Categories\nDecomposition produces parts. Parts produce variety. When the number of parts grows large, we need a way to group similar parts together. This is the role of classification.\nClassification is the act of grouping elements into categories based on shared characteristics. It is the second fundamental operation in our trilogy: after we decompose a whole into parts, we classify those parts into groups that make sense together.\nCategories reduce cognitive load. Instead of reasoning about two hundred individual components, we reason about five categories of components. Instead of remembering the details of each component, we remember the characteristics of the category and infer the details.",
+    "crumbs": [
+      "Part II — Classification and Categories",
+      "<span class='chapter-number'>5</span>  <span class='chapter-title'>Classification</span>"
+    ]
+  },
+  {
+    "objectID": "chapter-04.html#principles-of-good-classification",
+    "href": "chapter-04.html#principles-of-good-classification",
+    "title": "5  Classification",
+    "section": "5.2 Principles of Good Classification",
+    "text": "5.2 Principles of Good Classification\n\n5.2.1 1. Mutual Exclusivity\nA good classification assigns each element to exactly one category. The categories do not overlap. If a component could reasonably belong to two categories, the categories are not well-defined.\nMutual exclusivity is difficult to achieve in practice. Many real-world objects straddle boundaries. A software library might be both a “data processing” and a “networking” component. In such cases, the classification needs to be refined — either by redefining the categories or by accepting a small amount of overlap.\n\n\n5.2.2 2. Exhaustiveness\nA good classification covers all elements. There are no orphans — components that do not belong to any category. If the classification introduces an “other” category, it is a sign that the categories have not been well-chosen.\n\n\n5.2.3 3. Consistent Basis\nA good classification uses a single consistent criterion for assigning elements to categories. If some categories are based on function, others on size, and others on location, the classification is not coherent. The user cannot predict where a new element will belong.\n\n\n5.2.4 4. Useful Granularity\nCategories should be broad enough to provide meaningful grouping, but narrow enough to provide meaningful distinction. Too few categories collapse important differences; too many categories defeat the purpose of classification.",
+    "crumbs": [
+      "Part II — Classification and Categories",
+      "<span class='chapter-number'>5</span>  <span class='chapter-title'>Classification</span>"
+    ]
+  },
+  {
+    "objectID": "chapter-04.html#classification-schemes",
+    "href": "chapter-04.html#classification-schemes",
+    "title": "5  Classification",
+    "section": "5.3 Classification Schemes",
+    "text": "5.3 Classification Schemes\nDifferent contexts call for different classification schemes:\n\nHierarchical classification — categories arranged in a tree, with subcategories at each level (e.g., Linnaean taxonomy). This is the most common scheme for complex domains.\nFaceted classification — elements are categorized along multiple independent dimensions (e.g., a product categorized by color, size, and price range). This is more flexible than hierarchical classification.\nFlat classification — a simple list of categories with no hierarchy or facets. Suitable for small sets of elements.",
+    "crumbs": [
+      "Part II — Classification and Categories",
+      "<span class='chapter-number'>5</span>  <span class='chapter-title'>Classification</span>"
+    ]
+  },
+  {
+    "objectID": "chapter-04.html#example-classifying-software-components",
+    "href": "chapter-04.html#example-classifying-software-components",
+    "title": "5  Classification",
+    "section": "5.4 Example: Classifying Software Components",
+    "text": "5.4 Example: Classifying Software Components\nConsider a decomposed software system with the following components:\n\nUser authentication\nPayment processing\nEmail notification\nOrder management\nInventory tracking\nReport generation\nSearch indexing\nAPI gateway\n\nA functional classification might group them as:\n\nCore business: Order management, Inventory tracking, Payment processing\nCommunication: Email notification, API gateway\nAnalytics: Report generation, Search indexing\nInfrastructure: User authentication\n\nThis classification is consistent (all categories based on function), but is it exhaustive? Where does “user authentication” belong if it is used by all other components? Perhaps a better classification would distinguish between:\n\nDomain services: Order management, Inventory tracking\nSupporting services: Payment processing, Email notification, Search indexing\nCross-cutting concerns: User authentication, API gateway\nAnalytics: Report generation\n\nThe choice of classification scheme depends on what question we are trying to answer. For deployment planning, classification by “criticality” (essential vs. optional) might be more useful. For team assignment, classification by “ownership” might be more appropriate.",
+    "crumbs": [
+      "Part II — Classification and Categories",
+      "<span class='chapter-number'>5</span>  <span class='chapter-title'>Classification</span>"
+    ]
+  },
+  {
+    "objectID": "chapter-04.html#the-relationship-between-decomposition-and-classification",
+    "href": "chapter-04.html#the-relationship-between-decomposition-and-classification",
+    "title": "5  Classification",
+    "section": "5.5 The Relationship Between Decomposition and Classification",
+    "text": "5.5 The Relationship Between Decomposition and Classification\nDecomposition and classification are complementary operations. Decomposition divides a whole into parts. Classification groups parts into categories. Decomposition creates granularity; classification restores manageability.\nThe two operations form a cycle: decompose → classify → identify gaps → re-decompose → re-classify. Each cycle improves both the decomposition and the classification.",
+    "crumbs": [
+      "Part II — Classification and Categories",
+      "<span class='chapter-number'>5</span>  <span class='chapter-title'>Classification</span>"
+    ]
+  },
+  {
+    "objectID": "chapter-04.html#summary",
+    "href": "chapter-04.html#summary",
+    "title": "5  Classification",
+    "section": "5.6 Summary",
+    "text": "5.6 Summary\nClassification organizes the parts produced by decomposition into meaningful groups. Good classification is mutually exclusive, exhaustive, consistent in basis, and usefully granular. Different schemes serve different purposes. Classification and decomposition work together as a cycle of analysis and organization.",
+    "crumbs": [
+      "Part II — Classification and Categories",
+      "<span class='chapter-number'>5</span>  <span class='chapter-title'>Classification</span>"
+    ]
+  },
+  {
+    "objectID": "chapter-04.html#key-takeaways",
+    "href": "chapter-04.html#key-takeaways",
+    "title": "5  Classification",
+    "section": "5.7 Key Takeaways",
+    "text": "5.7 Key Takeaways\n\nClassification groups decomposed parts into categories to reduce cognitive load.\nFour principles: mutual exclusivity, exhaustiveness, consistent basis, useful granularity.\nHierarchical, faceted, and flat schemes serve different needs.\nDecomposition and classification form a complementary cycle.",
+    "crumbs": [
+      "Part II — Classification and Categories",
+      "<span class='chapter-number'>5</span>  <span class='chapter-title'>Classification</span>"
+    ]
+  },
+  {
+    "objectID": "chapter-04.html#exercises",
+    "href": "chapter-04.html#exercises",
+    "title": "5  Classification",
+    "section": "5.8 Exercises",
+    "text": "5.8 Exercises\n\nClassify the components of a system you know. What criterion did you use? Would a different criterion produce a more useful classification?\nFind an example of overlapping categories. Why do they overlap? How would you refine them?\nApply faceted classification to a set of objects. What are the dimensions? How many categories does each dimension have?",
+    "crumbs": [
+      "Part II — Classification and Categories",
+      "<span class='chapter-number'>5</span>  <span class='chapter-title'>Classification</span>"
+    ]
+  },
+  {
+    "objectID": "chapter-05.html",
+    "href": "chapter-05.html",
+    "title": "6  Category Boundaries",
+    "section": "",
+    "text": "6.1 Where One Category Ends and Another Begins\nOnce we have defined categories, we must define their boundaries. A category boundary is the line that separates “inside” from “outside” — the criterion that determines whether an element belongs to this category or that one.\nBoundaries are the most critical and the most fragile part of any classification. A boundary that is too wide admits elements that do not belong. A boundary that is too narrow excludes elements that should be included. A boundary that is vaguely defined makes classification ambiguous.",
+    "crumbs": [
+      "Part II — Classification and Categories",
+      "<span class='chapter-number'>6</span>  <span class='chapter-title'>Category Boundaries</span>"
+    ]
+  },
+  {
+    "objectID": "chapter-05.html#the-hard-part-edge-cases",
+    "href": "chapter-05.html#the-hard-part-edge-cases",
+    "title": "6  Category Boundaries",
+    "section": "6.2 The Hard Part: Edge Cases",
+    "text": "6.2 The Hard Part: Edge Cases\nEvery classification has edge cases — elements that sit on or near the boundary between categories. These elements test the classification. A good classification makes clear, principled decisions about edge cases. A poor classification ignores them, leaving classification to guesswork.\nEdge cases arise for several reasons:\n\nGradation. The characteristic that distinguishes categories is a continuum rather than a binary distinction. “Large” and “small” shade into each other.\nMultiple membership. An element has characteristics that qualify it for two different categories.\nEvolving objects. An element changes over time and crosses a boundary.\nContext dependence. An element’s category depends on context that may not be available at classification time.",
+    "crumbs": [
+      "Part II — Classification and Categories",
+      "<span class='chapter-number'>6</span>  <span class='chapter-title'>Category Boundaries</span>"
+    ]
+  },
+  {
+    "objectID": "chapter-05.html#defining-boundaries-explicitly",
+    "href": "chapter-05.html#defining-boundaries-explicitly",
+    "title": "6  Category Boundaries",
+    "section": "6.3 Defining Boundaries Explicitly",
+    "text": "6.3 Defining Boundaries Explicitly\nVague boundaries are the enemy of good classification. Every category boundary should be defined by:\n\nA clear criterion — what characteristic determines membership?\nA decision rule — how is the criterion applied to a specific element?\nAn edge-case policy — what happens when the criterion is ambiguous?\n\nFor example, consider a classification of software bugs by severity:\n\nCritical: System crash, data loss, security breach\nMajor: Feature completely broken, no workaround\nMinor: Feature partially broken, workaround exists\nTrivial: Cosmetic issue, no functional impact\n\nThe boundaries here are defined by concrete conditions (data loss, no workaround). But edge cases still exist: is a security vulnerability that requires physical access to exploit “critical” or “major”? The classification needs an explicit policy for such cases.",
+    "crumbs": [
+      "Part II — Classification and Categories",
+      "<span class='chapter-number'>6</span>  <span class='chapter-title'>Category Boundaries</span>"
+    ]
+  },
+  {
+    "objectID": "chapter-05.html#boundary-drift",
+    "href": "chapter-05.html#boundary-drift",
+    "title": "6  Category Boundaries",
+    "section": "6.4 Boundary Drift",
+    "text": "6.4 Boundary Drift\nCategories are not static. As the domain evolves, elements change, and the boundaries that once worked may no longer be appropriate. Boundary drift occurs when categories are used beyond their original design scope.\nPreventing boundary drift requires periodic review:\n\nAre there orphan elements that do not fit any category?\nAre there elements that could reasonably be placed in two categories?\nDoes the classification still serve its original purpose?",
+    "crumbs": [
+      "Part II — Classification and Categories",
+      "<span class='chapter-number'>6</span>  <span class='chapter-title'>Category Boundaries</span>"
+    ]
+  },
+  {
+    "objectID": "chapter-05.html#summary",
+    "href": "chapter-05.html#summary",
+    "title": "6  Category Boundaries",
+    "section": "6.5 Summary",
+    "text": "6.5 Summary\nCategory boundaries determine what belongs and what does not. Explicit boundaries with clear criteria, decision rules, and edge-case policies make classifications robust. Edge cases are not exceptions to be ignored but design challenges to be addressed. Regular review prevents boundary drift.",
+    "crumbs": [
+      "Part II — Classification and Categories",
+      "<span class='chapter-number'>6</span>  <span class='chapter-title'>Category Boundaries</span>"
+    ]
+  },
+  {
+    "objectID": "chapter-05.html#key-takeaways",
+    "href": "chapter-05.html#key-takeaways",
+    "title": "6  Category Boundaries",
+    "section": "6.6 Key Takeaways",
+    "text": "6.6 Key Takeaways\n\nCategory boundaries must be explicit, with clear criteria and decision rules.\nEdge cases are inevitable; they require principled policies, not ad hoc decisions.\nGradation, multiple membership, evolution, and context dependence create edge cases.\nCategories drift over time; periodic review is necessary.",
+    "crumbs": [
+      "Part II — Classification and Categories",
+      "<span class='chapter-number'>6</span>  <span class='chapter-title'>Category Boundaries</span>"
+    ]
+  },
+  {
+    "objectID": "chapter-05.html#exercises",
+    "href": "chapter-05.html#exercises",
+    "title": "6  Category Boundaries",
+    "section": "6.7 Exercises",
+    "text": "6.7 Exercises\n\nIdentify a classification you use regularly. Define its boundaries explicitly. Where are the edge cases?\nTake a classification with edge cases. Design an explicit policy for handling them.\nReview a classification that has been in use for a year or more. Has boundary drift occurred? How would you correct it?",
+    "crumbs": [
+      "Part II — Classification and Categories",
+      "<span class='chapter-number'>6</span>  <span class='chapter-title'>Category Boundaries</span>"
+    ]
+  },
+  {
+    "objectID": "chapter-06.html",
+    "href": "chapter-06.html",
+    "title": "7  Category Failure",
+    "section": "",
+    "text": "7.1 When Classification Goes Wrong\nA bad classification is worse than no classification. A system with no categories is simply unorganized; a system with bad categories is actively misleading. It places elements where they do not belong, suggests relationships that do not exist, and obscures the structure of the domain.\nSeven common modes of category failure:",
+    "crumbs": [
+      "Part II — Classification and Categories",
+      "<span class='chapter-number'>7</span>  <span class='chapter-title'>Category Failure</span>"
+    ]
+  },
+  {
+    "objectID": "chapter-06.html#when-classification-goes-wrong",
+    "href": "chapter-06.html#when-classification-goes-wrong",
+    "title": "7  Category Failure",
+    "section": "",
+    "text": "7.1.1 1. Overlapping Categories\nWhen categories are not mutually exclusive, elements can be placed in multiple categories. This creates confusion: which category should the user look in? The classification loses its power to direct attention.\nExample: A content management system with categories “Technology”, “Software”, and “Programming”. An article about Python could go in any of the three. The user must guess.\n\n\n7.1.2 2. Incomplete Coverage\nWhen categories do not cover all elements, orphans accumulate. The “Miscellaneous” or “Other” category grows until it contains most of the elements, defeating the purpose of classification.\nExample: A bug tracker with categories “UI Bug”, “Performance Issue”, “Security Issue”. A bug that causes incorrect calculations has no home — it goes into “Other” and is never found again.\n\n\n7.1.3 3. Inconsistent Basis\nWhen categories are defined by different criteria at the same level, the classification is incoherent. The user cannot predict where something belongs.\nExample: A library classification with categories “Fiction”, “Non-Fiction”, “Large Print”, and “Reference”. The first two are based on content type, the third on format, the fourth on usage. A large-print reference book on fiction — where does it go?\n\n\n7.1.4 4. False Precision\nWhen categories create distinctions that do not correspond to real differences in the domain, the classification adds complexity without value.\nExample: A project management system that distinguishes between “Task”, “Subtask”, “Activity”, “Action Item”, and “To-Do” when all five refer to essentially the same thing.\n\n\n7.1.5 5. Obsolete Categories\nWhen categories reflect past structures that no longer exist, the classification becomes a museum of outdated concepts.\nExample: A code repository organized by programming paradigm with categories “Procedural”, “Object-Oriented”, “Functional” — but modern code uses all three paradigms simultaneously.\n\n\n7.1.6 6. Politically Motivated Categories\nWhen categories are designed to serve organizational politics rather than the structure of the domain, they distort rather than clarify.\nExample: A company renames “Customer Support” to “Customer Success” and creates a separate “Technical Support” category to redistribute headcount, even though the work is identical.\n\n\n7.1.7 7. Category Proliferation\nWhen new categories are added for every new element, the classification grows without bound. The number of categories approaches the number of elements, and the classification provides no compression.",
+    "crumbs": [
+      "Part II — Classification and Categories",
+      "<span class='chapter-number'>7</span>  <span class='chapter-title'>Category Failure</span>"
+    ]
+  },
+  {
+    "objectID": "chapter-06.html#diagnosing-category-failure",
+    "href": "chapter-06.html#diagnosing-category-failure",
+    "title": "7  Category Failure",
+    "section": "7.2 Diagnosing Category Failure",
+    "text": "7.2 Diagnosing Category Failure\nAsk these questions to diagnose a failing classification:\n\nIs there an “Other” or “Miscellaneous” category? How large is it?\nCan a user confidently predict where a new element will be classified?\nDo users disagree about where elements belong?\nHas the classification been changed recently? Were the changes reactive or principled?\nDoes the classification make the domain easier or harder to understand?",
+    "crumbs": [
+      "Part II — Classification and Categories",
+      "<span class='chapter-number'>7</span>  <span class='chapter-title'>Category Failure</span>"
+    ]
+  },
+  {
+    "objectID": "chapter-06.html#repairing-a-failed-classification",
+    "href": "chapter-06.html#repairing-a-failed-classification",
+    "title": "7  Category Failure",
+    "section": "7.3 Repairing a Failed Classification",
+    "text": "7.3 Repairing a Failed Classification\nWhen a classification fails, the response should be principled, not reactive. Do not add another category to fix a symptom. Instead:\n\nRe-examine the purpose of the classification. What question is it trying to answer?\nIdentify the root cause of the failure. Is it overlap, incompleteness, inconsistency, or something else?\nDesign a new classification based on the natural structure of the domain, not on convenience.\nMigrate existing elements carefully, one category at a time.\nEstablish governance to prevent the new classification from degrading.",
+    "crumbs": [
+      "Part II — Classification and Categories",
+      "<span class='chapter-number'>7</span>  <span class='chapter-title'>Category Failure</span>"
+    ]
+  },
+  {
+    "objectID": "chapter-06.html#summary",
+    "href": "chapter-06.html#summary",
+    "title": "7  Category Failure",
+    "section": "7.4 Summary",
+    "text": "7.4 Summary\nCategory failure is common and costly. The seven modes — overlap, incompleteness, inconsistency, false precision, obsolescence, political distortion, and proliferation — each have distinct causes and remedies. Diagnosis is the first step. Principled redesign, not reactive patching, is the cure.",
+    "crumbs": [
+      "Part II — Classification and Categories",
+      "<span class='chapter-number'>7</span>  <span class='chapter-title'>Category Failure</span>"
+    ]
+  },
+  {
+    "objectID": "chapter-06.html#key-takeaways",
+    "href": "chapter-06.html#key-takeaways",
+    "title": "7  Category Failure",
+    "section": "7.5 Key Takeaways",
+    "text": "7.5 Key Takeaways\n\nBad classifications are worse than none: they actively mislead.\nSeven failure modes: overlapping, incomplete, inconsistent, falsely precise, obsolete, political, proliferated.\nDiagnosis uses simple questions: does the “Other” category dominate? Can users predict placement?\nRepair requires principled redesign, not reactive patchwork.",
+    "crumbs": [
+      "Part II — Classification and Categories",
+      "<span class='chapter-number'>7</span>  <span class='chapter-title'>Category Failure</span>"
+    ]
+  },
+  {
+    "objectID": "chapter-06.html#exercises",
+    "href": "chapter-06.html#exercises",
+    "title": "7  Category Failure",
+    "section": "7.6 Exercises",
+    "text": "7.6 Exercises\n\nFind an example of each of the seven failure modes in real-world classifications.\nAudit a classification you use daily. Does it have any of the seven symptoms?\nPractice repairing a failed classification: identify the root cause, design a new scheme, plan the migration.",
+    "crumbs": [
+      "Part II — Classification and Categories",
+      "<span class='chapter-number'>7</span>  <span class='chapter-title'>Category Failure</span>"
+    ]
+  },
+  {
+    "objectID": "chapter-07.html",
+    "href": "chapter-07.html",
+    "title": "8  Layering",
+    "section": "",
+    "text": "8.1 The Vertical Dimension\nDecomposition divides a whole into horizontal parts. But many complex objects also have a vertical dimension — layers of abstraction that stack on top of each other. A layer is a level of organization that provides services to the layer above and consumes services from the layer below.\nLayering is fundamentally different from decomposition. Decomposition splits a whole into peer parts. Layering builds a stack of dependent levels. Decomposition answers “what are the parts?” Layering answers “what sits on what?”",
+    "crumbs": [
+      "Part III — Layers and Levels",
+      "<span class='chapter-number'>8</span>  <span class='chapter-title'>Layering</span>"
+    ]
+  },
+  {
+    "objectID": "chapter-07.html#why-layer",
+    "href": "chapter-07.html#why-layer",
+    "title": "8  Layering",
+    "section": "8.2 Why Layer?",
+    "text": "8.2 Why Layer?\nLayering provides three essential benefits:\n\n8.2.1 1. Separation of Abstraction Levels\nDifferent concerns belong at different levels of abstraction. A software application’s user interface (high level) should not be entangled with its memory management (low level). Layering keeps each level focused on its own concerns.\n\n\n8.2.2 2. Replaceability\nA layer can be replaced without affecting other layers, as long as the interfaces between layers remain stable. You can swap the database engine without rewriting the user interface.\n\n\n8.2.3 3. Progressive Understanding\nLayers allow a reader to understand the system at the appropriate level of detail. A manager needs to understand the business logic layer; a developer needs to understand the infrastructure layer. Each reader can focus on their layer without drowning in details from other layers.",
+    "crumbs": [
+      "Part III — Layers and Levels",
+      "<span class='chapter-number'>8</span>  <span class='chapter-title'>Layering</span>"
+    ]
+  },
+  {
+    "objectID": "chapter-07.html#common-layer-architectures",
+    "href": "chapter-07.html#common-layer-architectures",
+    "title": "8  Layering",
+    "section": "8.3 Common Layer Architectures",
+    "text": "8.3 Common Layer Architectures\n\n8.3.1 The Three-Layer Architecture\nOne of the most common patterns in software architecture:\n\nPresentation layer — user interface, input handling, output rendering\nBusiness logic layer — domain rules, workflows, calculations\nData layer — storage, retrieval, persistence\n\nThis pattern appears in countless variants: MVC (Model-View-Controller), clean architecture, hexagonal architecture. The specific names change, but the principle remains: separate what the user sees from what the system does from what the system remembers.\n\n\n8.3.2 Multi-Layer Architectures\nMore complex systems may have additional layers:\n\nInfrastructure layer — hardware, network, operating system\nPlatform layer — frameworks, middleware, runtime\nApplication layer — specific application logic\nService layer — APIs, integration points\nInterface layer — user interface, external communication\n\nEach layer adds a level of indirection and a level of flexibility. Each layer also adds complexity and performance overhead.",
+    "crumbs": [
+      "Part III — Layers and Levels",
+      "<span class='chapter-number'>8</span>  <span class='chapter-title'>Layering</span>"
+    ]
+  },
+  {
+    "objectID": "chapter-07.html#layer-geometry",
+    "href": "chapter-07.html#layer-geometry",
+    "title": "8  Layering",
+    "section": "8.4 Layer Geometry",
+    "text": "8.4 Layer Geometry\nLayers can be organized in different geometries:\n\n8.4.1 Strict Layering\nEach layer communicates only with the layer directly above and below. Layer N never calls Layer N-2 directly. This is the purest form of layering, providing the strongest separation but also the most rigidity.\n\n\n8.4.2 Loose Layering\nA layer may communicate with any layer below it, not just the immediate one. This is more flexible but creates more dependencies. Changes in lower layers can affect multiple higher layers.\n\n\n8.4.3 Partial Layering\nSome layers are present only in certain paths through the system. A batch processing pipeline might skip the presentation layer entirely.",
+    "crumbs": [
+      "Part III — Layers and Levels",
+      "<span class='chapter-number'>8</span>  <span class='chapter-title'>Layering</span>"
+    ]
+  },
+  {
+    "objectID": "chapter-07.html#example-the-osi-model",
+    "href": "chapter-07.html#example-the-osi-model",
+    "title": "8  Layering",
+    "section": "8.5 Example: The OSI Model",
+    "text": "8.5 Example: The OSI Model\nThe Open Systems Interconnection (OSI) model is a classic example of strict layering:\n\n\n\nLayer\nName\nFunction\n\n\n\n\n7\nApplication\nNetwork services to applications\n\n\n6\nPresentation\nData encoding, encryption\n\n\n5\nSession\nSession management\n\n\n4\nTransport\nEnd-to-end delivery\n\n\n3\nNetwork\nRouting, addressing\n\n\n2\nData Link\nFraming, error detection\n\n\n1\nPhysical\nRaw bit transmission\n\n\n\nEach layer serves the layer above and uses the layer below. The model has been enormously influential, even though practical protocols (like TCP/IP) often violate strict layering for performance reasons.",
+    "crumbs": [
+      "Part III — Layers and Levels",
+      "<span class='chapter-number'>8</span>  <span class='chapter-title'>Layering</span>"
+    ]
+  },
+  {
+    "objectID": "chapter-07.html#when-layering-fails",
+    "href": "chapter-07.html#when-layering-fails",
+    "title": "8  Layering",
+    "section": "8.6 When Layering Fails",
+    "text": "8.6 When Layering Fails\nLayering fails when:\n\nThe layers are leaky. Abstractions fail to hide their underlying details. A business logic layer that exposes SQL is leaky.\nThe layers are too numerous. Each layer adds overhead. A system with fifteen layers is unlikely to perform well or be maintainable.\nThe layers are too few. Important distinctions are collapsed into single layers.\nLayers bypass each other. When higher layers regularly skip intermediate layers and call deep layers directly, the layering is not real.",
+    "crumbs": [
+      "Part III — Layers and Levels",
+      "<span class='chapter-number'>8</span>  <span class='chapter-title'>Layering</span>"
+    ]
+  },
+  {
+    "objectID": "chapter-07.html#summary",
+    "href": "chapter-07.html#summary",
+    "title": "8  Layering",
+    "section": "8.7 Summary",
+    "text": "8.7 Summary\nLayering organizes a system vertically, with each level providing services to the level above and consuming services from below. It separates abstractions, enables replaceability, and supports progressive understanding. The key design choices are the number of layers, the strictness of layer boundaries, and the interfaces between layers.",
+    "crumbs": [
+      "Part III — Layers and Levels",
+      "<span class='chapter-number'>8</span>  <span class='chapter-title'>Layering</span>"
+    ]
+  },
+  {
+    "objectID": "chapter-07.html#key-takeaways",
+    "href": "chapter-07.html#key-takeaways",
+    "title": "8  Layering",
+    "section": "8.8 Key Takeaways",
+    "text": "8.8 Key Takeaways\n\nLayers are vertical stacks; each layer serves the one above and uses those below.\nThree-layer architecture is the most common pattern: presentation, business logic, data.\nStrict, loose, and partial layering represent different trade-offs between purity and flexibility.\nLayers fail when they leak, are too numerous or too few, or are routinely bypassed.",
+    "crumbs": [
+      "Part III — Layers and Levels",
+      "<span class='chapter-number'>8</span>  <span class='chapter-title'>Layering</span>"
+    ]
+  },
+  {
+    "objectID": "chapter-07.html#exercises",
+    "href": "chapter-07.html#exercises",
+    "title": "8  Layering",
+    "section": "8.9 Exercises",
+    "text": "8.9 Exercises\n\nIdentify the layers in a system you use. Draw the stack. Is it strict or loose layering?\nFind a leaky layer in a system you know. What detail leaks across the boundary? How would you fix it?\nDesign a layering scheme for a non-software system — an organization, a curriculum, a legal framework.",
+    "crumbs": [
+      "Part III — Layers and Levels",
+      "<span class='chapter-number'>8</span>  <span class='chapter-title'>Layering</span>"
+    ]
+  },
+  {
+    "objectID": "chapter-08.html",
+    "href": "chapter-08.html",
+    "title": "9  Levels of Abstraction",
+    "section": "",
+    "text": "9.1 Abstraction as Distance from Detail\nA level of abstraction is a degree of removal from concrete detail. At a high level of abstraction, we see principles, patterns, and relationships. At a low level of abstraction, we see specific instances, data, and operations.\nAbstraction levels are related to layers, but they are not the same. Layers are a structural concept — components stacked on top of each other. Abstraction levels are a conceptual concept — ideas ranging from general to specific. A layer typically operates at a specific abstraction level, but one layer may contain multiple levels of abstraction within it.",
+    "crumbs": [
+      "Part III — Layers and Levels",
+      "<span class='chapter-number'>9</span>  <span class='chapter-title'>Levels of Abstraction</span>"
+    ]
+  },
+  {
+    "objectID": "chapter-08.html#the-abstraction-spectrum",
+    "href": "chapter-08.html#the-abstraction-spectrum",
+    "title": "9  Levels of Abstraction",
+    "section": "9.2 The Abstraction Spectrum",
+    "text": "9.2 The Abstraction Spectrum\nLevels of abstraction form a spectrum:\n\n\n\n\n\n\n\n\nLevel\nFocus\nExample\n\n\n\n\nPhilosophical\nFirst principles, values, purpose\n“The system should be secure”\n\n\nStrategic\nGoals, policies, direction\n“All data must be encrypted at rest”\n\n\nArchitectural\nStructure, components, relationships\n“Use AES-256 encryption for storage”\n\n\nDesign\nPatterns, algorithms, interfaces\n“Implement encryption module with OpenSSL”\n\n\nImplementation\nCode, configuration, deployment\n“Configure cipher block chaining mode”\n\n\nInstance\nSpecific running system, concrete values\n“Encrypted file at /data/store.db”\n\n\n\nThis spectrum is continuous, not discrete. The number of levels depends on the complexity of the domain and the needs of the audience.",
+    "crumbs": [
+      "Part III — Layers and Levels",
+      "<span class='chapter-number'>9</span>  <span class='chapter-title'>Levels of Abstraction</span>"
+    ]
+  },
+  {
+    "objectID": "chapter-08.html#the-relationship-between-levels",
+    "href": "chapter-08.html#the-relationship-between-levels",
+    "title": "9  Levels of Abstraction",
+    "section": "9.3 The Relationship Between Levels",
+    "text": "9.3 The Relationship Between Levels\nHigher levels of abstraction serve as constraints and guides for lower levels. The principle “the system should be secure” constrains the architectural decision to use encryption, which constrains the design choice of AES-256, which constrains the implementation in OpenSSL.\nLower levels provide evidence and feedback to higher levels. An implementation that proves too slow may force a reconsideration of the architecture, which may revise the strategy.\nThis bidirectional relationship is crucial. When information only flows downward (principles → implementation), the system becomes rigid. When it only flows upward (implementation → principles), the system becomes reactive.",
+    "crumbs": [
+      "Part III — Layers and Levels",
+      "<span class='chapter-number'>9</span>  <span class='chapter-title'>Levels of Abstraction</span>"
+    ]
+  },
+  {
+    "objectID": "chapter-08.html#jumping-levels",
+    "href": "chapter-08.html#jumping-levels",
+    "title": "9  Levels of Abstraction",
+    "section": "9.4 Jumping Levels",
+    "text": "9.4 Jumping Levels\nEffective reasoning requires moving between levels of abstraction fluidly. A good architect can zoom from a strategic principle to an implementation detail and back in a single conversation.\nBut jumping levels carelessly causes confusion. A debate about whether to use microservices (architectural level) cannot be resolved by arguing about the color of a button (implementation level). Each level has its own vocabulary, concerns, and criteria.",
+    "crumbs": [
+      "Part III — Layers and Levels",
+      "<span class='chapter-number'>9</span>  <span class='chapter-title'>Levels of Abstraction</span>"
+    ]
+  },
+  {
+    "objectID": "chapter-08.html#the-abstraction-gap",
+    "href": "chapter-08.html#the-abstraction-gap",
+    "title": "9  Levels of Abstraction",
+    "section": "9.5 The Abstraction Gap",
+    "text": "9.5 The Abstraction Gap\nAn abstraction gap exists when the distance between two adjacent levels is too large. The gap makes it impossible to reason from one level to the next.\nFor example, a strategic goal of “improve customer satisfaction” with no intermediate architectural or design guidance leaves implementers without direction. How does improving database query performance (implementation) relate to customer satisfaction (strategy)? The gap is too wide.\nFilling the gap requires intermediate models. A service-level objective (SLO) for page load times creates a bridge: strategy → SLO → architecture → implementation.",
+    "crumbs": [
+      "Part III — Layers and Levels",
+      "<span class='chapter-number'>9</span>  <span class='chapter-title'>Levels of Abstraction</span>"
+    ]
+  },
+  {
+    "objectID": "chapter-08.html#example-abstraction-levels-in-a-web-application",
+    "href": "chapter-08.html#example-abstraction-levels-in-a-web-application",
+    "title": "9  Levels of Abstraction",
+    "section": "9.6 Example: Abstraction Levels in a Web Application",
+    "text": "9.6 Example: Abstraction Levels in a Web Application\nLevel 1 — Business Goal: Sell products online. Level 2 — System Requirement: Support 10,000 concurrent users with &lt; 200ms response time. Level 3 — Architecture: Horizontal scaling with load balancers, stateless application servers, distributed cache. Level 4 — Design: Redis cache cluster with consistent hashing, Nginx load balancing with round-robin. Level 5 — Implementation: Configure Redis with 6 nodes, set Nginx upstream block with 4 application servers. Level 6 — Instance: Deployed on AWS us-east-1, Redis cluster at cache-01 through cache-06.\nEach level refines the one above and provides context for the one below.",
+    "crumbs": [
+      "Part III — Layers and Levels",
+      "<span class='chapter-number'>9</span>  <span class='chapter-title'>Levels of Abstraction</span>"
+    ]
+  },
+  {
+    "objectID": "chapter-08.html#summary",
+    "href": "chapter-08.html#summary",
+    "title": "9  Levels of Abstraction",
+    "section": "9.7 Summary",
+    "text": "9.7 Summary\nLevels of abstraction span a spectrum from philosophical principles to concrete instances. Higher levels constrain and guide lower levels; lower levels provide evidence and feedback. Effective thinking requires fluid movement between levels without confusing them.",
+    "crumbs": [
+      "Part III — Layers and Levels",
+      "<span class='chapter-number'>9</span>  <span class='chapter-title'>Levels of Abstraction</span>"
+    ]
+  },
+  {
+    "objectID": "chapter-08.html#key-takeaways",
+    "href": "chapter-08.html#key-takeaways",
+    "title": "9  Levels of Abstraction",
+    "section": "9.8 Key Takeaways",
+    "text": "9.8 Key Takeaways\n\nLevels of abstraction range from philosophical to instance levels.\nHigher levels constrain lower levels; lower levels inform higher levels.\nThe abstraction gap occurs when levels are too far apart; intermediate models bridge the gap.\nMoving between levels is essential but must be done deliberately.",
+    "crumbs": [
+      "Part III — Layers and Levels",
+      "<span class='chapter-number'>9</span>  <span class='chapter-title'>Levels of Abstraction</span>"
+    ]
+  },
+  {
+    "objectID": "chapter-08.html#exercises",
+    "href": "chapter-08.html#exercises",
+    "title": "9  Levels of Abstraction",
+    "section": "9.9 Exercises",
+    "text": "9.9 Exercises\n\nMap the levels of abstraction for a system you work with. Include at least five levels.\nFind an abstraction gap in your map. What intermediate model would bridge it?\nPractice articulating the same problem at three different levels of abstraction.",
+    "crumbs": [
+      "Part III — Layers and Levels",
+      "<span class='chapter-number'>9</span>  <span class='chapter-title'>Levels of Abstraction</span>"
+    ]
+  },
+  {
+    "objectID": "chapter-09.html",
+    "href": "chapter-09.html",
+    "title": "10  Cross-Layer Connection",
+    "section": "",
+    "text": "10.1 The Isolation Risk\nLayers organize and separate. But separation carried too far produces isolation — layers that are so disconnected that the system loses coherence. When the presentation layer does not speak to the business logic layer, and the business logic layer does not speak to the data layer, you have not created a layered architecture; you have created three separate programs.\nThe challenge of cross-layer connection is to maintain the benefits of separation (replaceability, focus, progressive understanding) while ensuring that the layers remain coordinated and coherent.",
+    "crumbs": [
+      "Part III — Layers and Levels",
+      "<span class='chapter-number'>10</span>  <span class='chapter-title'>Cross-Layer Connection</span>"
+    ]
+  },
+  {
+    "objectID": "chapter-09.html#mechanisms-of-cross-layer-connection",
+    "href": "chapter-09.html#mechanisms-of-cross-layer-connection",
+    "title": "10  Cross-Layer Connection",
+    "section": "10.2 Mechanisms of Cross-Layer Connection",
+    "text": "10.2 Mechanisms of Cross-Layer Connection\n\n10.2.1 1. Interfaces\nThe most fundamental mechanism. Each layer exposes a well-defined interface — a contract that specifies what services it provides, what data it expects, and what effects it guarantees. The interface is the bridge between layers.\nA good interface has three properties:\n\nStability — the interface changes less frequently than the implementation behind it.\nCompleteness — the interface provides everything the higher layer needs without exposing internal details.\nMinimality — the interface exposes only what is necessary, nothing more.\n\n\n\n10.2.2 2. Dependency Injection\nInstead of a high-level layer instantiating and managing its low-level dependencies, the dependencies are provided (injected) from outside. This reverses the control flow: the high-level layer defines an interface; the low-level layer implements it; a third party (a configuration, a framework, a container) wires them together.\nDependency injection is a powerful pattern for maintaining cross-layer connection while preserving layer independence. It is the foundation of most modern software architectures.\n\n\n10.2.3 3. Events and Messages\nLayers can communicate asynchronously through events or messages rather than direct calls. An event is a notification that something has happened; layers that care about the event can react to it. This decouples the layers in time (they do not need to be running simultaneously) and in identity (the emitting layer does not need to know which layers will react).\nEvent-driven communication is appropriate when layers operate at different time scales or when the connection should be loose.\n\n\n10.2.4 4. Shared Models\nLayers can share a common conceptual model — a set of types, definitions, and conventions that both layers understand. The shared model provides a common language for cross-layer communication.\nBut shared models carry a risk: if the model leaks across too many layers, changes to the model ripple through the entire system. The shared model should be minimal and stable.",
+    "crumbs": [
+      "Part III — Layers and Levels",
+      "<span class='chapter-number'>10</span>  <span class='chapter-title'>Cross-Layer Connection</span>"
+    ]
+  },
+  {
+    "objectID": "chapter-09.html#the-spectrum-of-cross-layer-coupling",
+    "href": "chapter-09.html#the-spectrum-of-cross-layer-coupling",
+    "title": "10  Cross-Layer Connection",
+    "section": "10.3 The Spectrum of Cross-Layer Coupling",
+    "text": "10.3 The Spectrum of Cross-Layer Coupling\nCross-layer connections vary in strength:\n\nTight coupling — layer A calls layer B directly, knows B’s interface intimately, and is affected by any change to B. This is simple and performant but fragile.\nLoose coupling — layer A communicates with layer B through an intermediary (interface, event bus, service registry). Changes to B are isolated from A as long as the intermediary remains stable. This is more complex but more resilient.\nDecoupled — layer A and layer B do not communicate directly at all. They communicate through a third layer or through shared state. This is the most flexible but often the most complex.\n\nThe appropriate level of coupling depends on the volatility of the layers. Layers that change frequently should be loosely coupled. Layers that are stable can afford tighter coupling.",
+    "crumbs": [
+      "Part III — Layers and Levels",
+      "<span class='chapter-number'>10</span>  <span class='chapter-title'>Cross-Layer Connection</span>"
+    ]
+  },
+  {
+    "objectID": "chapter-09.html#avoiding-cross-layer-anti-patterns",
+    "href": "chapter-09.html#avoiding-cross-layer-anti-patterns",
+    "title": "10  Cross-Layer Connection",
+    "section": "10.4 Avoiding Cross-Layer Anti-Patterns",
+    "text": "10.4 Avoiding Cross-Layer Anti-Patterns\n\n10.4.1 The God Layer\nOne layer accumulates all the intelligence, while the other layers become simple pass-throughs. The god layer knows everything, does everything, and becomes a bottleneck.\nPrevention: Regularly audit the distribution of logic across layers. If one layer contains more than half the system’s logic, consider redistributing.\n\n\n10.4.2 The Anemic Layer\nA layer that should contain logic is reduced to simple data transfer. The business logic layer becomes a set of data structures with no behavior — the logic has migrated to other layers.\nPrevention: Enforce the principle that each layer owns its responsibilities. If a layer’s code is mostly getters and setters, it has been anemicized.\n\n\n10.4.3 The Circular Layer Connection\nLayer A calls layer B, layer B calls layer C, layer C calls layer A. This creates a cycle that destroys the layer hierarchy and makes the system impossible to reason about.\nPrevention: Enforce a strict dependency direction. A common rule: higher layers may depend on lower layers, but lower layers must never depend on higher layers.",
+    "crumbs": [
+      "Part III — Layers and Levels",
+      "<span class='chapter-number'>10</span>  <span class='chapter-title'>Cross-Layer Connection</span>"
+    ]
+  },
+  {
+    "objectID": "chapter-09.html#summary",
+    "href": "chapter-09.html#summary",
+    "title": "10  Cross-Layer Connection",
+    "section": "10.5 Summary",
+    "text": "10.5 Summary\nCross-layer connection is the art of keeping layers connected without letting them collapse together. Interfaces, dependency injection, events, and shared models are the mechanisms. Tight, loose, and decoupled coupling serve different situations. The anti-patterns — god layer, anemic layer, circular connection — are avoidable with proper design discipline.",
+    "crumbs": [
+      "Part III — Layers and Levels",
+      "<span class='chapter-number'>10</span>  <span class='chapter-title'>Cross-Layer Connection</span>"
+    ]
+  },
+  {
+    "objectID": "chapter-09.html#key-takeaways",
+    "href": "chapter-09.html#key-takeaways",
+    "title": "10  Cross-Layer Connection",
+    "section": "10.6 Key Takeaways",
+    "text": "10.6 Key Takeaways\n\nLayers must remain connected to preserve system coherence.\nFour connection mechanisms: interfaces, dependency injection, events, shared models.\nCoupling strength should match layer volatility.\nThree anti-patterns to avoid: god layer, anemic layer, circular connections.",
+    "crumbs": [
+      "Part III — Layers and Levels",
+      "<span class='chapter-number'>10</span>  <span class='chapter-title'>Cross-Layer Connection</span>"
+    ]
+  },
+  {
+    "objectID": "chapter-09.html#exercises",
+    "href": "chapter-09.html#exercises",
+    "title": "10  Cross-Layer Connection",
+    "section": "10.7 Exercises",
+    "text": "10.7 Exercises\n\nIn a layered system you know, trace how the layers connect. Which mechanisms do they use?\nIdentify a god layer or an anemic layer in a real system. What would you do to correct it?\nDesign an event-based cross-layer connection for a system that currently uses direct calls. What changes?",
+    "crumbs": [
+      "Part III — Layers and Levels",
+      "<span class='chapter-number'>10</span>  <span class='chapter-title'>Cross-Layer Connection</span>"
+    ]
+  },
+  {
+    "objectID": "chapter-10.html",
+    "href": "chapter-10.html",
+    "title": "11  Relation Mapping",
+    "section": "",
+    "text": "11.1 Beyond Parts\nDecomposition gives us parts. Classification groups them. Layering stacks them. But a collection of parts is not a system — it is a pile. What makes a collection of parts into a system is the relations between them. A relation is any meaningful connection between two or more components.\nRelation mapping is the act of identifying and documenting the relations between components. It is the third fundamental operation of our framework. Without it, we have analysis without synthesis — we have taken the object apart but cannot put it back together.",
+    "crumbs": [
+      "Part IV — Relations and Dependencies",
+      "<span class='chapter-number'>11</span>  <span class='chapter-title'>Relation Mapping</span>"
+    ]
+  },
+  {
+    "objectID": "chapter-10.html#the-seven-relation-types",
+    "href": "chapter-10.html#the-seven-relation-types",
+    "title": "11  Relation Mapping",
+    "section": "11.2 The Seven Relation Types",
+    "text": "11.2 The Seven Relation Types\nWhile there are many possible relations between components, seven types appear consistently across domains:\n\n11.2.1 1. Cause\nComponent A causes Component B to happen. A cause relation implies a temporal or logical direction: A precedes B, and A’s occurrence is necessary for B’s occurrence.\nExample: A user login (A) causes a session creation (B).\n\n\n11.2.2 2. Condition\nComponent B exists or operates only if Component A is true or present. A condition is a gate: it does not cause B, but it enables or disables B.\nExample: The payment module operates only if the inventory check passes.\n\n\n11.2.3 3. Dependency\nComponent A depends on Component B if A requires B for its own operation. Dependency is directional: A depends on B, but B does not (necessarily) depend on A.\nExample: The report generator depends on the database. The database does not depend on the report generator.\n\n\n11.2.4 4. Sequence\nComponent A precedes Component B in a temporal order. Sequence is neutral about causation — A may simply come before B without causing it.\nExample: Data validation (A) occurs before data storage (B). Validation does not cause storage, but it precedes it.\n\n\n11.2.5 5. Contrast\nComponent A and Component B are alternatives. They serve the same purpose through different means. Contrast relations are symmetrical.\nExample: MySQL and PostgreSQL are contrasting database systems. They serve the same role; you choose one.\n\n\n11.2.6 6. Composition\nComponent A is a part of Component B. Composition is the relation that decomposition creates: the whole-part relation.\nExample: The search module is a component of the web application.\n\n\n11.2.7 7. Constraint\nComponent A restricts the behavior of Component B. Constraint relations define boundaries: B must operate within limits set by A.\nExample: The security policy constrains what operations the file access module can perform.",
+    "crumbs": [
+      "Part IV — Relations and Dependencies",
+      "<span class='chapter-number'>11</span>  <span class='chapter-title'>Relation Mapping</span>"
+    ]
+  },
+  {
+    "objectID": "chapter-10.html#mapping-relations",
+    "href": "chapter-10.html#mapping-relations",
+    "title": "11  Relation Mapping",
+    "section": "11.3 Mapping Relations",
+    "text": "11.3 Mapping Relations\nA relation map can be represented in several ways:\n\nGraph — nodes are components, edges are relations. Directional relations use arrows.\nMatrix — rows and columns are components; cells indicate the type and direction of relations.\nList — a structured inventory: “Component A — relation type → Component B.”\n\nThe graph representation is most intuitive for small to medium systems (up to 100 components). The matrix representation scales better for larger systems.",
+    "crumbs": [
+      "Part IV — Relations and Dependencies",
+      "<span class='chapter-number'>11</span>  <span class='chapter-title'>Relation Mapping</span>"
+    ]
+  },
+  {
+    "objectID": "chapter-10.html#relation-density",
+    "href": "chapter-10.html#relation-density",
+    "title": "11  Relation Mapping",
+    "section": "11.4 Relation Density",
+    "text": "11.4 Relation Density\nNot every pair of components has a meaningful relation. The density of relations — the number of actual relations divided by the number of possible relations — is a useful diagnostic metric.\n\nLow density (&lt; 10%): The components may be too independent. The system may lack coherence.\nModerate density (10–30%): Healthy. Components are connected but not entangled.\nHigh density (&gt; 30%): The components may be too connected. Changes will ripple widely.",
+    "crumbs": [
+      "Part IV — Relations and Dependencies",
+      "<span class='chapter-number'>11</span>  <span class='chapter-title'>Relation Mapping</span>"
+    ]
+  },
+  {
+    "objectID": "chapter-10.html#example-relations-in-an-e-commerce-system",
+    "href": "chapter-10.html#example-relations-in-an-e-commerce-system",
+    "title": "11  Relation Mapping",
+    "section": "11.5 Example: Relations in an E-Commerce System",
+    "text": "11.5 Example: Relations in an E-Commerce System\n\n\n\nComponent A\nRelation\nComponent B\n\n\n\n\nUser Login\nCauses\nSession Created\n\n\nCart Update\nDepends on\nUser Session\n\n\nOrder Submit\nSequence →\nPayment Process\n\n\nPayment Process\nDepends on\nInventory Check\n\n\nEmail Service\nContrast with\nSMS Service\n\n\nCheckout Module\nComposition\nOrder Submission\n\n\nSecurity Policy\nConstrains\nAll Modules\n\n\n\nThis map reveals the structure: dependencies flow through the checkout process, the security policy constrains everything, and the notification services are alternatives.",
+    "crumbs": [
+      "Part IV — Relations and Dependencies",
+      "<span class='chapter-number'>11</span>  <span class='chapter-title'>Relation Mapping</span>"
+    ]
+  },
+  {
+    "objectID": "chapter-10.html#summary",
+    "href": "chapter-10.html#summary",
+    "title": "11  Relation Mapping",
+    "section": "11.6 Summary",
+    "text": "11.6 Summary\nRelations connect components into systems. The seven fundamental types — cause, condition, dependency, sequence, contrast, composition, constraint — cover the majority of meaningful connections. Mapping them reveals the structure of the system and diagnoses problems like excessive coupling or insufficient integration.",
+    "crumbs": [
+      "Part IV — Relations and Dependencies",
+      "<span class='chapter-number'>11</span>  <span class='chapter-title'>Relation Mapping</span>"
+    ]
+  },
+  {
+    "objectID": "chapter-10.html#key-takeaways",
+    "href": "chapter-10.html#key-takeaways",
+    "title": "11  Relation Mapping",
+    "section": "11.7 Key Takeaways",
+    "text": "11.7 Key Takeaways\n\nWithout relations, parts remain a pile, not a system.\nSeven relation types: cause, condition, dependency, sequence, contrast, composition, constraint.\nRelation maps can be graphs, matrices, or lists.\nRelation density is a diagnostic metric: too low = incoherence, too high = entanglement.",
+    "crumbs": [
+      "Part IV — Relations and Dependencies",
+      "<span class='chapter-number'>11</span>  <span class='chapter-title'>Relation Mapping</span>"
+    ]
+  },
+  {
+    "objectID": "chapter-10.html#exercises",
+    "href": "chapter-10.html#exercises",
+    "title": "11  Relation Mapping",
+    "section": "11.8 Exercises",
+    "text": "11.8 Exercises\n\nMap the relations between five components of a system you know. Use all seven relation types where applicable.\nCalculate the relation density of your map. Is it too low, moderate, or too high?\nFind an example of each relation type in a non-software domain (biology, law, organizations).",
+    "crumbs": [
+      "Part IV — Relations and Dependencies",
+      "<span class='chapter-number'>11</span>  <span class='chapter-title'>Relation Mapping</span>"
+    ]
+  },
+  {
+    "objectID": "chapter-11.html",
+    "href": "chapter-11.html",
+    "title": "12  Dependency",
+    "section": "",
+    "text": "12.1 The Nature of Dependency\nDependency is the most consequential of all relation types. When component A depends on component B, A’s ability to function correctly depends on B. If B changes, breaks, or disappears, A is affected.\nDependency management is central to any complex system because dependencies are the primary vector for change propagation. A change in one component ripples through all its dependents. The structure of dependencies determines how much a system costs to maintain, how resilient it is, and how easy it is to modify.",
+    "crumbs": [
+      "Part IV — Relations and Dependencies",
+      "<span class='chapter-number'>12</span>  <span class='chapter-title'>Dependency</span>"
+    ]
+  },
+  {
+    "objectID": "chapter-11.html#types-of-dependency",
+    "href": "chapter-11.html#types-of-dependency",
+    "title": "12  Dependency",
+    "section": "12.2 Types of Dependency",
+    "text": "12.2 Types of Dependency\nDependencies can be classified along several dimensions:\n\n12.2.1 By Direction\n\nDirect dependency: A depends on B directly. A calls B’s interface, imports B’s module, uses B’s output.\nTransitive dependency: A depends on B, and B depends on C, so A depends on C indirectly. The longer the chain, the more fragile the dependency.\n\n\n\n12.2.2 By Strength\n\nCompile-time dependency: A cannot exist without B at build time. The coupling is hard-coded.\nRuntime dependency: A requires B to be present and operational at runtime. A fails if B is unavailable.\nDesign-time dependency: A is designed with knowledge of B but could be re-implemented without B. This is the loosest form.\n\n\n\n12.2.3 By Semantics\n\nSemantic dependency: A depends on B’s meaning. If B changes its interpretation of data, A breaks even if the interface remains unchanged.\nTemporal dependency: A depends on B’s timing. A expects B to respond within a certain time.\nResource dependency: A depends on B for a resource (memory, connections, licenses).",
+    "crumbs": [
+      "Part IV — Relations and Dependencies",
+      "<span class='chapter-number'>12</span>  <span class='chapter-title'>Dependency</span>"
+    ]
+  },
+  {
+    "objectID": "chapter-11.html#dependency-direction-and-architecture",
+    "href": "chapter-11.html#dependency-direction-and-architecture",
+    "title": "12  Dependency",
+    "section": "12.3 Dependency Direction and Architecture",
+    "text": "12.3 Dependency Direction and Architecture\nThe direction of dependencies largely determines the architecture of a system. In a well-structured system, dependencies point in one direction: higher levels depend on lower levels. This creates a directed acyclic graph (DAG) — a structure with no circular dependencies.\nA DAG-based dependency structure has three critical properties:\n\nAnalyzable: You can determine the impact of a change by following dependency arrows.\nTestable: You can mock dependencies at the boundaries.\nBuildable: Components can be developed and deployed in dependency order.",
+    "crumbs": [
+      "Part IV — Relations and Dependencies",
+      "<span class='chapter-number'>12</span>  <span class='chapter-title'>Dependency</span>"
+    ]
+  },
+  {
+    "objectID": "chapter-11.html#the-dependency-inversion-principle",
+    "href": "chapter-11.html#the-dependency-inversion-principle",
+    "title": "12  Dependency",
+    "section": "12.4 The Dependency Inversion Principle",
+    "text": "12.4 The Dependency Inversion Principle\nA key insight in managing dependencies is the Dependency Inversion Principle (DIP): high-level modules should not depend on low-level modules; both should depend on abstractions.\nIn practice, this means introducing an interface (abstraction) between a high-level component and a low-level component. The high-level component depends on the interface; the low-level component implements the interface. The direction of dependency flips: the low-level component now depends on the abstraction defined by the high-level component.\nThis inversion is one of the most powerful techniques in software architecture for reducing the impact of change.",
+    "crumbs": [
+      "Part IV — Relations and Dependencies",
+      "<span class='chapter-number'>12</span>  <span class='chapter-title'>Dependency</span>"
+    ]
+  },
+  {
+    "objectID": "chapter-11.html#dependency-metrics",
+    "href": "chapter-11.html#dependency-metrics",
+    "title": "12  Dependency",
+    "section": "12.5 Dependency Metrics",
+    "text": "12.5 Dependency Metrics\nSeveral metrics help evaluate dependency structures:\n\nAfferent Coupling (Ca): The number of components outside a component that depend on it. High Ca means the component is widely used; changes to it will have broad impact.\nEfferent Coupling (Ce): The number of components outside a component that it depends on. High Ce means the component is fragile; it can break due to changes in many other places.\nInstability (Ce / (Ca + Ce)): Ranges from 0 (stable, many dependents) to 1 (unstable, depends on many others). Stable components should be at the bottom of the dependency hierarchy.",
+    "crumbs": [
+      "Part IV — Relations and Dependencies",
+      "<span class='chapter-number'>12</span>  <span class='chapter-title'>Dependency</span>"
+    ]
+  },
+  {
+    "objectID": "chapter-11.html#example-dependency-analysis",
+    "href": "chapter-11.html#example-dependency-analysis",
+    "title": "12  Dependency",
+    "section": "12.6 Example: Dependency Analysis",
+    "text": "12.6 Example: Dependency Analysis\nConsider three components:\n\nPaymentGateway depends on FraudDetection and BankConnector.\nFraudDetection depends on RiskEngine and CustomerDatabase.\nRiskEngine depends on CustomerDatabase.\n\nMetrics: - CustomerDatabase: Ca = 2 (FraudDetection, RiskEngine), Ce = 0. Instability = 0. Very stable. - RiskEngine: Ca = 1, Ce = 1. Instability = 0.5. Moderately unstable. - PaymentGateway: Ca = 0, Ce = 2. Instability = 1.0. Completely unstable — but that is appropriate for a top-level component.",
+    "crumbs": [
+      "Part IV — Relations and Dependencies",
+      "<span class='chapter-number'>12</span>  <span class='chapter-title'>Dependency</span>"
+    ]
+  },
+  {
+    "objectID": "chapter-11.html#summary",
+    "href": "chapter-11.html#summary",
+    "title": "12  Dependency",
+    "section": "12.7 Summary",
+    "text": "12.7 Summary\nDependency is the backbone relation in complex systems. The structure of dependencies — their direction, strength, and semantics — determines how the system responds to change. Managing dependencies through principles like dependency inversion and through metrics like afferent/efferent coupling is essential for building maintainable systems.",
+    "crumbs": [
+      "Part IV — Relations and Dependencies",
+      "<span class='chapter-number'>12</span>  <span class='chapter-title'>Dependency</span>"
+    ]
+  },
+  {
+    "objectID": "chapter-11.html#key-takeaways",
+    "href": "chapter-11.html#key-takeaways",
+    "title": "12  Dependency",
+    "section": "12.8 Key Takeaways",
+    "text": "12.8 Key Takeaways\n\nDependency is the primary vector for change propagation.\nDependencies can be classified by direction, strength, and semantics.\nA directed acyclic graph (DAG) is the ideal dependency structure.\nDependency inversion flips dependency direction to reduce coupling.\nAfferent/efferent coupling and instability metrics provide quantitative insight.",
+    "crumbs": [
+      "Part IV — Relations and Dependencies",
+      "<span class='chapter-number'>12</span>  <span class='chapter-title'>Dependency</span>"
+    ]
+  },
+  {
+    "objectID": "chapter-11.html#exercises",
+    "href": "chapter-11.html#exercises",
+    "title": "12  Dependency",
+    "section": "12.9 Exercises",
+    "text": "12.9 Exercises\n\nDraw the dependency graph for a system you know. Does it contain any cycles?\nIdentify a component with high efferent coupling. What makes it fragile? Can you reduce its dependencies?\nApply the Dependency Inversion Principle to a real dependency. Introduce an abstraction and invert the direction.",
+    "crumbs": [
+      "Part IV — Relations and Dependencies",
+      "<span class='chapter-number'>12</span>  <span class='chapter-title'>Dependency</span>"
+    ]
+  },
+  {
+    "objectID": "chapter-12.html",
+    "href": "chapter-12.html",
+    "title": "13  Interface",
+    "section": "",
+    "text": "13.1 The Point of Connection\nAn interface is the point where two components meet. It defines how they interact: what data passes between them, what operations one can invoke on the other, and what constraints govern the interaction.\nInterfaces are the most important design element in any decomposed system. A good interface makes components independent. A bad interface binds them together. The quality of the interfaces determines the quality of the decomposition.",
+    "crumbs": [
+      "Part IV — Relations and Dependencies",
+      "<span class='chapter-number'>13</span>  <span class='chapter-title'>Interface</span>"
+    ]
+  },
+  {
+    "objectID": "chapter-12.html#properties-of-a-good-interface",
+    "href": "chapter-12.html#properties-of-a-good-interface",
+    "title": "13  Interface",
+    "section": "13.2 Properties of a Good Interface",
+    "text": "13.2 Properties of a Good Interface\n\n13.2.1 1. Stable\nA good interface changes infrequently. The implementation behind the interface may change, but the interface itself should remain stable. Stability allows components to evolve independently.\n\n\n13.2.2 2. Complete\nA good interface provides everything the consumer needs. If the consumer must reach around the interface to get information that the interface should provide, the interface is incomplete.\n\n\n13.2.3 3. Minimal\nA good interface exposes only what is necessary. Every element of an interface is a commitment: once published, it must be supported. Minimal interfaces reduce the surface area for change.\n\n\n13.2.4 4. Self-Documenting\nA good interface communicates its purpose and usage without requiring external documentation. Type names, parameter names, and operation names should be descriptive.\n\n\n13.2.5 5. Cohesive\nA good interface groups related operations. A single interface should not mix concerns. A “UserManager” interface should not include payment operations.",
+    "crumbs": [
+      "Part IV — Relations and Dependencies",
+      "<span class='chapter-number'>13</span>  <span class='chapter-title'>Interface</span>"
+    ]
+  },
+  {
+    "objectID": "chapter-12.html#interface-styles",
+    "href": "chapter-12.html#interface-styles",
+    "title": "13  Interface",
+    "section": "13.3 Interface Styles",
+    "text": "13.3 Interface Styles\n\n13.3.1 Procedural Interface\nThe consumer invokes operations on the provider. This is the most common style. Examples: function calls, API endpoints, method invocations.\ninterface PaymentProcessor {\n  charge(amount: Money, source: PaymentSource): Receipt\n  refund(transactionId: Id): Receipt\n  getStatus(transactionId: Id): Status\n}\n\n\n13.3.2 Declarative Interface\nThe consumer declares what it wants; the provider determines how to deliver it. Examples: SQL queries, configuration files, policy descriptions.\nSELECT amount, currency FROM payments WHERE status = 'completed'\n\n\n13.3.3 Event-Based Interface\nThe provider emits events; the consumer reacts. Neither knows about the other. Examples: message queues, webhooks, publish-subscribe systems.\nevent PaymentReceived { amount: Money, source: PaymentSource }\nevent PaymentFailed { reason: String, details: Error }\n\n\n13.3.4 Stream Interface\nData flows continuously between components. Examples: data pipelines, real-time feeds, audio/video streams.",
+    "crumbs": [
+      "Part IV — Relations and Dependencies",
+      "<span class='chapter-number'>13</span>  <span class='chapter-title'>Interface</span>"
+    ]
+  },
+  {
+    "objectID": "chapter-12.html#interface-versioning",
+    "href": "chapter-12.html#interface-versioning",
+    "title": "13  Interface",
+    "section": "13.4 Interface Versioning",
+    "text": "13.4 Interface Versioning\nInterfaces change. The question is not whether they will change, but how to manage the change without breaking consumers. Interface versioning strategies include:\n\nAdditive changes: Add new operations without changing existing ones. Consumers are unaffected. This is the safest strategy.\nDeprecation: Mark old operations as deprecated before removing them. Give consumers a migration window.\nVersioned interfaces: Introduce a new version of the interface while maintaining the old version. Consumers migrate at their own pace.",
+    "crumbs": [
+      "Part IV — Relations and Dependencies",
+      "<span class='chapter-number'>13</span>  <span class='chapter-title'>Interface</span>"
+    ]
+  },
+  {
+    "objectID": "chapter-12.html#interface-contract-testing",
+    "href": "chapter-12.html#interface-contract-testing",
+    "title": "13  Interface",
+    "section": "13.5 Interface Contract Testing",
+    "text": "13.5 Interface Contract Testing\nAn interface is a contract. Both sides — provider and consumer — should test against the contract. Contract testing verifies that:\n\nThe provider implements the interface correctly.\nThe consumer uses the interface correctly.\nBoth sides agree on the meaning of the data exchanged.",
+    "crumbs": [
+      "Part IV — Relations and Dependencies",
+      "<span class='chapter-number'>13</span>  <span class='chapter-title'>Interface</span>"
+    ]
+  },
+  {
+    "objectID": "chapter-12.html#example-designing-an-interface",
+    "href": "chapter-12.html#example-designing-an-interface",
+    "title": "13  Interface",
+    "section": "13.6 Example: Designing an Interface",
+    "text": "13.6 Example: Designing an Interface\nPoor interface design:\ninterface UserManager {\n  saveUser(data: Map&lt;String, Any&gt;): Boolean\n  loadUser(id: String): Map&lt;String, Any&gt;\n  execute(query: String): List&lt;Map&lt;String, Any&gt;&gt;\n}\nProblems: uses raw maps instead of typed objects, exposes a generic execute method that bypasses the interface, returns ambiguous Boolean instead of meaningful results.\nGood interface design:\ninterface UserRepository {\n  createUser(user: NewUser): Result&lt;User&gt;\n  getUser(id: UserId): Result&lt;User&gt;\n  findUsersByEmail(email: Email): Result&lt;List&lt;User&gt;&gt;\n  updateUser(id: UserId, update: UserUpdate): Result&lt;User&gt;\n  deleteUser(id: UserId): Result&lt;Void&gt;\n}\nThis interface is stable (typed), complete (covers CRUD operations), minimal (no generic bypass), self-documenting (clear names), and cohesive (all user-related).",
+    "crumbs": [
+      "Part IV — Relations and Dependencies",
+      "<span class='chapter-number'>13</span>  <span class='chapter-title'>Interface</span>"
+    ]
+  },
+  {
+    "objectID": "chapter-12.html#summary",
+    "href": "chapter-12.html#summary",
+    "title": "13  Interface",
+    "section": "13.7 Summary",
+    "text": "13.7 Summary\nInterfaces are the contracts that connect components in a decomposed system. Good interfaces are stable, complete, minimal, self-documenting, and cohesive. Different interface styles — procedural, declarative, event-based, stream — serve different needs. Interface versioning and contract testing ensure that interfaces remain reliable as systems evolve.",
+    "crumbs": [
+      "Part IV — Relations and Dependencies",
+      "<span class='chapter-number'>13</span>  <span class='chapter-title'>Interface</span>"
+    ]
+  },
+  {
+    "objectID": "chapter-12.html#key-takeaways",
+    "href": "chapter-12.html#key-takeaways",
+    "title": "13  Interface",
+    "section": "13.8 Key Takeaways",
+    "text": "13.8 Key Takeaways\n\nInterfaces determine the quality of a decomposition.\nFive properties of a good interface: stable, complete, minimal, self-documenting, cohesive.\nFour interface styles: procedural, declarative, event-based, stream.\nInterface versioning strategies: additive changes, deprecation, versioned interfaces.\nContract testing verifies that both sides of an interface agree.",
+    "crumbs": [
+      "Part IV — Relations and Dependencies",
+      "<span class='chapter-number'>13</span>  <span class='chapter-title'>Interface</span>"
+    ]
+  },
+  {
+    "objectID": "chapter-12.html#exercises",
+    "href": "chapter-12.html#exercises",
+    "title": "13  Interface",
+    "section": "13.9 Exercises",
+    "text": "13.9 Exercises\n\nEvaluate an interface you use against the five properties. How does it score?\nRedesign a poor interface you know. What changes would you make?\nDesign an event-based interface for a system that currently uses direct calls. What events would it emit? What would consumers do?",
+    "crumbs": [
+      "Part IV — Relations and Dependencies",
+      "<span class='chapter-number'>13</span>  <span class='chapter-title'>Interface</span>"
+    ]
+  },
+  {
+    "objectID": "chapter-13.html",
+    "href": "chapter-13.html",
+    "title": "14  Whole-Part Map",
+    "section": "",
+    "text": "14.1 The Whole-Part Relation\nEvery decomposition creates a whole-part relationship. The whole is the original object; the parts are the components produced by decomposition. The whole-part map is a visual representation of this relationship.\nA whole-part map answers three questions:",
+    "crumbs": [
+      "Part V — System Maps",
+      "<span class='chapter-number'>14</span>  <span class='chapter-title'>Whole-Part Map</span>"
+    ]
+  },
+  {
+    "objectID": "chapter-13.html#the-whole-part-relation",
+    "href": "chapter-13.html#the-whole-part-relation",
+    "title": "14  Whole-Part Map",
+    "section": "",
+    "text": "What are the parts?\nHow do the parts fit together to form the whole?\nWhat is the structure of the whole as composed of its parts?",
+    "crumbs": [
+      "Part V — System Maps",
+      "<span class='chapter-number'>14</span>  <span class='chapter-title'>Whole-Part Map</span>"
+    ]
+  },
+  {
+    "objectID": "chapter-13.html#types-of-whole-part-maps",
+    "href": "chapter-13.html#types-of-whole-part-maps",
+    "title": "14  Whole-Part Map",
+    "section": "14.2 Types of Whole-Part Maps",
+    "text": "14.2 Types of Whole-Part Maps\n\n14.2.1 1. Tree Map\nThe most common representation. The whole is the root. Parts are branches. Sub-parts are sub-branches. The tree shows the containment hierarchy.\nAdvantages: Simple, familiar, works at any scale. Disadvantages: Does not show relations between sibling parts.\n\n\n14.2.2 2. Containment Diagram\nA visual representation where the whole is a container and the parts are contained within it. Physical boxes or circles nested inside a larger box.\nAdvantages: Intuitive, shows relative sizes, emphasizes containment. Disadvantages: Becomes cluttered with many parts.\n\n\n14.2.3 3. Matrix Map\nRows and columns represent different dimensions of the decomposition. Cells represent combinations. Useful when an object is decomposed along multiple axes.\nAdvantages: Shows multi-dimensional decomposition clearly. Disadvantages: Requires well-defined dimensions, harder to read at a glance.",
+    "crumbs": [
+      "Part V — System Maps",
+      "<span class='chapter-number'>14</span>  <span class='chapter-title'>Whole-Part Map</span>"
+    ]
+  },
+  {
+    "objectID": "chapter-13.html#creating-a-whole-part-map",
+    "href": "chapter-13.html#creating-a-whole-part-map",
+    "title": "14  Whole-Part Map",
+    "section": "14.3 Creating a Whole-Part Map",
+    "text": "14.3 Creating a Whole-Part Map\nThe process has four steps:\nStep 1 — Identify the Whole Define the boundary of the object being mapped. What is included? What is excluded? Without a clear boundary, the map has no edges.\nStep 2 — Identify the Parts List the components of the decomposition. For each component, identify its boundary. Use the criteria from Chapter 2 (cohesion, separation, hiding, balance) to validate.\nStep 3 — Identify the Structure Determine how the parts relate to each other within the whole. Are they sequential? Hierarchical? Networked? The structure determines the map’s layout.\nStep 4 — Choose the Representation Select the map type that best communicates the structure. For most purposes, a tree map is the right starting point.",
+    "crumbs": [
+      "Part V — System Maps",
+      "<span class='chapter-number'>14</span>  <span class='chapter-title'>Whole-Part Map</span>"
+    ]
+  },
+  {
+    "objectID": "chapter-13.html#example-whole-part-map-of-a-book",
+    "href": "chapter-13.html#example-whole-part-map-of-a-book",
+    "title": "14  Whole-Part Map",
+    "section": "14.4 Example: Whole-Part Map of a Book",
+    "text": "14.4 Example: Whole-Part Map of a Book\nA book’s whole-part map is naturally a tree:\nBook\n├── Front Matter\n│   ├── Title Page\n│   ├── Preface\n│   └── Table of Contents\n├── Body\n│   ├── Part I\n│   │   ├── Chapter 1\n│   │   ├── Chapter 2\n│   │   └── Chapter 3\n│   ├── Part II\n│   │   ├── Chapter 4\n│   │   ├── Chapter 5\n│   │   └── Chapter 6\n│   └── Part III\n│       ├── Chapter 7\n│       ├── Chapter 8\n│       └── Chapter 9\n└── Back Matter\n    ├── Appendices\n    ├── Bibliography\n    └── Index\nThis map reveals the structure at a glance. It does not show what each chapter is about (that is the role of the chapter-level map), but it shows how the book is organized and how the parts relate.",
+    "crumbs": [
+      "Part V — System Maps",
+      "<span class='chapter-number'>14</span>  <span class='chapter-title'>Whole-Part Map</span>"
+    ]
+  },
+  {
+    "objectID": "chapter-13.html#reading-a-whole-part-map",
+    "href": "chapter-13.html#reading-a-whole-part-map",
+    "title": "14  Whole-Part Map",
+    "section": "14.5 Reading a Whole-Part Map",
+    "text": "14.5 Reading a Whole-Part Map\nA well-constructed whole-part map communicates:\n\nDepth: How many levels of decomposition exist? Shallow maps (1–2 levels) are common for simple objects. Deep maps (4+ levels) suggest significant complexity.\nBreadth: How many parts at each level? Broad maps (10+ parts at one level) may indicate insufficient grouping.\nBalance: Are the branches of the tree roughly balanced? A map with one enormous branch and many tiny branches suggests uneven decomposition.\nGaps: Are there parts of the object that appear nowhere on the map? Gaps indicate incomplete decomposition.",
+    "crumbs": [
+      "Part V — System Maps",
+      "<span class='chapter-number'>14</span>  <span class='chapter-title'>Whole-Part Map</span>"
+    ]
+  },
+  {
+    "objectID": "chapter-13.html#summary",
+    "href": "chapter-13.html#summary",
+    "title": "14  Whole-Part Map",
+    "section": "14.6 Summary",
+    "text": "14.6 Summary\nThe whole-part map is the fundamental visualization of a decomposition. It shows what the parts are and how they fit together. Tree maps, containment diagrams, and matrix maps serve different situations. The map should reveal depth, breadth, balance, and gaps.",
+    "crumbs": [
+      "Part V — System Maps",
+      "<span class='chapter-number'>14</span>  <span class='chapter-title'>Whole-Part Map</span>"
+    ]
+  },
+  {
+    "objectID": "chapter-13.html#key-takeaways",
+    "href": "chapter-13.html#key-takeaways",
+    "title": "14  Whole-Part Map",
+    "section": "14.7 Key Takeaways",
+    "text": "14.7 Key Takeaways\n\nThe whole-part map visualizes the relationship between an object and its components.\nThree map types: tree, containment diagram, matrix.\nFour-step creation process: identify whole, identify parts, identify structure, choose representation.\nReading a map reveals depth, breadth, balance, and gaps.",
+    "crumbs": [
+      "Part V — System Maps",
+      "<span class='chapter-number'>14</span>  <span class='chapter-title'>Whole-Part Map</span>"
+    ]
+  },
+  {
+    "objectID": "chapter-13.html#exercises",
+    "href": "chapter-13.html#exercises",
+    "title": "14  Whole-Part Map",
+    "section": "14.8 Exercises",
+    "text": "14.8 Exercises\n\nCreate a whole-part tree map for a system you know. Go at least three levels deep.\nIs your map balanced? Identify any branches that are significantly larger or smaller than others.\nConvert your tree map into a containment diagram. Which representation is more informative?",
+    "crumbs": [
+      "Part V — System Maps",
+      "<span class='chapter-number'>14</span>  <span class='chapter-title'>Whole-Part Map</span>"
+    ]
+  },
+  {
+    "objectID": "chapter-14.html",
+    "href": "chapter-14.html",
+    "title": "15  Dependency Map",
+    "section": "",
+    "text": "15.1 The Network of Dependencies\nWhile the whole-part map shows containment, the dependency map shows influence. It answers: what does each component need from other components to function? What components are affected if a given component changes?\nA dependency map is a directed graph: nodes are components, arrows are dependencies. The arrow points FROM the dependent TO the dependency. Component A → Component B means “A depends on B.”",
+    "crumbs": [
+      "Part V — System Maps",
+      "<span class='chapter-number'>15</span>  <span class='chapter-title'>Dependency Map</span>"
+    ]
+  },
+  {
+    "objectID": "chapter-14.html#creating-a-dependency-map",
+    "href": "chapter-14.html#creating-a-dependency-map",
+    "title": "15  Dependency Map",
+    "section": "15.2 Creating a Dependency Map",
+    "text": "15.2 Creating a Dependency Map\nStep 1 — List the Components Start with the components from your whole-part map. You do not need every leaf of the tree — group related leaf components into the nodes of the dependency map.\nStep 2 — Identify Dependencies For each component, ask: what other components must exist and operate correctly for this component to function? Use the dependency types from Chapter 11: compile-time, runtime, semantic, temporal, resource.\nStep 3 — Draw the Graph Place the most-independent components at the bottom. Draw arrows upward from dependencies to dependents. The ideal result is a directed acyclic graph flowing upward.\nStep 4 — Analyze the Graph Look for: - Roots: Components with no outgoing dependencies. These are the foundation. - Leaves: Components with no incoming dependencies. These are the highest-level users. - Cycles: Groups of components that depend on each other. These need resolution. - Hubs: Components with many incoming or outgoing edges.",
+    "crumbs": [
+      "Part V — System Maps",
+      "<span class='chapter-number'>15</span>  <span class='chapter-title'>Dependency Map</span>"
+    ]
+  },
+  {
+    "objectID": "chapter-14.html#visual-conventions",
+    "href": "chapter-14.html#visual-conventions",
+    "title": "15  Dependency Map",
+    "section": "15.3 Visual Conventions",
+    "text": "15.3 Visual Conventions\nDifferent arrow styles can convey different dependency types:\n\nSolid arrow → compile-time or hard dependency\nDashed arrow → runtime or soft dependency\nDotted arrow → temporal or semantic dependency\nBidirectional arrow → mutual dependency (a warning sign)\n\nColors can convey stability: green for stable components (many dependents, few dependencies), red for unstable components (few dependents, many dependencies).",
+    "crumbs": [
+      "Part V — System Maps",
+      "<span class='chapter-number'>15</span>  <span class='chapter-title'>Dependency Map</span>"
+    ]
+  },
+  {
+    "objectID": "chapter-14.html#example-dependency-map-for-a-web-application",
+    "href": "chapter-14.html#example-dependency-map-for-a-web-application",
+    "title": "15  Dependency Map",
+    "section": "15.4 Example: Dependency Map for a Web Application",
+    "text": "15.4 Example: Dependency Map for a Web Application\n┌─────────────┐\n│  User       │ (leaf — no one depends on it)\n│  Interface  │\n└──────┬──────┘\n       │ depends on\n┌──────▼──────┐\n│  Business   │\n│  Logic      │\n└──────┬──────┘\n       │ depends on\n┌──────▼──────┐     ┌──────────────┐\n│  Data       │────→│  External    │\n│  Access     │     │  API         │\n└──────┬──────┘     └──────────────┘\n       │ depends on\n┌──────▼──────┐\n│  Database   │ (root — no dependencies)\n└─────────────┘\nThis map shows a clean layered dependency structure with no cycles. The database is the root. The user interface is a leaf. The external API is a dependency of the data access layer.",
+    "crumbs": [
+      "Part V — System Maps",
+      "<span class='chapter-number'>15</span>  <span class='chapter-title'>Dependency Map</span>"
+    ]
+  },
+  {
+    "objectID": "chapter-14.html#advanced-layered-dependency-map",
+    "href": "chapter-14.html#advanced-layered-dependency-map",
+    "title": "15  Dependency Map",
+    "section": "15.5 Advanced: Layered Dependency Map",
+    "text": "15.5 Advanced: Layered Dependency Map\nFor large systems, combine the whole-part map with the dependency map. The result shows both containment and dependency:\nLayer 3 (Presentation)\n  ├── Login UI ──────────────┐\n  ├── Dashboard UI ──────────┤\n  └── Settings UI ───────────┤\n                             │ depends on\nLayer 2 (Business Logic)     │\n  ├── Auth Service ←─────────┘\n  ├── Dashboard Service ←────┘\n  └── Settings Service ←─────┘\n              │\n              │ depends on\nLayer 1 (Data)               │\n  ├── User Repository ←──────┘\n  └── Settings Repository ←──┘\n              │\n              │ depends on\nLayer 0 (Infrastructure)\n  ├── Database\n  └── Cache\nThis layered dependency map is one of the most powerful tools for understanding a complex system.",
+    "crumbs": [
+      "Part V — System Maps",
+      "<span class='chapter-number'>15</span>  <span class='chapter-title'>Dependency Map</span>"
+    ]
+  },
+  {
+    "objectID": "chapter-14.html#dependency-map-anti-patterns",
+    "href": "chapter-14.html#dependency-map-anti-patterns",
+    "title": "15  Dependency Map",
+    "section": "15.6 Dependency Map Anti-Patterns",
+    "text": "15.6 Dependency Map Anti-Patterns\n\n15.6.1 The Bowling Ball\nA single component that everything depends on. Changes to this component ripple everywhere. The bowling ball is usually a “utility” or “common” module that has become a dumping ground.\n\n\n15.6.2 The Feedback Loop\nA cycle in the dependency graph. Component A depends on B, B depends on C, C depends on A. This makes the system impossible to reason about, test, or deploy in isolation.\n\n\n15.6.3 The Starfish\nA component with so many outgoing dependencies that it is connected to almost every other component. It is fragile — a change in any of its many dependencies can break it.",
+    "crumbs": [
+      "Part V — System Maps",
+      "<span class='chapter-number'>15</span>  <span class='chapter-title'>Dependency Map</span>"
+    ]
+  },
+  {
+    "objectID": "chapter-14.html#summary",
+    "href": "chapter-14.html#summary",
+    "title": "15  Dependency Map",
+    "section": "15.7 Summary",
+    "text": "15.7 Summary\nA dependency map shows the network of influence between components. It reveals foundations, fragile points, and structural problems. Combining it with the whole-part map provides a complete picture of the system’s architecture.",
+    "crumbs": [
+      "Part V — System Maps",
+      "<span class='chapter-number'>15</span>  <span class='chapter-title'>Dependency Map</span>"
+    ]
+  },
+  {
+    "objectID": "chapter-14.html#key-takeaways",
+    "href": "chapter-14.html#key-takeaways",
+    "title": "15  Dependency Map",
+    "section": "15.8 Key Takeaways",
+    "text": "15.8 Key Takeaways\n\nDependency maps are directed graphs showing what depends on what.\nThe ideal structure is a DAG flowing from roots (independent) to leaves (dependent).\nVisual conventions (arrow styles, colors) convey dependency type and stability.\nAnti-patterns: bowling ball, feedback loop, starfish.",
+    "crumbs": [
+      "Part V — System Maps",
+      "<span class='chapter-number'>15</span>  <span class='chapter-title'>Dependency Map</span>"
+    ]
+  },
+  {
+    "objectID": "chapter-14.html#exercises",
+    "href": "chapter-14.html#exercises",
+    "title": "15  Dependency Map",
+    "section": "15.9 Exercises",
+    "text": "15.9 Exercises\n\nCreate a dependency map for a system you know. Identify the roots, leaves, and any cycles.\nIf you found a cycle, how would you break it? What would you need to extract or abstract?\nIdentify a bowling ball component. What makes everything depend on it? How would you split it?",
+    "crumbs": [
+      "Part V — System Maps",
+      "<span class='chapter-number'>15</span>  <span class='chapter-title'>Dependency Map</span>"
+    ]
+  },
+  {
+    "objectID": "chapter-15.html",
+    "href": "chapter-15.html",
+    "title": "16  Cross-Volume Architecture Map",
+    "section": "",
+    "text": "16.1 Beyond a Single Object\nSo far, we have studied decomposition, layering, and relation within a single object. But complex thinking rarely stays within one object. Ideas span volumes. Concepts cross between domains. Models connect to tools.\nThe cross-volume architecture map extends our mapping techniques across multiple objects, scales, or domains. It shows not just how a single object is structured, but how multiple objects relate to each other.",
+    "crumbs": [
+      "Part V — System Maps",
+      "<span class='chapter-number'>16</span>  <span class='chapter-title'>Cross-Volume Architecture Map</span>"
+    ]
+  },
+  {
+    "objectID": "chapter-15.html#dimensions-of-cross-volume-mapping",
+    "href": "chapter-15.html#dimensions-of-cross-volume-mapping",
+    "title": "16  Cross-Volume Architecture Map",
+    "section": "16.2 Dimensions of Cross-Volume Mapping",
+    "text": "16.2 Dimensions of Cross-Volume Mapping\nCross-volume maps typically organize along two or more dimensions:\n\n16.2.1 Dimension 1: Scale\nObjects at different scales may be related by composition (smaller objects compose larger ones) or by analogy (similar structure at different scales).\nExamples: - Cell → Tissue → Organ → Organism - Function → Module → Service → System - Line → Paragraph → Section → Chapter → Volume\n\n\n16.2.2 Dimension 2: Abstraction\nObjects at different levels of abstraction may be related by refinement (abstract → concrete) or by correspondence (similar structure at different levels of abstraction).\nExamples: - Principle → Policy → Standard → Implementation - Goal → Strategy → Tactic → Operation\n\n\n16.2.3 Dimension 3: Domain\nObjects from different domains may be related by analogy, translation, or dependency.\nExamples: - Business model ↔︎ Software architecture ↔︎ Physical infrastructure - Legal framework ↔︎ Regulatory framework ↔︎ Compliance system",
+    "crumbs": [
+      "Part V — System Maps",
+      "<span class='chapter-number'>16</span>  <span class='chapter-title'>Cross-Volume Architecture Map</span>"
+    ]
+  },
+  {
+    "objectID": "chapter-15.html#creating-a-cross-volume-map",
+    "href": "chapter-15.html#creating-a-cross-volume-map",
+    "title": "16  Cross-Volume Architecture Map",
+    "section": "16.3 Creating a Cross-Volume Map",
+    "text": "16.3 Creating a Cross-Volume Map\nStep 1 — Define the Scope What objects are included? Each object should have its own decomposition that can stand independently.\nStep 2 — Identify Cross-Volume Relations For each pair of objects, identify the type of relation: - Composition: One object is part of another across volumes. - Correspondence: Structures in one volume map to structures in another. - Dependency: One volume requires concepts or results from another. - Analogy: Similar patterns appear in different volumes.\nStep 3 — Choose the Representation\n\n16.3.1 Matrix Map\nRows are objects, columns are dimensions. Cells describe the relationship.\n\n\n\nObject\nScale\nAbstraction\nDomain\n\n\n\n\nVolume I\nHighest\nPrinciples\nTheory\n\n\nVolume II\nHigh\nFramework\nTheory\n\n\nVolume III\nMedium\nModels\nMixed\n\n\nVolume IV\nLow\nTechniques\nPractice\n\n\n\n\n\n16.3.2 Network Map\nObjects are nodes, cross-volume relations are edges. This is the most flexible representation but can become complex.\n\n\n16.3.3 Layer Map\nObjects are stacked by scale or abstraction level, with connections between objects at the same level.\nVolume I:  Theory ──────── Volume II:  Framework\n   │                            │\n   │                            │\nVolume III: Models ──────── Volume IV: Practice",
+    "crumbs": [
+      "Part V — System Maps",
+      "<span class='chapter-number'>16</span>  <span class='chapter-title'>Cross-Volume Architecture Map</span>"
+    ]
+  },
+  {
+    "objectID": "chapter-15.html#example-cross-volume-architecture-of-this-series",
+    "href": "chapter-15.html#example-cross-volume-architecture-of-this-series",
+    "title": "16  Cross-Volume Architecture Map",
+    "section": "16.4 Example: Cross-Volume Architecture of This Series",
+    "text": "16.4 Example: Cross-Volume Architecture of This Series\nThis volume is part of a series. A cross-volume architecture map would show:\n\nVolume I — Objects and Boundaries: Defines the fundamental entities that later volumes decompose and relate.\nVolume II — Model Structure: Provides the modeling framework that this volume uses for decomposition.\nVolume III — Dynamics and Change: Studies how decomposed objects evolve, which complements the static analysis in this volume.\nVolume IV — Decomposition, Layering, and Relation: The current volume — the structural toolkit.\n\nThe cross-volume relation is progressive: each volume builds on and refers to the ones before it. The relation type is dependency — Volume IV depends on concepts from Volumes I and II.",
+    "crumbs": [
+      "Part V — System Maps",
+      "<span class='chapter-number'>16</span>  <span class='chapter-title'>Cross-Volume Architecture Map</span>"
+    ]
+  },
+  {
+    "objectID": "chapter-15.html#using-cross-volume-maps",
+    "href": "chapter-15.html#using-cross-volume-maps",
+    "title": "16  Cross-Volume Architecture Map",
+    "section": "16.5 Using Cross-Volume Maps",
+    "text": "16.5 Using Cross-Volume Maps\nCross-volume maps serve several purposes:\n\nNavigation: Readers find related content across volumes.\nIntegration: Designers ensure that different volumes are consistent.\nGap Analysis: Planners identify missing volumes or topics.\nArchitecture Decisions: Architects determine the scope and boundaries of each volume.",
+    "crumbs": [
+      "Part V — System Maps",
+      "<span class='chapter-number'>16</span>  <span class='chapter-title'>Cross-Volume Architecture Map</span>"
+    ]
+  },
+  {
+    "objectID": "chapter-15.html#summary",
+    "href": "chapter-15.html#summary",
+    "title": "16  Cross-Volume Architecture Map",
+    "section": "16.6 Summary",
+    "text": "16.6 Summary\nCross-volume architecture maps extend mapping beyond a single object. They organize multiple objects along dimensions of scale, abstraction, and domain. They use matrix, network, and layer representations to show composition, correspondence, dependency, and analogy across volumes.",
+    "crumbs": [
+      "Part V — System Maps",
+      "<span class='chapter-number'>16</span>  <span class='chapter-title'>Cross-Volume Architecture Map</span>"
+    ]
+  },
+  {
+    "objectID": "chapter-15.html#key-takeaways",
+    "href": "chapter-15.html#key-takeaways",
+    "title": "16  Cross-Volume Architecture Map",
+    "section": "16.7 Key Takeaways",
+    "text": "16.7 Key Takeaways\n\nCross-volume maps connect multiple decomposed objects.\nThree mapping dimensions: scale, abstraction, domain.\nThree representations: matrix, network, layer.\nPurposes: navigation, integration, gap analysis, architecture decisions.",
+    "crumbs": [
+      "Part V — System Maps",
+      "<span class='chapter-number'>16</span>  <span class='chapter-title'>Cross-Volume Architecture Map</span>"
+    ]
+  },
+  {
+    "objectID": "chapter-15.html#exercises",
+    "href": "chapter-15.html#exercises",
+    "title": "16  Cross-Volume Architecture Map",
+    "section": "16.8 Exercises",
+    "text": "16.8 Exercises\n\nCreate a cross-volume map for a body of work you know — a book series, a software product suite, a set of related standards.\nIdentify a cross-volume dependency where one volume depends on another. How does the dependency manifest?\nFind a cross-volume analogy — a pattern that appears in two different domains with similar structure.",
+    "crumbs": [
+      "Part V — System Maps",
+      "<span class='chapter-number'>16</span>  <span class='chapter-title'>Cross-Volume Architecture Map</span>"
+    ]
+  },
+  {
+    "objectID": "chapter-16.html",
+    "href": "chapter-16.html",
+    "title": "17  Completeness of Decomposition",
+    "section": "",
+    "text": "17.1 The Completeness Question\nGiven a decomposition, how do we know it is complete? How do we know we have not omitted essential components? How do we know we have not included irrelevant ones?\nCompleteness of decomposition means that every significant aspect of the object is represented by at least one component. An incomplete decomposition leaves gaps — parts of the object that are not addressed by any component. These gaps lead to integration failures, missing features, and unexpected behavior.",
+    "crumbs": [
+      "Part VI — Decomposition Audit",
+      "<span class='chapter-number'>17</span>  <span class='chapter-title'>Completeness of Decomposition</span>"
+    ]
+  },
+  {
+    "objectID": "chapter-16.html#methods-for-checking-completeness",
+    "href": "chapter-16.html#methods-for-checking-completeness",
+    "title": "17  Completeness of Decomposition",
+    "section": "17.2 Methods for Checking Completeness",
+    "text": "17.2 Methods for Checking Completeness\n\n17.2.1 1. Functional Walkthrough\nWalk through every function of the object and verify that the decomposition includes a component responsible for that function. Any function that cannot be assigned to a component reveals a gap.\nExample: In a web application, walk through “user registers → user logs in → user views dashboard → user performs action → user logs out.” Each step should map to one or more components. If “password reset” has no corresponding component, the decomposition is incomplete.\n\n\n17.2.2 2. Scenario Testing\nCreate end-to-end scenarios (use cases, user stories, test cases) and trace them through the decomposition. Every step of every scenario must be handled by a component. Steps that fall through the cracks indicate incompleteness.\n\n\n17.2.3 3. Boundary Analysis\nExamine the edges of the object’s domain. What happens at the boundaries — maximum load, error conditions, unusual inputs, security threats? Each boundary condition should be addressed by a component or explicitly declared out of scope.\n\n\n17.2.4 4. Stakeholder Review\nDifferent stakeholders have different views of completeness. The developer’s view of “what the system should do” differs from the user’s, the operator’s, and the regulator’s. Review the decomposition from each stakeholder’s perspective.",
+    "crumbs": [
+      "Part VI — Decomposition Audit",
+      "<span class='chapter-number'>17</span>  <span class='chapter-title'>Completeness of Decomposition</span>"
+    ]
+  },
+  {
+    "objectID": "chapter-16.html#types-of-incompleteness",
+    "href": "chapter-16.html#types-of-incompleteness",
+    "title": "17  Completeness of Decomposition",
+    "section": "17.3 Types of Incompleteness",
+    "text": "17.3 Types of Incompleteness\n\n17.3.1 Structural Incompleteness\nA component is missing entirely. The decomposition tree has a hole.\nExample: A software architecture that includes modules for “User Management” and “Payment Processing” but no module for “Notification” — users never receive emails about their payments.\n\n\n17.3.2 Behavioral Incompleteness\nComponents exist but their behavior does not fully cover the required functions. A component handles the happy path but not error cases.\nExample: The “Payment Processing” module can process successful payments but has no logic for declined cards, expired cards, or insufficient funds.\n\n\n17.3.3 Interface Incompleteness\nComponents exist and behave correctly, but their interfaces do not provide everything that other components need. The pieces exist but cannot connect.\nExample: The “Payment Processing” module provides a processPayment() method, but the “Order Management” module also needs a refundPayment() method that does not exist.",
+    "crumbs": [
+      "Part VI — Decomposition Audit",
+      "<span class='chapter-number'>17</span>  <span class='chapter-title'>Completeness of Decomposition</span>"
+    ]
+  },
+  {
+    "objectID": "chapter-16.html#the-completeness-checklist",
+    "href": "chapter-16.html#the-completeness-checklist",
+    "title": "17  Completeness of Decomposition",
+    "section": "17.4 The Completeness Checklist",
+    "text": "17.4 The Completeness Checklist\nUse this checklist to audit any decomposition:\n\nEvery function of the object maps to at least one component.\nEvery component maps to at least one function of the object.\nAll error conditions and edge cases have corresponding components.\nAll stakeholder concerns are addressed by at least one component.\nEnd-to-end scenarios can be traced through the decomposition without gaps.\nBoundary conditions (max/min, start/end, success/failure) are covered.\nCross-cutting concerns (security, logging, metrics) are explicitly addressed.",
+    "crumbs": [
+      "Part VI — Decomposition Audit",
+      "<span class='chapter-number'>17</span>  <span class='chapter-title'>Completeness of Decomposition</span>"
+    ]
+  },
+  {
+    "objectID": "chapter-16.html#summary",
+    "href": "chapter-16.html#summary",
+    "title": "17  Completeness of Decomposition",
+    "section": "17.5 Summary",
+    "text": "17.5 Summary\nCompleteness ensures that every important aspect of the object is covered by the decomposition. Functional walkthroughs, scenario testing, boundary analysis, and stakeholder reviews are the primary methods. Incompleteness takes structural, behavioral, and interface forms. A checklist helps systematically evaluate completeness.",
+    "crumbs": [
+      "Part VI — Decomposition Audit",
+      "<span class='chapter-number'>17</span>  <span class='chapter-title'>Completeness of Decomposition</span>"
+    ]
+  },
+  {
+    "objectID": "chapter-16.html#key-takeaways",
+    "href": "chapter-16.html#key-takeaways",
+    "title": "17  Completeness of Decomposition",
+    "section": "17.6 Key Takeaways",
+    "text": "17.6 Key Takeaways\n\nCompleteness means every significant aspect of the object is represented by a component.\nFour methods: functional walkthrough, scenario testing, boundary analysis, stakeholder review.\nThree types of incompleteness: structural (missing component), behavioral (incomplete behavior), interface (incomplete connection).\nUse a checklist to systematically audit completeness.",
+    "crumbs": [
+      "Part VI — Decomposition Audit",
+      "<span class='chapter-number'>17</span>  <span class='chapter-title'>Completeness of Decomposition</span>"
+    ]
+  },
+  {
+    "objectID": "chapter-16.html#exercises",
+    "href": "chapter-16.html#exercises",
+    "title": "17  Completeness of Decomposition",
+    "section": "17.7 Exercises",
+    "text": "17.7 Exercises\n\nApply the completeness checklist to a decomposition you know. How many items pass? How many fail?\nTrace an end-to-end scenario through the decomposition. Did every step have a component? Where were the gaps?\nIdentify a case of behavioral incompleteness — a component that handles normal but not exceptional cases.",
+    "crumbs": [
+      "Part VI — Decomposition Audit",
+      "<span class='chapter-number'>17</span>  <span class='chapter-title'>Completeness of Decomposition</span>"
+    ]
+  },
+  {
+    "objectID": "chapter-17.html",
+    "href": "chapter-17.html",
+    "title": "18  Non-Overlap and Boundary Clarity",
+    "section": "",
+    "text": "18.1 The Overlap Problem\nIf completeness checks whether parts are missing, non-overlap checks whether parts are redundant. Overlapping components create confusion: which component owns a given responsibility? If two components both handle the same function, what happens when they produce different results?\nOverlap is not always absolute. Components may:",
+    "crumbs": [
+      "Part VI — Decomposition Audit",
+      "<span class='chapter-number'>18</span>  <span class='chapter-title'>Non-Overlap and Boundary Clarity</span>"
+    ]
+  },
+  {
+    "objectID": "chapter-17.html#the-overlap-problem",
+    "href": "chapter-17.html#the-overlap-problem",
+    "title": "18  Non-Overlap and Boundary Clarity",
+    "section": "",
+    "text": "Fully overlap: Two components do exactly the same thing. This is pure redundancy.\nPartially overlap: Two components share some functionality but also have unique responsibilities. This is the most common and most difficult form.\nBoundary ambiguity: Two components have an unclear dividing line. Both could handle a function, and neither is clearly responsible.\nContradictory overlap: Two components both handle a function but in incompatible ways.",
+    "crumbs": [
+      "Part VI — Decomposition Audit",
+      "<span class='chapter-number'>18</span>  <span class='chapter-title'>Non-Overlap and Boundary Clarity</span>"
+    ]
+  },
+  {
+    "objectID": "chapter-17.html#causes-of-overlap",
+    "href": "chapter-17.html#causes-of-overlap",
+    "title": "18  Non-Overlap and Boundary Clarity",
+    "section": "18.2 Causes of Overlap",
+    "text": "18.2 Causes of Overlap\n\n18.2.1 Historical Accumulation\nComponents are added over time without removing old ones. The new component overlaps with the old one because no one cleaned up.\nExample: A new “CacheService” is added for performance, but the old “DataAccessLayer” still maintains its own internal cache. Both cache the same data.\n\n\n18.2.2 Ambiguous Ownership\nMultiple teams or individuals are responsible for overlapping areas. Without clear ownership boundaries, each adds functionality independently.\n\n\n18.2.3 Scope Creep\nA component originally designed for one purpose grows to handle related purposes, eventually overlapping with neighboring components.\n\n\n18.2.4 Incomplete Refactoring\nDuring a reorganization, old components are partially replaced but not fully removed. The old and new overlap during a transition that never completes.",
+    "crumbs": [
+      "Part VI — Decomposition Audit",
+      "<span class='chapter-number'>18</span>  <span class='chapter-title'>Non-Overlap and Boundary Clarity</span>"
+    ]
+  },
+  {
+    "objectID": "chapter-17.html#methods-for-detecting-overlap",
+    "href": "chapter-17.html#methods-for-detecting-overlap",
+    "title": "18  Non-Overlap and Boundary Clarity",
+    "section": "18.3 Methods for Detecting Overlap",
+    "text": "18.3 Methods for Detecting Overlap\n\n18.3.1 Responsibility Mapping\nList every responsibility of the object. For each responsibility, identify which component owns it. If any responsibility has two owners, overlap exists.\nResponsibility         Owner\n────────────────────────────────────────\nUser authentication   Auth Module        ✓\nPayment processing    Payment Module     ✓\nInvoice generation    Payment Module     ✓\nEmail notification    Notification Module  ✓\n                      ─── AND ───\n                      Payment Module     ✗  OVERLAP\n\n\n18.3.2 Interface Comparison\nCompare the interfaces of two components. If they expose similar operations, they may overlap.\nCheck: Do any two components have methods with the same or similar names and signatures? Do they return the same or similar data types?\n\n\n18.3.3 Dependency Analysis\nIf two components both depend on the same external resources or both provide the same service to the same consumers, they may overlap.",
+    "crumbs": [
+      "Part VI — Decomposition Audit",
+      "<span class='chapter-number'>18</span>  <span class='chapter-title'>Non-Overlap and Boundary Clarity</span>"
+    ]
+  },
+  {
+    "objectID": "chapter-17.html#resolution-strategies",
+    "href": "chapter-17.html#resolution-strategies",
+    "title": "18  Non-Overlap and Boundary Clarity",
+    "section": "18.4 Resolution Strategies",
+    "text": "18.4 Resolution Strategies\nOnce overlap is detected, four strategies are available:\n\nMerge: Combine the overlapping components into a single component. This is the simplest resolution when overlap is significant.\nSplit: Separate the overlapping part into its own component and extract it from both overlapping components.\nDelegation: One component delegates the shared responsibility to the other. The overlap is resolved by assigning ownership.\nRedefinition: Redefine the boundaries of both components so that the overlap is eliminated by clarifying responsibilities.",
+    "crumbs": [
+      "Part VI — Decomposition Audit",
+      "<span class='chapter-number'>18</span>  <span class='chapter-title'>Non-Overlap and Boundary Clarity</span>"
+    ]
+  },
+  {
+    "objectID": "chapter-17.html#example-resolving-overlap",
+    "href": "chapter-17.html#example-resolving-overlap",
+    "title": "18  Non-Overlap and Boundary Clarity",
+    "section": "18.5 Example: Resolving Overlap",
+    "text": "18.5 Example: Resolving Overlap\nScenario: A system has ReportGenerator and DataExporter. Both have a formatToCSV() method. The implementations are nearly identical.\nResolution — Merge: Create a single CSVFormatter component and have both ReportGenerator and DataExporter use it as a dependency.\nBefore:\nReportGenerator.formatToCSV()        # duplicate code\nDataExporter.formatToCSV()           # duplicate code\nAfter:\nCSVFormatter.format(data) → CSV\nReportGenerator → uses → CSVFormatter\nDataExporter → uses → CSVFormatter",
+    "crumbs": [
+      "Part VI — Decomposition Audit",
+      "<span class='chapter-number'>18</span>  <span class='chapter-title'>Non-Overlap and Boundary Clarity</span>"
+    ]
+  },
+  {
+    "objectID": "chapter-17.html#boundary-clarity",
+    "href": "chapter-17.html#boundary-clarity",
+    "title": "18  Non-Overlap and Boundary Clarity",
+    "section": "18.6 Boundary Clarity",
+    "text": "18.6 Boundary Clarity\nNon-overlap is ultimately about boundary clarity. A clear boundary between two components answers:\n\nWhat does each component own?\nWhere does one component’s responsibility end and the other’s begin?\nHow do they communicate across the boundary?\n\nA boundary is clear when:\n\nA developer can determine which component owns a given piece of functionality without asking.\nThe interface between components is well-defined and minimal.\nThere is no ambiguity about where a new feature should be added.",
+    "crumbs": [
+      "Part VI — Decomposition Audit",
+      "<span class='chapter-number'>18</span>  <span class='chapter-title'>Non-Overlap and Boundary Clarity</span>"
+    ]
+  },
+  {
+    "objectID": "chapter-17.html#summary",
+    "href": "chapter-17.html#summary",
+    "title": "18  Non-Overlap and Boundary Clarity",
+    "section": "18.7 Summary",
+    "text": "18.7 Summary\nOverlap contradicts the purpose of decomposition. It creates confusion, redundancy, and inconsistency. Detecting overlap requires responsibility mapping, interface comparison, and dependency analysis. Resolution strategies include merge, split, delegation, and redefinition. Clear boundaries are the ultimate goal.",
+    "crumbs": [
+      "Part VI — Decomposition Audit",
+      "<span class='chapter-number'>18</span>  <span class='chapter-title'>Non-Overlap and Boundary Clarity</span>"
+    ]
+  },
+  {
+    "objectID": "chapter-17.html#key-takeaways",
+    "href": "chapter-17.html#key-takeaways",
+    "title": "18  Non-Overlap and Boundary Clarity",
+    "section": "18.8 Key Takeaways",
+    "text": "18.8 Key Takeaways\n\nOverlap creates redundancy and confusion; it undermines decomposition.\nFour types: full overlap, partial overlap, boundary ambiguity, contradictory overlap.\nDetection methods: responsibility mapping, interface comparison, dependency analysis.\nResolution strategies: merge, split, delegation, redefinition.\nA clear boundary leaves no doubt about ownership.",
+    "crumbs": [
+      "Part VI — Decomposition Audit",
+      "<span class='chapter-number'>18</span>  <span class='chapter-title'>Non-Overlap and Boundary Clarity</span>"
+    ]
+  },
+  {
+    "objectID": "chapter-17.html#exercises",
+    "href": "chapter-17.html#exercises",
+    "title": "18  Non-Overlap and Boundary Clarity",
+    "section": "18.9 Exercises",
+    "text": "18.9 Exercises\n\nIdentify an overlap in a system you know. What type is it? How would you resolve it?\nMap the responsibilities of two components that may overlap. For each responsibility, assign ownership. Where does ambiguity appear?\nPractice boundary redefinition: take two components with unclear boundaries and write a one-sentence description of each that makes the boundary clear.",
+    "crumbs": [
+      "Part VI — Decomposition Audit",
+      "<span class='chapter-number'>18</span>  <span class='chapter-title'>Non-Overlap and Boundary Clarity</span>"
+    ]
+  },
+  {
+    "objectID": "chapter-18.html",
+    "href": "chapter-18.html",
+    "title": "19  The Component-Layer-Relation Model",
+    "section": "",
+    "text": "19.1 The Need for a Unified Model\nThroughout this volume, we have studied three dimensions of structure:\nThese dimensions are not independent. Every component belongs to a category. Every category exists at a layer. Every layer connects through relations. A complete model of a complex object must integrate all three.\nThe Component-Layer-Relation (CLR) model is that integration. It is a reusable framework for describing the structure of any complex object.",
+    "crumbs": [
+      "Part VI — Decomposition Audit",
+      "<span class='chapter-number'>19</span>  <span class='chapter-title'>The Component-Layer-Relation Model</span>"
+    ]
+  },
+  {
+    "objectID": "chapter-18.html#the-need-for-a-unified-model",
+    "href": "chapter-18.html#the-need-for-a-unified-model",
+    "title": "19  The Component-Layer-Relation Model",
+    "section": "",
+    "text": "Components: The parts produced by decomposition (Part I).\nCategories and Layers: The grouping of parts by similarity or abstraction level (Parts II and III).\nRelations and Maps: The connections between parts (Parts IV and V).",
+    "crumbs": [
+      "Part VI — Decomposition Audit",
+      "<span class='chapter-number'>19</span>  <span class='chapter-title'>The Component-Layer-Relation Model</span>"
+    ]
+  },
+  {
+    "objectID": "chapter-18.html#the-clr-model",
+    "href": "chapter-18.html#the-clr-model",
+    "title": "19  The Component-Layer-Relation Model",
+    "section": "19.2 The CLR Model",
+    "text": "19.2 The CLR Model\nThe CLR model has three elements:\n\n19.2.1 Elements\n\nComponents (C): The atomic units of the object. Each component has a name, a purpose, and a boundary.\nLayers (L): The levels of organization. Each layer has a name, an abstraction level, and a set of components that belong to it.\nRelations (R): The connections. Each relation has a type, a direction, and a pair (or set) of components it connects.\n\n\n\n19.2.2 Structure\nThe CLR model is defined by three mappings:\n\nComponent-to-Layer (C → L): Each component belongs to exactly one layer.\nComponent-to-Component Relations (C ↔︎ C): Each relation connects two or more components.\nLayer-to-Layer Relations (L ↔︎ L): Layers themselves have relations (typically dependency, sequence, or composition).\n\n\n\n19.2.3 Formalization\nA CLR model can be represented as a triple:\nCLR = (C, L, R)\nWhere:\n\nC = {c₁, c₂, ..., cₙ} is a set of components.\nL = {l₁, l₂, ..., lₘ} is a set of layers, with a partial order ≤ indicating abstraction level.\nR = {r₁, r₂, ..., rₖ} is a set of relations, each defined as a tuple (type, source, target).\n\nWith the constraint that each component maps to exactly one layer:\nlayer: C → L",
+    "crumbs": [
+      "Part VI — Decomposition Audit",
+      "<span class='chapter-number'>19</span>  <span class='chapter-title'>The Component-Layer-Relation Model</span>"
+    ]
+  },
+  {
+    "objectID": "chapter-18.html#building-a-clr-model",
+    "href": "chapter-18.html#building-a-clr-model",
+    "title": "19  The Component-Layer-Relation Model",
+    "section": "19.3 Building a CLR Model",
+    "text": "19.3 Building a CLR Model\n\n19.3.1 Step 1 — Identify the Object\nDefine the boundary of the object being modeled. What is inside? What is outside? The boundary defines the scope.\n\n\n19.3.2 Step 2 — Decompose into Components\nApply the principles from Part I. Identify the components that make up the object. Validate for cohesion, separation, information hiding, and balanced size.\n\n\n19.3.3 Step 3 — Assign to Layers\nGroup components into layers (Part III). Each component should belong to exactly one layer. The layers should form a coherent stack from foundation to application.\n\n\n19.3.4 Step 4 — Map Relations\nIdentify the relations between components (Chapter 10) and between layers. Document both the inter-component and inter-layer relations.\n\n\n19.3.5 Step 5 — Document\nRecord the model in a structured format:\nobject: \"Order Processing System\"\nlayers:\n  - name: \"Presentation\"\n    components:\n      - \"OrderForm\"\n      - \"OrderHistoryView\"\n      - \"PaymentForm\"\n  - name: \"Business Logic\"\n    components:\n      - \"OrderService\"\n      - \"PaymentService\"\n      - \"InventoryService\"\n  - name: \"Data\"\n    components:\n      - \"OrderRepository\"\n      - \"PaymentRepository\"\n      - \"ProductRepository\"\nrelations:\n  - source: \"OrderForm\"\n    target: \"OrderService\"\n    type: \"dependency\"\n  - source: \"OrderService\"\n    target: \"OrderRepository\"\n    type: \"dependency\"\n  - source: \"PaymentService\"\n    target: \"InventoryService\"\n    type: \"condition\"",
+    "crumbs": [
+      "Part VI — Decomposition Audit",
+      "<span class='chapter-number'>19</span>  <span class='chapter-title'>The Component-Layer-Relation Model</span>"
+    ]
+  },
+  {
+    "objectID": "chapter-18.html#using-the-clr-model",
+    "href": "chapter-18.html#using-the-clr-model",
+    "title": "19  The Component-Layer-Relation Model",
+    "section": "19.4 Using the CLR Model",
+    "text": "19.4 Using the CLR Model\nThe CLR model is not just a documentation tool. It is an analytical framework:\n\n19.4.1 For Design\nBefore building a complex object, construct the CLR model. It reveals gaps, overlaps, and missing relations before they become expensive problems.\n\n\n19.4.2 For Analysis\nGiven an existing complex object, construct the CLR model from the current state. Compare it with the intended model. Discrepancies reveal where the object has drifted from its design.\n\n\n19.4.3 For Communication\nA CLR model communicates the structure of a complex object more effectively than prose. It is a shared language for architects, developers, managers, and stakeholders.",
+    "crumbs": [
+      "Part VI — Decomposition Audit",
+      "<span class='chapter-number'>19</span>  <span class='chapter-title'>The Component-Layer-Relation Model</span>"
+    ]
+  },
+  {
+    "objectID": "chapter-18.html#example-clr-model-in-practice",
+    "href": "chapter-18.html#example-clr-model-in-practice",
+    "title": "19  The Component-Layer-Relation Model",
+    "section": "19.5 Example: CLR Model in Practice",
+    "text": "19.5 Example: CLR Model in Practice\nConsider an e-commerce platform. The CLR model reveals:\n\nPresentation Layer: ProductCatalog UI, ShoppingCart UI, Checkout UI, UserProfile UI\nBusiness Logic Layer: CatalogService, CartService, OrderService, PaymentService, UserService\nData Layer: ProductRepository, CartRepository, OrderRepository, UserRepository\nInfrastructure Layer: Database, Cache, MessageQueue\n\nRelations: - All presentation components depend on their corresponding business logic components. - CartService depends on ProductRepository (to validate stock) and OrderService (to convert cart to order). - PaymentService depends on OrderService (to verify order status). - All business logic components depend on their corresponding repositories.\nThis model is reusable. The same pattern of layers, components, and relations can be applied to different e-commerce platforms with different implementations.",
+    "crumbs": [
+      "Part VI — Decomposition Audit",
+      "<span class='chapter-number'>19</span>  <span class='chapter-title'>The Component-Layer-Relation Model</span>"
+    ]
+  },
+  {
+    "objectID": "chapter-18.html#summary",
+    "href": "chapter-18.html#summary",
+    "title": "19  The Component-Layer-Relation Model",
+    "section": "19.6 Summary",
+    "text": "19.6 Summary\nThe Component-Layer-Relation model integrates the three dimensions of structural analysis into a unified framework. It provides a structured way to describe, analyze, and communicate the architecture of any complex object. Building a CLR model is a five-step process: identify, decompose, assign, map, document. Using it for design, analysis, and communication makes complex structures manageable.",
+    "crumbs": [
+      "Part VI — Decomposition Audit",
+      "<span class='chapter-number'>19</span>  <span class='chapter-title'>The Component-Layer-Relation Model</span>"
+    ]
+  },
+  {
+    "objectID": "chapter-18.html#key-takeaways",
+    "href": "chapter-18.html#key-takeaways",
+    "title": "19  The Component-Layer-Relation Model",
+    "section": "19.7 Key Takeaways",
+    "text": "19.7 Key Takeaways\n\nThe CLR model integrates components, layers, and relations into one framework.\nThree elements: components (C), layers (L), relations (R).\nEach component belongs to exactly one layer.\nFive-step building process: identify → decompose → assign → map → document.\nUses: design validation, architectural analysis, team communication.",
+    "crumbs": [
+      "Part VI — Decomposition Audit",
+      "<span class='chapter-number'>19</span>  <span class='chapter-title'>The Component-Layer-Relation Model</span>"
+    ]
+  },
+  {
+    "objectID": "chapter-18.html#exercises",
+    "href": "chapter-18.html#exercises",
+    "title": "19  The Component-Layer-Relation Model",
+    "section": "19.8 Exercises",
+    "text": "19.8 Exercises\n\nBuild a CLR model for a system you know well. Follow the five-step process.\nCompare your CLR model with the actual system. Where do they differ? What does the difference reveal?\nUse the CLR model to communicate the system to someone unfamiliar with it. Does the model make the structure clearer than a verbal description?\n\n\nThis concludes Volume IV — Decomposition, Layering, and Relation. The framework presented here — components, layers, categories, relations, maps, and audit — is intended as a reusable toolkit for understanding, designing, and communicating the structure of any complex object.",
+    "crumbs": [
+      "Part VI — Decomposition Audit",
+      "<span class='chapter-number'>19</span>  <span class='chapter-title'>The Component-Layer-Relation Model</span>"
+    ]
+  },
+  {
+    "objectID": "summary.html",
+    "href": "summary.html",
+    "title": "20  Summary",
+    "section": "",
+    "text": "20.1 The Arc of the Volume\nThis volume began with a question: How can complexity be broken into parts without being broken into fragments?\nThe answer, developed across six parts and eighteen chapters, is that decomposition is not a single act but a disciplined practice with multiple dimensions. Breaking an object is only the first step. The broken pieces must be classified into categories, organized into layers, connected through relations, visualized in maps, and audited for quality.",
+    "crumbs": [
+      "<span class='chapter-number'>20</span>  <span class='chapter-title'>Summary</span>"
+    ]
+  },
+  {
+    "objectID": "summary.html#the-six-practices",
+    "href": "summary.html#the-six-practices",
+    "title": "20  Summary",
+    "section": "20.2 The Six Practices",
+    "text": "20.2 The Six Practices\n\n20.2.1 Part I — Decomposition\nWe learned why decomposition is necessary (cognitive accessibility, parallel work, error isolation, reuse) and what makes a good decomposition (cohesion, separation of concerns, information hiding, balanced size). We also learned the danger of over-decomposition: fragmentation that makes the whole harder, not easier, to understand.\n\n\n20.2.2 Part II — Classification\nDecomposition produces parts; classification groups them. Good classification is mutually exclusive, exhaustive, consistent in basis, and usefully granular. Bad classification — overlapping, incomplete, inconsistent, falsely precise — distorts the object it is meant to clarify.\n\n\n20.2.3 Part III — Layers and Levels\nLayers provide vertical organization. Components at different levels of abstraction are stacked so that each layer serves the one above and uses the one below. The challenge of cross-layer connection is to maintain separation without creating isolation. Interfaces, dependency injection, events, and shared models are the mechanisms.\n\n\n20.2.4 Part IV — Relations and Dependencies\nRelations connect components into systems. The seven fundamental types — cause, condition, dependency, sequence, contrast, composition, constraint — cover most meaningful connections. Dependency, in particular, determines how change propagates through a system. Managing dependency direction and strength is central to architectural quality.\n\n\n20.2.5 Part V — System Maps\nVisualization makes structure visible. Whole-part maps show containment. Dependency maps show influence. Cross-volume maps show connections across scales and domains. Each map type serves a different purpose and reveals a different aspect of structure.\n\n\n20.2.6 Part VI — Decomposition Audit\nDecomposition must be evaluated. Completeness checks for missing parts. Non-overlap checks for redundant parts. The Component-Layer-Relation (CLR) model integrates all dimensions into a reusable framework for describing, analyzing, and communicating structure.",
+    "crumbs": [
+      "<span class='chapter-number'>20</span>  <span class='chapter-title'>Summary</span>"
+    ]
+  },
+  {
+    "objectID": "summary.html#the-core-insight",
+    "href": "summary.html#the-core-insight",
+    "title": "20  Summary",
+    "section": "20.3 The Core Insight",
+    "text": "20.3 The Core Insight\nThe core insight of this volume is that structure is not a single thing. It has multiple dimensions — component, category, layer, relation, map, audit — and each dimension requires its own set of concepts, techniques, and evaluation criteria.\nA complex object is well-understood not when it has been decomposed, but when its decomposition has been classified, layered, related, mapped, and audited. At that point, the object has been “taken apart” in a way that preserves — and indeed reveals — its wholeness.",
+    "crumbs": [
+      "<span class='chapter-number'>20</span>  <span class='chapter-title'>Summary</span>"
+    ]
+  },
+  {
+    "objectID": "summary.html#looking-forward",
+    "href": "summary.html#looking-forward",
+    "title": "20  Summary",
+    "section": "20.4 Looking Forward",
+    "text": "20.4 Looking Forward\nThis volume has focused on static structure. The natural next question is about dynamics: how do decomposed objects change over time? How do they evolve? How do they respond to forces that push them toward fragmentation or integration? These questions are the subject of the next volume in this series.",
+    "crumbs": [
+      "<span class='chapter-number'>20</span>  <span class='chapter-title'>Summary</span>"
+    ]
+  },
+  {
+    "objectID": "summary.html#key-takeaways-from-the-volume",
+    "href": "summary.html#key-takeaways-from-the-volume",
+    "title": "20  Summary",
+    "section": "20.5 Key Takeaways from the Volume",
+    "text": "20.5 Key Takeaways from the Volume\n\nDecompose only when the cost of understanding the whole exceeds the cost of managing the parts.\nGood decomposition follows the natural structure of the object.\nClassification organizes parts; bad classification is worse than none.\nLayers separate abstraction levels; cross-layer connections prevent isolation.\nSeven relation types connect components into systems.\nDependency direction determines how change propagates.\nMaps make structure visible — use whole-part, dependency, and cross-volume maps.\nAudit decomposition for completeness and non-overlap.\nThe CLR model integrates components, layers, and relations into a unified framework.\nThe goal is not to fragment, but to reveal wholeness through structure.",
+    "crumbs": [
+      "<span class='chapter-number'>20</span>  <span class='chapter-title'>Summary</span>"
+    ]
+  },
+  {
+    "objectID": "references.html",
+    "href": "references.html",
+    "title": "References",
+    "section": "",
+    "text": "Conway, Melvin E. 1968. “How Do Committees Invent?”\nDatamation 14 (4): 28–31.\n\n\nMiller, George A. 1956. “The Magical Number Seven, Plus or Minus\nTwo: Some Limits on Our Capacity for Processing Information.”\nPsychological Review 63 (2): 81–97. https://doi.org/10.1037/h0043158.",
+    "crumbs": [
+      "References"
+    ]
+  }
+]
