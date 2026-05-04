@@ -134,7 +134,7 @@ ul.task-list li input[type="checkbox"] {
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./chapter-01.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">2</span>&nbsp; <span class="chapter-title">Why Decompose?</span></span></a>
+ <span class="menu-text"><span class="chapter-number">2</span>&nbsp; <span class="chapter-title">Why Decompose</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
@@ -319,18 +319,9 @@ ul.task-list li input[type="checkbox"] {
    
   <ul>
   <li><a href="#the-whole-part-relation" id="toc-the-whole-part-relation" class="nav-link active" data-scroll-target="#the-whole-part-relation"><span class="header-section-number">14.1</span> The Whole-Part Relation</a></li>
-  <li><a href="#types-of-whole-part-maps" id="toc-types-of-whole-part-maps" class="nav-link" data-scroll-target="#types-of-whole-part-maps"><span class="header-section-number">14.2</span> Types of Whole-Part Maps</a>
-  <ul class="collapse">
-  <li><a href="#tree-map" id="toc-tree-map" class="nav-link" data-scroll-target="#tree-map"><span class="header-section-number">14.2.1</span> 1. Tree Map</a></li>
-  <li><a href="#containment-diagram" id="toc-containment-diagram" class="nav-link" data-scroll-target="#containment-diagram"><span class="header-section-number">14.2.2</span> 2. Containment Diagram</a></li>
-  <li><a href="#matrix-map" id="toc-matrix-map" class="nav-link" data-scroll-target="#matrix-map"><span class="header-section-number">14.2.3</span> 3. Matrix Map</a></li>
-  </ul></li>
-  <li><a href="#creating-a-whole-part-map" id="toc-creating-a-whole-part-map" class="nav-link" data-scroll-target="#creating-a-whole-part-map"><span class="header-section-number">14.3</span> Creating a Whole-Part Map</a></li>
-  <li><a href="#example-whole-part-map-of-a-book" id="toc-example-whole-part-map-of-a-book" class="nav-link" data-scroll-target="#example-whole-part-map-of-a-book"><span class="header-section-number">14.4</span> Example: Whole-Part Map of a Book</a></li>
-  <li><a href="#reading-a-whole-part-map" id="toc-reading-a-whole-part-map" class="nav-link" data-scroll-target="#reading-a-whole-part-map"><span class="header-section-number">14.5</span> Reading a Whole-Part Map</a></li>
-  <li><a href="#summary" id="toc-summary" class="nav-link" data-scroll-target="#summary"><span class="header-section-number">14.6</span> Summary</a></li>
-  <li><a href="#key-takeaways" id="toc-key-takeaways" class="nav-link" data-scroll-target="#key-takeaways"><span class="header-section-number">14.7</span> Key Takeaways</a></li>
-  <li><a href="#exercises" id="toc-exercises" class="nav-link" data-scroll-target="#exercises"><span class="header-section-number">14.8</span> Exercises</a></li>
+  <li><a href="#types-of-whole-part-maps" id="toc-types-of-whole-part-maps" class="nav-link" data-scroll-target="#types-of-whole-part-maps"><span class="header-section-number">14.2</span> Types of Whole-Part Maps</a></li>
+  <li><a href="#creating-and-reading-a-whole-part-map" id="toc-creating-and-reading-a-whole-part-map" class="nav-link" data-scroll-target="#creating-and-reading-a-whole-part-map"><span class="header-section-number">14.3</span> Creating and Reading a Whole-Part Map</a></li>
+  <li><a href="#chapter-summary" id="toc-chapter-summary" class="nav-link" data-scroll-target="#chapter-summary"><span class="header-section-number">14.4</span> Chapter Summary</a></li>
   </ul>
 </nav>
     </div>
@@ -356,102 +347,138 @@ ul.task-list li input[type="checkbox"] {
 </header>
 
 
-<blockquote class="blockquote">
-<p><strong>How to map the relation between an object and its components.</strong></p>
-</blockquote>
 <section id="the-whole-part-relation" class="level2" data-number="14.1">
 <h2 data-number="14.1" class="anchored" data-anchor-id="the-whole-part-relation"><span class="header-section-number">14.1</span> The Whole-Part Relation</h2>
-<p>Every decomposition creates a whole-part relationship. The whole is the original object; the parts are the components produced by decomposition. The whole-part map is a visual representation of this relationship.</p>
-<p>A whole-part map answers three questions:</p>
-<ul>
-<li>What are the parts?</li>
-<li>How do the parts fit together to form the whole?</li>
-<li>What is the structure of the whole as composed of its parts?</li>
-</ul>
+<p>Every decomposition creates a whole-part relationship. The whole is the original object; the parts are the components produced by decomposition. The whole-part map is a visual representation of this relationship, and it is the most fundamental visualization tool in the structural analyst’s toolkit.</p>
+<p>A whole-part map answers three essential questions. What are the parts? How do the parts fit together to form the whole? What is the structure of the whole as composed of its parts? These questions seem simple, but answering them thoroughly reveals the structure of any complex object at a glance.</p>
+<p>The whole-part map serves both as a design tool and as a communication tool. During design, it reveals gaps, imbalances, and missing components. During communication, it provides a shared visual language that transcends prose descriptions. A well-constructed whole-part map conveys in seconds what paragraphs of text would struggle to explain.</p>
+<p>In summary, the whole-part map is the fundamental visualization of decomposition. It shows what the parts are and how they fit together, serving both analysis and communication.</p>
 </section>
 <section id="types-of-whole-part-maps" class="level2" data-number="14.2">
 <h2 data-number="14.2" class="anchored" data-anchor-id="types-of-whole-part-maps"><span class="header-section-number">14.2</span> Types of Whole-Part Maps</h2>
-<section id="tree-map" class="level3" data-number="14.2.1">
-<h3 data-number="14.2.1" class="anchored" data-anchor-id="tree-map"><span class="header-section-number">14.2.1</span> 1. Tree Map</h3>
-<p>The most common representation. The whole is the root. Parts are branches. Sub-parts are sub-branches. The tree shows the containment hierarchy.</p>
-<p><strong>Advantages</strong>: Simple, familiar, works at any scale. <strong>Disadvantages</strong>: Does not show relations between sibling parts.</p>
+<p>Three major types of whole-part maps serve different situations. The <strong>tree map</strong> is the most common representation. The whole is the root, parts are branches, and sub-parts are sub-branches showing the containment hierarchy. The tree map is simple, familiar, and works at any scale. Its primary disadvantage is that it does not show relations between sibling parts.</p>
+<p>The <strong>containment diagram</strong> uses nested visual boundaries where the whole is a container and the parts are contained within it, represented as physical boxes or circles nested inside a larger box. The containment diagram is intuitive and shows relative sizes and containment relationships clearly. It becomes cluttered with many parts and does not scale beyond approximately twenty components.</p>
+<p>The <strong>matrix map</strong> uses rows and columns to represent different dimensions of the decomposition, with cells representing combinations of those dimensions. The matrix map is useful when an object is decomposed along multiple axes, such as by function and by location. It shows multi-dimensional decomposition clearly but requires well-defined dimensions and is harder to read at a glance than a tree or diagram.</p>
+<p>In summary, the choice of map type depends on the nature of the decomposition. Tree maps are the default for hierarchical decompositions. Containment diagrams excel for showing relative size and nesting. Matrix maps are essential for multi-dimensional decompositions.</p>
 </section>
-<section id="containment-diagram" class="level3" data-number="14.2.2">
-<h3 data-number="14.2.2" class="anchored" data-anchor-id="containment-diagram"><span class="header-section-number">14.2.2</span> 2. Containment Diagram</h3>
-<p>A visual representation where the whole is a container and the parts are contained within it. Physical boxes or circles nested inside a larger box.</p>
-<p><strong>Advantages</strong>: Intuitive, shows relative sizes, emphasizes containment. <strong>Disadvantages</strong>: Becomes cluttered with many parts.</p>
+<section id="creating-and-reading-a-whole-part-map" class="level2" data-number="14.3">
+<h2 data-number="14.3" class="anchored" data-anchor-id="creating-and-reading-a-whole-part-map"><span class="header-section-number">14.3</span> Creating and Reading a Whole-Part Map</h2>
+<p>Creating a whole-part map follows four steps. The first step is to identify the whole by defining the boundary of the object being mapped. What is included and what is excluded? Without a clear boundary, the map has no edges. The second step is to identify the parts by listing the components of the decomposition, validating each against the criteria of cohesion, separation, information hiding, and balance from Chapter 2. The third step is to identify the structure by determining how the parts relate within the whole — whether they are sequential, hierarchical, or networked. The fourth step is to choose the representation: tree map, containment diagram, or matrix map, based on the nature of the decomposition and the needs of the audience.</p>
+<p>Reading a whole-part map requires attention to four dimensions. <strong>Depth</strong> reveals how many levels of decomposition exist: shallow maps of one to two levels are common for simple objects, while deep maps of four or more levels suggest significant complexity. <strong>Breadth</strong> shows how many parts exist at each level: broad maps of ten or more parts at a single level may indicate insufficient grouping. <strong>Balance</strong> reveals whether the branches of the tree are roughly equal: one enormous branch with many tiny branches suggests uneven decomposition. <strong>Gaps</strong> show whether there are parts of the object that appear nowhere on the map, indicating incomplete decomposition.</p>
+<p>In summary, creating a whole-part map is a four-step process, and reading a well-constructed map reveals depth, breadth, balance, and gaps. The map is a diagnostic tool as much as a descriptive one.</p>
 </section>
-<section id="matrix-map" class="level3" data-number="14.2.3">
-<h3 data-number="14.2.3" class="anchored" data-anchor-id="matrix-map"><span class="header-section-number">14.2.3</span> 3. Matrix Map</h3>
-<p>Rows and columns represent different dimensions of the decomposition. Cells represent combinations. Useful when an object is decomposed along multiple axes.</p>
-<p><strong>Advantages</strong>: Shows multi-dimensional decomposition clearly. <strong>Disadvantages</strong>: Requires well-defined dimensions, harder to read at a glance.</p>
-</section>
-</section>
-<section id="creating-a-whole-part-map" class="level2" data-number="14.3">
-<h2 data-number="14.3" class="anchored" data-anchor-id="creating-a-whole-part-map"><span class="header-section-number">14.3</span> Creating a Whole-Part Map</h2>
-<p>The process has four steps:</p>
-<p><strong>Step 1 — Identify the Whole</strong> Define the boundary of the object being mapped. What is included? What is excluded? Without a clear boundary, the map has no edges.</p>
-<p><strong>Step 2 — Identify the Parts</strong> List the components of the decomposition. For each component, identify its boundary. Use the criteria from Chapter 2 (cohesion, separation, hiding, balance) to validate.</p>
-<p><strong>Step 3 — Identify the Structure</strong> Determine how the parts relate to each other within the whole. Are they sequential? Hierarchical? Networked? The structure determines the map’s layout.</p>
-<p><strong>Step 4 — Choose the Representation</strong> Select the map type that best communicates the structure. For most purposes, a tree map is the right starting point.</p>
-</section>
-<section id="example-whole-part-map-of-a-book" class="level2" data-number="14.4">
-<h2 data-number="14.4" class="anchored" data-anchor-id="example-whole-part-map-of-a-book"><span class="header-section-number">14.4</span> Example: Whole-Part Map of a Book</h2>
-<p>A book’s whole-part map is naturally a tree:</p>
-<pre><code>Book
-├── Front Matter
-│   ├── Title Page
-│   ├── Preface
-│   └── Table of Contents
-├── Body
-│   ├── Part I
-│   │   ├── Chapter 1
-│   │   ├── Chapter 2
-│   │   └── Chapter 3
-│   ├── Part II
-│   │   ├── Chapter 4
-│   │   ├── Chapter 5
-│   │   └── Chapter 6
-│   └── Part III
-│       ├── Chapter 7
-│       ├── Chapter 8
-│       └── Chapter 9
-└── Back Matter
-    ├── Appendices
-    ├── Bibliography
-    └── Index</code></pre>
-<p>This map reveals the structure at a glance. It does not show what each chapter is about (that is the role of the chapter-level map), but it shows how the book is organized and how the parts relate.</p>
-</section>
-<section id="reading-a-whole-part-map" class="level2" data-number="14.5">
-<h2 data-number="14.5" class="anchored" data-anchor-id="reading-a-whole-part-map"><span class="header-section-number">14.5</span> Reading a Whole-Part Map</h2>
-<p>A well-constructed whole-part map communicates:</p>
-<ul>
-<li><strong>Depth</strong>: How many levels of decomposition exist? Shallow maps (1–2 levels) are common for simple objects. Deep maps (4+ levels) suggest significant complexity.</li>
-<li><strong>Breadth</strong>: How many parts at each level? Broad maps (10+ parts at one level) may indicate insufficient grouping.</li>
-<li><strong>Balance</strong>: Are the branches of the tree roughly balanced? A map with one enormous branch and many tiny branches suggests uneven decomposition.</li>
-<li><strong>Gaps</strong>: Are there parts of the object that appear nowhere on the map? Gaps indicate incomplete decomposition.</li>
-</ul>
-</section>
-<section id="summary" class="level2" data-number="14.6">
-<h2 data-number="14.6" class="anchored" data-anchor-id="summary"><span class="header-section-number">14.6</span> Summary</h2>
-<p>The whole-part map is the fundamental visualization of a decomposition. It shows what the parts are and how they fit together. Tree maps, containment diagrams, and matrix maps serve different situations. The map should reveal depth, breadth, balance, and gaps.</p>
-</section>
-<section id="key-takeaways" class="level2" data-number="14.7">
-<h2 data-number="14.7" class="anchored" data-anchor-id="key-takeaways"><span class="header-section-number">14.7</span> Key Takeaways</h2>
-<ul>
-<li>The whole-part map visualizes the relationship between an object and its components.</li>
-<li>Three map types: tree, containment diagram, matrix.</li>
-<li>Four-step creation process: identify whole, identify parts, identify structure, choose representation.</li>
-<li>Reading a map reveals depth, breadth, balance, and gaps.</li>
-</ul>
-</section>
-<section id="exercises" class="level2" data-number="14.8">
-<h2 data-number="14.8" class="anchored" data-anchor-id="exercises"><span class="header-section-number">14.8</span> Exercises</h2>
-<ol type="1">
-<li>Create a whole-part tree map for a system you know. Go at least three levels deep.</li>
-<li>Is your map balanced? Identify any branches that are significantly larger or smaller than others.</li>
-<li>Convert your tree map into a containment diagram. Which representation is more informative?</li>
-</ol>
+<section id="chapter-summary" class="level2" data-number="14.4">
+<h2 data-number="14.4" class="anchored" data-anchor-id="chapter-summary"><span class="header-section-number">14.4</span> Chapter Summary</h2>
+<p>The whole-part map is the fundamental visualization of decomposition. The following table consolidates the essential knowledge from this chapter.</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 24%">
+<col style="width: 19%">
+<col style="width: 26%">
+<col style="width: 29%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Map Type</th>
+<th>Format</th>
+<th>Strengths</th>
+<th>Weaknesses</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Tree map</td>
+<td>Root with branches</td>
+<td>Simple, familiar, scales well</td>
+<td>No sibling relations shown</td>
+</tr>
+<tr class="even">
+<td>Containment diagram</td>
+<td>Nested boxes</td>
+<td>Intuitive, shows relative size</td>
+<td>Cluttered with many parts</td>
+</tr>
+<tr class="odd">
+<td>Matrix map</td>
+<td>Rows and columns</td>
+<td>Shows multi-dimensional decomposition</td>
+<td>Requires well-defined dimensions</td>
+</tr>
+</tbody>
+</table>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 31%">
+<col style="width: 29%">
+<col style="width: 38%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Creation Step</th>
+<th>Key Question</th>
+<th>Pitfall to Avoid</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Identify whole</td>
+<td>What is included and excluded?</td>
+<td>Fuzzy or missing boundary</td>
+</tr>
+<tr class="even">
+<td>Identify parts</td>
+<td>What are the components?</td>
+<td>Including components that fail cohesion check</td>
+</tr>
+<tr class="odd">
+<td>Identify structure</td>
+<td>How do parts relate within the whole?</td>
+<td>Assuming all parts are peers</td>
+</tr>
+<tr class="even">
+<td>Choose representation</td>
+<td>Which map type best communicates?</td>
+<td>Using a tree when a matrix is needed</td>
+</tr>
+</tbody>
+</table>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 38%">
+<col style="width: 34%">
+<col style="width: 28%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Reading Dimension</th>
+<th>What It Reveals</th>
+<th>Warning Sign</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Depth</td>
+<td>Number of decomposition levels</td>
+<td>4+ levels: significant complexity</td>
+</tr>
+<tr class="even">
+<td>Breadth</td>
+<td>Number of parts per level</td>
+<td>10+ parts: possible insufficient grouping</td>
+</tr>
+<tr class="odd">
+<td>Balance</td>
+<td>Evenness of branches</td>
+<td>One large branch: uneven decomposition</td>
+</tr>
+<tr class="even">
+<td>Gaps</td>
+<td>Missing parts</td>
+<td>Unexplained areas: incomplete decomposition</td>
+</tr>
+</tbody>
+</table>
+<p>The essential knowledge to remember: the whole-part map visualizes the relationship between an object and its components, answering what the parts are, how they fit together, and the structure of the whole. Three map types — tree, containment diagram, and matrix — serve different situations. Creating a map follows four steps: identify the whole, identify the parts, identify the structure, and choose the representation. Reading a map reveals depth, breadth, balance, and gaps — four dimensions that diagnose the quality of the decomposition.</p>
 
 
 </section>

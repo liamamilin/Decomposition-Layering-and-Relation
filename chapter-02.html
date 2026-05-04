@@ -134,7 +134,7 @@ ul.task-list li input[type="checkbox"] {
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./chapter-01.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">2</span>&nbsp; <span class="chapter-title">Why Decompose?</span></span></a>
+ <span class="menu-text"><span class="chapter-number">2</span>&nbsp; <span class="chapter-title">Why Decompose</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
@@ -318,19 +318,10 @@ ul.task-list li input[type="checkbox"] {
     <h2 id="toc-title">Table of contents</h2>
    
   <ul>
-  <li><a href="#the-anatomy-of-a-good-decomposition" id="toc-the-anatomy-of-a-good-decomposition" class="nav-link active" data-scroll-target="#the-anatomy-of-a-good-decomposition"><span class="header-section-number">3.1</span> The Anatomy of a Good Decomposition</a>
-  <ul class="collapse">
-  <li><a href="#cohesion" id="toc-cohesion" class="nav-link" data-scroll-target="#cohesion"><span class="header-section-number">3.1.1</span> 1. Cohesion</a></li>
-  <li><a href="#separation-of-concerns" id="toc-separation-of-concerns" class="nav-link" data-scroll-target="#separation-of-concerns"><span class="header-section-number">3.1.2</span> 2. Separation of Concerns</a></li>
-  <li><a href="#information-hiding" id="toc-information-hiding" class="nav-link" data-scroll-target="#information-hiding"><span class="header-section-number">3.1.3</span> 3. Information Hiding</a></li>
-  <li><a href="#balanced-size" id="toc-balanced-size" class="nav-link" data-scroll-target="#balanced-size"><span class="header-section-number">3.1.4</span> 4. Balanced Size</a></li>
-  </ul></li>
-  <li><a href="#finding-the-natural-structure" id="toc-finding-the-natural-structure" class="nav-link" data-scroll-target="#finding-the-natural-structure"><span class="header-section-number">3.2</span> Finding the Natural Structure</a></li>
-  <li><a href="#example-decomposing-a-web-application" id="toc-example-decomposing-a-web-application" class="nav-link" data-scroll-target="#example-decomposing-a-web-application"><span class="header-section-number">3.3</span> Example: Decomposing a Web Application</a></li>
-  <li><a href="#when-decomposition-fails" id="toc-when-decomposition-fails" class="nav-link" data-scroll-target="#when-decomposition-fails"><span class="header-section-number">3.4</span> When Decomposition Fails</a></li>
-  <li><a href="#summary" id="toc-summary" class="nav-link" data-scroll-target="#summary"><span class="header-section-number">3.5</span> Summary</a></li>
-  <li><a href="#key-takeaways" id="toc-key-takeaways" class="nav-link" data-scroll-target="#key-takeaways"><span class="header-section-number">3.6</span> Key Takeaways</a></li>
-  <li><a href="#exercises" id="toc-exercises" class="nav-link" data-scroll-target="#exercises"><span class="header-section-number">3.7</span> Exercises</a></li>
+  <li><a href="#what-makes-a-decomposition-good" id="toc-what-makes-a-decomposition-good" class="nav-link active" data-scroll-target="#what-makes-a-decomposition-good"><span class="header-section-number">3.1</span> What Makes a Decomposition Good</a></li>
+  <li><a href="#the-four-properties-of-good-decomposition" id="toc-the-four-properties-of-good-decomposition" class="nav-link" data-scroll-target="#the-four-properties-of-good-decomposition"><span class="header-section-number">3.2</span> The Four Properties of Good Decomposition</a></li>
+  <li><a href="#finding-natural-structure-through-boundaries" id="toc-finding-natural-structure-through-boundaries" class="nav-link" data-scroll-target="#finding-natural-structure-through-boundaries"><span class="header-section-number">3.3</span> Finding Natural Structure through Boundaries</a></li>
+  <li><a href="#chapter-summary" id="toc-chapter-summary" class="nav-link" data-scroll-target="#chapter-summary"><span class="header-section-number">3.4</span> Chapter Summary</a></li>
   </ul>
 </nav>
     </div>
@@ -356,110 +347,85 @@ ul.task-list li input[type="checkbox"] {
 </header>
 
 
-<blockquote class="blockquote">
-<p><strong>How to divide an object according to its real structure rather than arbitrary convenience.</strong></p>
-</blockquote>
-<section id="the-anatomy-of-a-good-decomposition" class="level2" data-number="3.1">
-<h2 data-number="3.1" class="anchored" data-anchor-id="the-anatomy-of-a-good-decomposition"><span class="header-section-number">3.1</span> The Anatomy of a Good Decomposition</h2>
-<p>Not all decompositions are equal. A good decomposition reveals the natural structure of an object. A bad decomposition imposes an artificial structure that obscures it. The difference is the difference between a dissection that reveals the anatomy and a butchery that destroys it.</p>
-<p>A good decomposition has four properties:</p>
-<section id="cohesion" class="level3" data-number="3.1.1">
-<h3 data-number="3.1.1" class="anchored" data-anchor-id="cohesion"><span class="header-section-number">3.1.1</span> 1. Cohesion</h3>
-<p>Each component should be internally cohesive — its elements should belong together. A module in a software system should contain functions that serve a common purpose. A chapter in a book should cover a single topic. A phase in a project plan should produce a coherent outcome.</p>
-<p>Cohesion is measured by the strength of the relationships within a component. High cohesion means the elements inside a component are strongly related to each other. Low cohesion means the component is a collection of unrelated elements — a “grab bag” that belongs to no natural category.</p>
+<section id="what-makes-a-decomposition-good" class="level2" data-number="3.1">
+<h2 data-number="3.1" class="anchored" data-anchor-id="what-makes-a-decomposition-good"><span class="header-section-number">3.1</span> What Makes a Decomposition Good</h2>
+<p>Not all decompositions are equal. A good decomposition reveals the natural structure of an object. A bad decomposition imposes an artificial structure that obscures it. The difference is akin to the difference between a dissection that reveals anatomy and a butchery that destroys it. Understanding what makes a decomposition good is essential before we can practice the art of dividing well.</p>
+<p>A good decomposition possesses four essential properties that serve as criteria for evaluation. These properties are independent of domain — they apply equally to software systems, organizational structures, written documents, and scientific classifications. When a decomposition satisfies all four properties, the resulting components work together as a coherent whole. When any property is violated, the decomposition introduces confusion, redundancy, or fragility.</p>
+<p>In summary, the four properties of good decomposition provide a universal checklist. Before accepting any decomposition, evaluate it against these criteria. If any property is absent, the decomposition is likely to cause more problems than it solves.</p>
 </section>
-<section id="separation-of-concerns" class="level3" data-number="3.1.2">
-<h3 data-number="3.1.2" class="anchored" data-anchor-id="separation-of-concerns"><span class="header-section-number">3.1.2</span> 2. Separation of Concerns</h3>
-<p>Each component should address a distinct concern. There should be minimal overlap between the responsibilities of different components. If two components both handle the same concern, the decomposition is redundant. If one component handles multiple unrelated concerns, the decomposition is tangled.</p>
-<p>Separation of concerns is the principle that a complex system should be divided into parts that are distinct in purpose, each responsible for one aspect of the system’s behavior.</p>
+<section id="the-four-properties-of-good-decomposition" class="level2" data-number="3.2">
+<h2 data-number="3.2" class="anchored" data-anchor-id="the-four-properties-of-good-decomposition"><span class="header-section-number">3.2</span> The Four Properties of Good Decomposition</h2>
+<p><strong>Cohesion</strong> means that each component should be internally cohesive — its elements should belong together. A module in a software system should contain functions that serve a common purpose. A chapter in a book should cover a single topic. A phase in a project plan should produce a coherent outcome. Cohesion is measured by the strength of the relationships within a component. High cohesion means the elements inside a component are strongly related to each other. Low cohesion means the component is a collection of unrelated elements — a grab bag belonging to no natural category. Cohesion is the most important property because it determines whether a component makes sense as a unit.</p>
+<p><strong>Separation of concerns</strong> means that each component should address a distinct concern with minimal overlap between the responsibilities of different components. If two components both handle the same concern, the decomposition is redundant. If one component handles multiple unrelated concerns, the decomposition is tangled. Separation of concerns ensures that the system is divided into parts that are distinct in purpose, each responsible for one aspect of the system’s behavior. This property prevents duplication of effort and makes the system easier to reason about.</p>
+<p><strong>Information hiding</strong> means that each component should hide its internal details behind a well-defined interface. Other components should not need to know how a component works internally — only what it does and how to interact with it. Information hiding is the principle behind encapsulation. It allows components to change internally without affecting each other, as long as the interfaces remain stable. This property is critical for enabling independent evolution of components.</p>
+<p><strong>Balanced size</strong> means that the components of a decomposition should be roughly balanced in size and complexity. A decomposition that produces one enormous component and dozens of tiny ones has not truly decomposed the large component. Balance does not imply uniformity — some components are naturally larger than others — but extreme imbalance is a warning sign that the decomposition has not been applied evenly. Balanced size ensures that no single component becomes a bottleneck for understanding or modification.</p>
+<p>In summary, these four properties — cohesion, separation of concerns, information hiding, and balanced size — form the criteria for evaluating any decomposition. They work together: cohesion ensures components make sense internally, separation ensures they do not overlap, information hiding ensures they can evolve independently, and balance ensures no component dominates.</p>
 </section>
-<section id="information-hiding" class="level3" data-number="3.1.3">
-<h3 data-number="3.1.3" class="anchored" data-anchor-id="information-hiding"><span class="header-section-number">3.1.3</span> 3. Information Hiding</h3>
-<p>Each component should hide its internal details behind a well-defined interface. Other components should not need to know how a component works internally — only what it does and how to interact with it.</p>
-<p>Information hiding is the principle behind encapsulation in software design. It allows components to change internally without affecting each other, as long as the interfaces remain stable.</p>
+<section id="finding-natural-structure-through-boundaries" class="level2" data-number="3.3">
+<h2 data-number="3.3" class="anchored" data-anchor-id="finding-natural-structure-through-boundaries"><span class="header-section-number">3.3</span> Finding Natural Structure through Boundaries</h2>
+<p>The art of decomposition lies in finding the structure that already exists in the object rather than imposing one from outside. Every object has natural boundaries that indicate where it can be divided. These boundaries can be functional, temporal, physical, or conceptual.</p>
+<p>Functional boundaries exist where one function ends and another begins. In a payment system, the functions of fraud detection and payment processing have a natural boundary at the point where a transaction’s legitimacy is determined. Temporal boundaries exist where one phase or stage gives way to the next, such as the handoff from design to implementation in a project plan. Physical boundaries exist where one physical unit separates from another, such as the separation between a database server and an application server. Conceptual boundaries exist where one idea or category ends and another begins, such as the distinction between authentication and authorization in a security model.</p>
+<p>A good decomposition aligns its component boundaries with these natural fault lines. A poor decomposition ignores them. Consider a web application. A naive decomposition by page — login page, dashboard page, settings page — mixes presentation, business logic, and data access within each page, violating separation of concerns. A better decomposition divides by architectural layer: presentation, business logic, data access, and infrastructure. Each layer has a single concern, and layers communicate through well-defined interfaces. An even better decomposition combines both approaches by dividing by feature within each layer, yielding modules like authentication (with its own presentation, logic, and data components) and dashboard (with its own corresponding components).</p>
+<p>In summary, good decomposition follows the object’s own fault lines. The natural boundaries are already there — the task is to find them, not invent them. When decomposition aligns with these boundaries, the resulting components are more stable, more understandable, and more maintainable.</p>
 </section>
-<section id="balanced-size" class="level3" data-number="3.1.4">
-<h3 data-number="3.1.4" class="anchored" data-anchor-id="balanced-size"><span class="header-section-number">3.1.4</span> 4. Balanced Size</h3>
-<p>The components of a decomposition should be roughly balanced in size and complexity. A decomposition that produces one enormous component and dozens of tiny ones has not really decomposed the large component.</p>
-<p>Balance does not mean uniformity — some components are naturally larger than others. But extreme imbalance is a warning sign that the decomposition has not been applied evenly.</p>
-</section>
-</section>
-<section id="finding-the-natural-structure" class="level2" data-number="3.2">
-<h2 data-number="3.2" class="anchored" data-anchor-id="finding-the-natural-structure"><span class="header-section-number">3.2</span> Finding the Natural Structure</h2>
-<p>The art of decomposition is finding the structure that already exists in the object rather than imposing one from outside. This requires understanding the object’s:</p>
-<ul>
-<li><strong>Functional boundaries</strong> — where one function ends and another begins</li>
-<li><strong>Temporal boundaries</strong> — where one phase or stage gives way to the next</li>
-<li><strong>Physical boundaries</strong> — where one physical unit separates from another</li>
-<li><strong>Conceptual boundaries</strong> — where one idea or category ends and another begins</li>
-</ul>
-<p>In practice, the natural structure is revealed by examining the object’s own behavior. Where does it change? Where does it connect? Where does it break? The boundaries of a good decomposition correspond to the object’s own fault lines.</p>
-</section>
-<section id="example-decomposing-a-web-application" class="level2" data-number="3.3">
-<h2 data-number="3.3" class="anchored" data-anchor-id="example-decomposing-a-web-application"><span class="header-section-number">3.3</span> Example: Decomposing a Web Application</h2>
-<p>Consider a typical web application. A poor decomposition might divide it by page:</p>
-<ul>
-<li>Login page</li>
-<li>Dashboard page</li>
-<li>Settings page</li>
-<li>Profile page</li>
-</ul>
-<p>This decomposition is poor because it mixes concerns: each page contains HTML, CSS, business logic, and data access. Changes to the authentication system must be made on every page.</p>
-<p>A better decomposition divides by layer:</p>
-<ul>
-<li>Presentation layer (UI components)</li>
-<li>Business logic layer (domain services)</li>
-<li>Data access layer (repositories)</li>
-<li>Infrastructure layer (database, network)</li>
-</ul>
-<p>Each layer has a single concern. The layers communicate through well-defined interfaces. A change to the data access layer does not affect the presentation layer as long as the interface is preserved.</p>
-<p>An even better decomposition divides by feature within each layer:</p>
-<ul>
-<li>Authentication module (login, logout, session)
-<ul>
-<li>Presentation: login page, logout button</li>
-<li>Logic: authentication service</li>
-<li>Data: user repository</li>
-</ul></li>
-<li>Dashboard module
-<ul>
-<li>Presentation: dashboard page, widgets</li>
-<li>Logic: dashboard service</li>
-<li>Data: dashboard repository</li>
-</ul></li>
-</ul>
-<p>This decomposition combines the strengths of both approaches: it separates concerns by layer while maintaining cohesion by feature.</p>
-</section>
-<section id="when-decomposition-fails" class="level2" data-number="3.4">
-<h2 data-number="3.4" class="anchored" data-anchor-id="when-decomposition-fails"><span class="header-section-number">3.4</span> When Decomposition Fails</h2>
-<p>A decomposition fails when it:</p>
-<ul>
-<li><strong>Creates leaky abstractions</strong> — components whose interfaces reveal internal details</li>
-<li><strong>Produces circular dependencies</strong> — component A depends on B, B depends on C, C depends on A</li>
-<li><strong>Multiplies interfaces</strong> — so many connections between components that the component boundaries become meaningless</li>
-<li><strong>Violates the object’s natural structure</strong> — forcing the object into a mold that does not fit</li>
-</ul>
-</section>
-<section id="summary" class="level2" data-number="3.5">
-<h2 data-number="3.5" class="anchored" data-anchor-id="summary"><span class="header-section-number">3.5</span> Summary</h2>
-<p>Good decomposition follows the natural structure of the object. It produces components that are cohesive, separated by concern, information-hiding, and balanced in size. It reveals rather than obscures. It makes the object easier to understand, not harder.</p>
-</section>
-<section id="key-takeaways" class="level2" data-number="3.6">
-<h2 data-number="3.6" class="anchored" data-anchor-id="key-takeaways"><span class="header-section-number">3.6</span> Key Takeaways</h2>
-<ul>
-<li>Four properties define a good decomposition: cohesion, separation of concerns, information hiding, and balanced size.</li>
-<li>Good decomposition follows the object’s natural boundaries.</li>
-<li>Examples from web architecture show that multiple valid decompositions exist, but some are clearly better than others.</li>
-<li>A decomposition fails when it creates leaky abstractions, circular dependencies, or excessive interfaces.</li>
-</ul>
-</section>
-<section id="exercises" class="level2" data-number="3.7">
-<h2 data-number="3.7" class="anchored" data-anchor-id="exercises"><span class="header-section-number">3.7</span> Exercises</h2>
-<ol type="1">
-<li>Take a system you know well. Evaluate its decomposition against the four properties: cohesion, separation, hiding, balance.</li>
-<li>Identify one “leaky abstraction” in a system you use. What internal detail leaks through its interface? How would you fix it?</li>
-<li>Find an example of circular dependency in a real or hypothetical system. Why is it problematic?</li>
-</ol>
+<section id="chapter-summary" class="level2" data-number="3.4">
+<h2 data-number="3.4" class="anchored" data-anchor-id="chapter-summary"><span class="header-section-number">3.4</span> Chapter Summary</h2>
+<p>Good decomposition is distinguished from bad decomposition by four properties and one guiding principle. The following table consolidates the essential knowledge from this chapter.</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 28%">
+<col style="width: 31%">
+<col style="width: 40%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Property</th>
+<th>Definition</th>
+<th>Warning Sign</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Cohesion</td>
+<td>Elements within a component belong together</td>
+<td>A component is a grab bag of unrelated elements</td>
+</tr>
+<tr class="even">
+<td>Separation of concerns</td>
+<td>Each component addresses one distinct concern</td>
+<td>Two components handle the same concern</td>
+</tr>
+<tr class="odd">
+<td>Information hiding</td>
+<td>Internal details are hidden behind an interface</td>
+<td>Other components depend on internal implementation</td>
+</tr>
+<tr class="even">
+<td>Balanced size</td>
+<td>Components are roughly equal in size and complexity</td>
+<td>One giant component with many tiny ones</td>
+</tr>
+</tbody>
+</table>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 58%">
+<col style="width: 41%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Guiding Principle</th>
+<th>How to Apply</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Follow natural boundaries</td>
+<td>Look for functional, temporal, physical, and conceptual fault lines; do not invent arbitrary divisions</td>
+</tr>
+</tbody>
+</table>
+<p>The essential knowledge to remember: a good decomposition satisfies four properties — cohesion, separation of concerns, information hiding, and balanced size. It achieves these properties by following the natural boundaries of the object rather than imposing artificial divisions. When evaluating a decomposition, check each property independently. A violation of any single property warrants revisiting the decomposition before proceeding further.</p>
 
 
 </section>
@@ -867,8 +833,8 @@ ul.task-list li input[type="checkbox"] {
   </script>
 <nav class="page-navigation">
   <div class="nav-page nav-page-previous">
-      <a href="./chapter-01.html" class="pagination-link" aria-label="Why Decompose?">
-        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text"><span class="chapter-number">2</span>&nbsp; <span class="chapter-title">Why Decompose?</span></span>
+      <a href="./chapter-01.html" class="pagination-link" aria-label="Why Decompose">
+        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text"><span class="chapter-number">2</span>&nbsp; <span class="chapter-title">Why Decompose</span></span>
       </a>          
   </div>
   <div class="nav-page nav-page-next">

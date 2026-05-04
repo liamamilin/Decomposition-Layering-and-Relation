@@ -23,41 +23,6 @@ ul.task-list li input[type="checkbox"] {
   margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
   vertical-align: middle;
 }
-/* CSS for syntax highlighting */
-html { -webkit-text-size-adjust: 100%; }
-pre > code.sourceCode { white-space: pre; position: relative; }
-pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
-pre > code.sourceCode > span:empty { height: 1.2em; }
-.sourceCode { overflow: visible; }
-code.sourceCode > span { color: inherit; text-decoration: inherit; }
-div.sourceCode { margin: 1em 0; }
-pre.sourceCode { margin: 0; }
-@media screen {
-div.sourceCode { overflow: auto; }
-}
-@media print {
-pre > code.sourceCode { white-space: pre-wrap; }
-pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
-}
-pre.numberSource code
-  { counter-reset: source-line 0; }
-pre.numberSource code > span
-  { position: relative; left: -4em; counter-increment: source-line; }
-pre.numberSource code > span > a:first-child::before
-  { content: counter(source-line);
-    position: relative; left: -1em; text-align: right; vertical-align: baseline;
-    border: none; display: inline-block;
-    -webkit-touch-callout: none; -webkit-user-select: none;
-    -khtml-user-select: none; -moz-user-select: none;
-    -ms-user-select: none; user-select: none;
-    padding: 0 4px; width: 4em;
-  }
-pre.numberSource { margin-left: 3em;  padding-left: 4px; }
-div.sourceCode
-  {   }
-@media screen {
-pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
-}
 </style>
 
 
@@ -169,7 +134,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./chapter-01.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">2</span>&nbsp; <span class="chapter-title">Why Decompose?</span></span></a>
+ <span class="menu-text"><span class="chapter-number">2</span>&nbsp; <span class="chapter-title">Why Decompose</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
@@ -354,30 +319,9 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
    
   <ul>
   <li><a href="#the-need-for-a-unified-model" id="toc-the-need-for-a-unified-model" class="nav-link active" data-scroll-target="#the-need-for-a-unified-model"><span class="header-section-number">19.1</span> The Need for a Unified Model</a></li>
-  <li><a href="#the-clr-model" id="toc-the-clr-model" class="nav-link" data-scroll-target="#the-clr-model"><span class="header-section-number">19.2</span> The CLR Model</a>
-  <ul class="collapse">
-  <li><a href="#elements" id="toc-elements" class="nav-link" data-scroll-target="#elements"><span class="header-section-number">19.2.1</span> Elements</a></li>
-  <li><a href="#structure" id="toc-structure" class="nav-link" data-scroll-target="#structure"><span class="header-section-number">19.2.2</span> Structure</a></li>
-  <li><a href="#formalization" id="toc-formalization" class="nav-link" data-scroll-target="#formalization"><span class="header-section-number">19.2.3</span> Formalization</a></li>
-  </ul></li>
-  <li><a href="#building-a-clr-model" id="toc-building-a-clr-model" class="nav-link" data-scroll-target="#building-a-clr-model"><span class="header-section-number">19.3</span> Building a CLR Model</a>
-  <ul class="collapse">
-  <li><a href="#step-1-identify-the-object" id="toc-step-1-identify-the-object" class="nav-link" data-scroll-target="#step-1-identify-the-object"><span class="header-section-number">19.3.1</span> Step 1 — Identify the Object</a></li>
-  <li><a href="#step-2-decompose-into-components" id="toc-step-2-decompose-into-components" class="nav-link" data-scroll-target="#step-2-decompose-into-components"><span class="header-section-number">19.3.2</span> Step 2 — Decompose into Components</a></li>
-  <li><a href="#step-3-assign-to-layers" id="toc-step-3-assign-to-layers" class="nav-link" data-scroll-target="#step-3-assign-to-layers"><span class="header-section-number">19.3.3</span> Step 3 — Assign to Layers</a></li>
-  <li><a href="#step-4-map-relations" id="toc-step-4-map-relations" class="nav-link" data-scroll-target="#step-4-map-relations"><span class="header-section-number">19.3.4</span> Step 4 — Map Relations</a></li>
-  <li><a href="#step-5-document" id="toc-step-5-document" class="nav-link" data-scroll-target="#step-5-document"><span class="header-section-number">19.3.5</span> Step 5 — Document</a></li>
-  </ul></li>
-  <li><a href="#using-the-clr-model" id="toc-using-the-clr-model" class="nav-link" data-scroll-target="#using-the-clr-model"><span class="header-section-number">19.4</span> Using the CLR Model</a>
-  <ul class="collapse">
-  <li><a href="#for-design" id="toc-for-design" class="nav-link" data-scroll-target="#for-design"><span class="header-section-number">19.4.1</span> For Design</a></li>
-  <li><a href="#for-analysis" id="toc-for-analysis" class="nav-link" data-scroll-target="#for-analysis"><span class="header-section-number">19.4.2</span> For Analysis</a></li>
-  <li><a href="#for-communication" id="toc-for-communication" class="nav-link" data-scroll-target="#for-communication"><span class="header-section-number">19.4.3</span> For Communication</a></li>
-  </ul></li>
-  <li><a href="#example-clr-model-in-practice" id="toc-example-clr-model-in-practice" class="nav-link" data-scroll-target="#example-clr-model-in-practice"><span class="header-section-number">19.5</span> Example: CLR Model in Practice</a></li>
-  <li><a href="#summary" id="toc-summary" class="nav-link" data-scroll-target="#summary"><span class="header-section-number">19.6</span> Summary</a></li>
-  <li><a href="#key-takeaways" id="toc-key-takeaways" class="nav-link" data-scroll-target="#key-takeaways"><span class="header-section-number">19.7</span> Key Takeaways</a></li>
-  <li><a href="#exercises" id="toc-exercises" class="nav-link" data-scroll-target="#exercises"><span class="header-section-number">19.8</span> Exercises</a></li>
+  <li><a href="#the-clr-model-elements-and-structure" id="toc-the-clr-model-elements-and-structure" class="nav-link" data-scroll-target="#the-clr-model-elements-and-structure"><span class="header-section-number">19.2</span> The CLR Model: Elements and Structure</a></li>
+  <li><a href="#building-and-using-the-clr-model" id="toc-building-and-using-the-clr-model" class="nav-link" data-scroll-target="#building-and-using-the-clr-model"><span class="header-section-number">19.3</span> Building and Using the CLR Model</a></li>
+  <li><a href="#chapter-summary" id="toc-chapter-summary" class="nav-link" data-scroll-target="#chapter-summary"><span class="header-section-number">19.4</span> Chapter Summary</a></li>
   </ul>
 </nav>
     </div>
@@ -403,155 +347,175 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </header>
 
 
-<blockquote class="blockquote">
-<p><strong>How to build a reusable model of components, layers, and relations.</strong></p>
-</blockquote>
 <section id="the-need-for-a-unified-model" class="level2" data-number="19.1">
 <h2 data-number="19.1" class="anchored" data-anchor-id="the-need-for-a-unified-model"><span class="header-section-number">19.1</span> The Need for a Unified Model</h2>
-<p>Throughout this volume, we have studied three dimensions of structure:</p>
-<ul>
-<li><strong>Components</strong>: The parts produced by decomposition (Part I).</li>
-<li><strong>Categories and Layers</strong>: The grouping of parts by similarity or abstraction level (Parts II and III).</li>
-<li><strong>Relations and Maps</strong>: The connections between parts (Parts IV and V).</li>
-</ul>
-<p>These dimensions are not independent. Every component belongs to a category. Every category exists at a layer. Every layer connects through relations. A complete model of a complex object must integrate all three.</p>
-<p>The Component-Layer-Relation (CLR) model is that integration. It is a reusable framework for describing the structure of any complex object.</p>
+<p>Throughout this volume, we have studied three dimensions of structure. Components are the parts produced by decomposition. Layers are the levels of organization that group components by abstraction. Relations are the connections that link components and layers into a functioning system.</p>
+<p>These three dimensions are not independent. Every component belongs to a category or layer. Every layer connects to other layers through relations. Every relation connects specific components. A complete model of a complex object must integrate all three dimensions into a single framework. Analyzing any one dimension in isolation provides an incomplete picture.</p>
+<p>The Component-Layer-Relation (CLR) model provides this integration. It is a reusable framework for describing the structure of any complex object in a way that captures components, their organization into layers, and the relations between them. The CLR model serves as a shared language for architects, developers, managers, and stakeholders, enabling precise communication about structure regardless of domain.</p>
+<p>In summary, the CLR model integrates the three dimensions of structural analysis into a single reusable framework. It is the culmination of the tools developed throughout this volume.</p>
 </section>
-<section id="the-clr-model" class="level2" data-number="19.2">
-<h2 data-number="19.2" class="anchored" data-anchor-id="the-clr-model"><span class="header-section-number">19.2</span> The CLR Model</h2>
-<p>The CLR model has three elements:</p>
-<section id="elements" class="level3" data-number="19.2.1">
-<h3 data-number="19.2.1" class="anchored" data-anchor-id="elements"><span class="header-section-number">19.2.1</span> Elements</h3>
-<ul>
-<li><strong>Components</strong> (C): The atomic units of the object. Each component has a name, a purpose, and a boundary.</li>
-<li><strong>Layers</strong> (L): The levels of organization. Each layer has a name, an abstraction level, and a set of components that belong to it.</li>
-<li><strong>Relations</strong> (R): The connections. Each relation has a type, a direction, and a pair (or set) of components it connects.</li>
-</ul>
+<section id="the-clr-model-elements-and-structure" class="level2" data-number="19.2">
+<h2 data-number="19.2" class="anchored" data-anchor-id="the-clr-model-elements-and-structure"><span class="header-section-number">19.2</span> The CLR Model: Elements and Structure</h2>
+<p>The CLR model has three elements. <strong>Components</strong> are the atomic units of the object, each with a name, a purpose, and a boundary. Components come from decomposition and must satisfy the four properties of good decomposition: cohesion, separation of concerns, information hiding, and balanced size. <strong>Layers</strong> are the levels of organization, each with a name, an abstraction level, and a set of components that belong to it. Layers come from layering and must satisfy the principles of layer geometry and cross-layer connection. <strong>Relations</strong> are the connections between components and between layers, each with a type, a direction, and a pair of elements it connects. Relations come from relation mapping and must be one of the seven fundamental types.</p>
+<p>The CLR model is defined by three mappings. The component-to-layer mapping (C to L) assigns each component to exactly one layer. This constraint ensures that every component has a clear vertical position in the architecture. The component-to-component relation mapping (C to C) captures how components interact within and across layers. The layer-to-layer relation mapping (L to L) captures how layers relate to each other, typically through dependency, sequence, or composition.</p>
+<p>Formally, a CLR model can be represented as a triple: CLR equals the set of components C, the set of layers L, and the set of relations R. C is a set of components where each has a name and boundary. L is a set of layers with a partial order indicating abstraction level. R is a set of relations, each defined as a tuple of type, source, and target. A constraint requires that each component maps to exactly one layer: layer of C returns the layer for each component.</p>
+<p>In summary, the CLR model has three elements and three mappings. The formal structure ensures precision, while the conceptual structure ensures understandability.</p>
 </section>
-<section id="structure" class="level3" data-number="19.2.2">
-<h3 data-number="19.2.2" class="anchored" data-anchor-id="structure"><span class="header-section-number">19.2.2</span> Structure</h3>
-<p>The CLR model is defined by three mappings:</p>
-<ol type="1">
-<li><strong>Component-to-Layer</strong> (C → L): Each component belongs to exactly one layer.</li>
-<li><strong>Component-to-Component Relations</strong> (C ↔︎ C): Each relation connects two or more components.</li>
-<li><strong>Layer-to-Layer Relations</strong> (L ↔︎ L): Layers themselves have relations (typically dependency, sequence, or composition).</li>
-</ol>
+<section id="building-and-using-the-clr-model" class="level2" data-number="19.3">
+<h2 data-number="19.3" class="anchored" data-anchor-id="building-and-using-the-clr-model"><span class="header-section-number">19.3</span> Building and Using the CLR Model</h2>
+<p>Building a CLR model follows five steps. First, identify the object by defining its boundary: what is inside and what is outside. Second, decompose into components by applying the principles of good decomposition from Part I, validating for cohesion, separation, information hiding, and balanced size. Third, assign each component to a layer by grouping components of similar abstraction level together, following the layering principles from Part III. Fourth, map relations by identifying the relations between components and between layers, using the seven relation types from Part IV. Fifth, document the model in a structured format.</p>
+<p>The CLR model serves three primary uses. For <strong>design</strong>, constructing the CLR model before building a complex object reveals gaps, overlaps, and missing relations before they become expensive problems. For <strong>analysis</strong>, constructing the CLR model from an existing system and comparing it with the intended design reveals where the system has drifted. For <strong>communication</strong>, the CLR model provides a shared language that allows architects, developers, managers, and stakeholders to discuss structure with precision and clarity.</p>
+<p>In practice, the CLR model is often documented in a structured format such as YAML or a table, with layers listed as groups of components and relations listed as directed connections. This structured documentation enables automated analysis and prevents the model from becoming a static artifact that drifts from reality.</p>
+<p>In summary, the five-step building process — identify, decompose, assign, map, and document — produces a CLR model that serves design, analysis, and communication. The model should be maintained as a living document that evolves with the system it describes.</p>
 </section>
-<section id="formalization" class="level3" data-number="19.2.3">
-<h3 data-number="19.2.3" class="anchored" data-anchor-id="formalization"><span class="header-section-number">19.2.3</span> Formalization</h3>
-<p>A CLR model can be represented as a triple:</p>
-<pre><code>CLR = (C, L, R)</code></pre>
-<p>Where:</p>
-<ul>
-<li><code>C = {c₁, c₂, ..., cₙ}</code> is a set of components.</li>
-<li><code>L = {l₁, l₂, ..., lₘ}</code> is a set of layers, with a partial order ≤ indicating abstraction level.</li>
-<li><code>R = {r₁, r₂, ..., rₖ}</code> is a set of relations, each defined as a tuple <code>(type, source, target)</code>.</li>
-</ul>
-<p>With the constraint that each component maps to exactly one layer:</p>
-<pre><code>layer: C → L</code></pre>
-</section>
-</section>
-<section id="building-a-clr-model" class="level2" data-number="19.3">
-<h2 data-number="19.3" class="anchored" data-anchor-id="building-a-clr-model"><span class="header-section-number">19.3</span> Building a CLR Model</h2>
-<section id="step-1-identify-the-object" class="level3" data-number="19.3.1">
-<h3 data-number="19.3.1" class="anchored" data-anchor-id="step-1-identify-the-object"><span class="header-section-number">19.3.1</span> Step 1 — Identify the Object</h3>
-<p>Define the boundary of the object being modeled. What is inside? What is outside? The boundary defines the scope.</p>
-</section>
-<section id="step-2-decompose-into-components" class="level3" data-number="19.3.2">
-<h3 data-number="19.3.2" class="anchored" data-anchor-id="step-2-decompose-into-components"><span class="header-section-number">19.3.2</span> Step 2 — Decompose into Components</h3>
-<p>Apply the principles from Part I. Identify the components that make up the object. Validate for cohesion, separation, information hiding, and balanced size.</p>
-</section>
-<section id="step-3-assign-to-layers" class="level3" data-number="19.3.3">
-<h3 data-number="19.3.3" class="anchored" data-anchor-id="step-3-assign-to-layers"><span class="header-section-number">19.3.3</span> Step 3 — Assign to Layers</h3>
-<p>Group components into layers (Part III). Each component should belong to exactly one layer. The layers should form a coherent stack from foundation to application.</p>
-</section>
-<section id="step-4-map-relations" class="level3" data-number="19.3.4">
-<h3 data-number="19.3.4" class="anchored" data-anchor-id="step-4-map-relations"><span class="header-section-number">19.3.4</span> Step 4 — Map Relations</h3>
-<p>Identify the relations between components (Chapter 10) and between layers. Document both the inter-component and inter-layer relations.</p>
-</section>
-<section id="step-5-document" class="level3" data-number="19.3.5">
-<h3 data-number="19.3.5" class="anchored" data-anchor-id="step-5-document"><span class="header-section-number">19.3.5</span> Step 5 — Document</h3>
-<p>Record the model in a structured format:</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb3"><pre class="sourceCode yaml code-with-copy"><code class="sourceCode yaml"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="fu">object</span><span class="kw">:</span><span class="at"> </span><span class="st">"Order Processing System"</span></span>
-<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a><span class="fu">layers</span><span class="kw">:</span></span>
-<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="kw">-</span><span class="at"> </span><span class="fu">name</span><span class="kw">:</span><span class="at"> </span><span class="st">"Presentation"</span></span>
-<span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">components</span><span class="kw">:</span></span>
-<span id="cb3-5"><a href="#cb3-5" aria-hidden="true" tabindex="-1"></a><span class="at">      </span><span class="kw">-</span><span class="at"> </span><span class="st">"OrderForm"</span></span>
-<span id="cb3-6"><a href="#cb3-6" aria-hidden="true" tabindex="-1"></a><span class="at">      </span><span class="kw">-</span><span class="at"> </span><span class="st">"OrderHistoryView"</span></span>
-<span id="cb3-7"><a href="#cb3-7" aria-hidden="true" tabindex="-1"></a><span class="at">      </span><span class="kw">-</span><span class="at"> </span><span class="st">"PaymentForm"</span></span>
-<span id="cb3-8"><a href="#cb3-8" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="kw">-</span><span class="at"> </span><span class="fu">name</span><span class="kw">:</span><span class="at"> </span><span class="st">"Business Logic"</span></span>
-<span id="cb3-9"><a href="#cb3-9" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">components</span><span class="kw">:</span></span>
-<span id="cb3-10"><a href="#cb3-10" aria-hidden="true" tabindex="-1"></a><span class="at">      </span><span class="kw">-</span><span class="at"> </span><span class="st">"OrderService"</span></span>
-<span id="cb3-11"><a href="#cb3-11" aria-hidden="true" tabindex="-1"></a><span class="at">      </span><span class="kw">-</span><span class="at"> </span><span class="st">"PaymentService"</span></span>
-<span id="cb3-12"><a href="#cb3-12" aria-hidden="true" tabindex="-1"></a><span class="at">      </span><span class="kw">-</span><span class="at"> </span><span class="st">"InventoryService"</span></span>
-<span id="cb3-13"><a href="#cb3-13" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="kw">-</span><span class="at"> </span><span class="fu">name</span><span class="kw">:</span><span class="at"> </span><span class="st">"Data"</span></span>
-<span id="cb3-14"><a href="#cb3-14" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">components</span><span class="kw">:</span></span>
-<span id="cb3-15"><a href="#cb3-15" aria-hidden="true" tabindex="-1"></a><span class="at">      </span><span class="kw">-</span><span class="at"> </span><span class="st">"OrderRepository"</span></span>
-<span id="cb3-16"><a href="#cb3-16" aria-hidden="true" tabindex="-1"></a><span class="at">      </span><span class="kw">-</span><span class="at"> </span><span class="st">"PaymentRepository"</span></span>
-<span id="cb3-17"><a href="#cb3-17" aria-hidden="true" tabindex="-1"></a><span class="at">      </span><span class="kw">-</span><span class="at"> </span><span class="st">"ProductRepository"</span></span>
-<span id="cb3-18"><a href="#cb3-18" aria-hidden="true" tabindex="-1"></a><span class="fu">relations</span><span class="kw">:</span></span>
-<span id="cb3-19"><a href="#cb3-19" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="kw">-</span><span class="at"> </span><span class="fu">source</span><span class="kw">:</span><span class="at"> </span><span class="st">"OrderForm"</span></span>
-<span id="cb3-20"><a href="#cb3-20" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">target</span><span class="kw">:</span><span class="at"> </span><span class="st">"OrderService"</span></span>
-<span id="cb3-21"><a href="#cb3-21" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">type</span><span class="kw">:</span><span class="at"> </span><span class="st">"dependency"</span></span>
-<span id="cb3-22"><a href="#cb3-22" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="kw">-</span><span class="at"> </span><span class="fu">source</span><span class="kw">:</span><span class="at"> </span><span class="st">"OrderService"</span></span>
-<span id="cb3-23"><a href="#cb3-23" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">target</span><span class="kw">:</span><span class="at"> </span><span class="st">"OrderRepository"</span></span>
-<span id="cb3-24"><a href="#cb3-24" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">type</span><span class="kw">:</span><span class="at"> </span><span class="st">"dependency"</span></span>
-<span id="cb3-25"><a href="#cb3-25" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="kw">-</span><span class="at"> </span><span class="fu">source</span><span class="kw">:</span><span class="at"> </span><span class="st">"PaymentService"</span></span>
-<span id="cb3-26"><a href="#cb3-26" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">target</span><span class="kw">:</span><span class="at"> </span><span class="st">"InventoryService"</span></span>
-<span id="cb3-27"><a href="#cb3-27" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">type</span><span class="kw">:</span><span class="at"> </span><span class="st">"condition"</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-</section>
-</section>
-<section id="using-the-clr-model" class="level2" data-number="19.4">
-<h2 data-number="19.4" class="anchored" data-anchor-id="using-the-clr-model"><span class="header-section-number">19.4</span> Using the CLR Model</h2>
-<p>The CLR model is not just a documentation tool. It is an analytical framework:</p>
-<section id="for-design" class="level3" data-number="19.4.1">
-<h3 data-number="19.4.1" class="anchored" data-anchor-id="for-design"><span class="header-section-number">19.4.1</span> For Design</h3>
-<p>Before building a complex object, construct the CLR model. It reveals gaps, overlaps, and missing relations before they become expensive problems.</p>
-</section>
-<section id="for-analysis" class="level3" data-number="19.4.2">
-<h3 data-number="19.4.2" class="anchored" data-anchor-id="for-analysis"><span class="header-section-number">19.4.2</span> For Analysis</h3>
-<p>Given an existing complex object, construct the CLR model from the current state. Compare it with the intended model. Discrepancies reveal where the object has drifted from its design.</p>
-</section>
-<section id="for-communication" class="level3" data-number="19.4.3">
-<h3 data-number="19.4.3" class="anchored" data-anchor-id="for-communication"><span class="header-section-number">19.4.3</span> For Communication</h3>
-<p>A CLR model communicates the structure of a complex object more effectively than prose. It is a shared language for architects, developers, managers, and stakeholders.</p>
-</section>
-</section>
-<section id="example-clr-model-in-practice" class="level2" data-number="19.5">
-<h2 data-number="19.5" class="anchored" data-anchor-id="example-clr-model-in-practice"><span class="header-section-number">19.5</span> Example: CLR Model in Practice</h2>
-<p>Consider an e-commerce platform. The CLR model reveals:</p>
-<ul>
-<li><strong>Presentation Layer</strong>: ProductCatalog UI, ShoppingCart UI, Checkout UI, UserProfile UI</li>
-<li><strong>Business Logic Layer</strong>: CatalogService, CartService, OrderService, PaymentService, UserService</li>
-<li><strong>Data Layer</strong>: ProductRepository, CartRepository, OrderRepository, UserRepository</li>
-<li><strong>Infrastructure Layer</strong>: Database, Cache, MessageQueue</li>
-</ul>
-<p>Relations: - All presentation components depend on their corresponding business logic components. - CartService depends on ProductRepository (to validate stock) and OrderService (to convert cart to order). - PaymentService depends on OrderService (to verify order status). - All business logic components depend on their corresponding repositories.</p>
-<p>This model is reusable. The same pattern of layers, components, and relations can be applied to different e-commerce platforms with different implementations.</p>
-</section>
-<section id="summary" class="level2" data-number="19.6">
-<h2 data-number="19.6" class="anchored" data-anchor-id="summary"><span class="header-section-number">19.6</span> Summary</h2>
-<p>The Component-Layer-Relation model integrates the three dimensions of structural analysis into a unified framework. It provides a structured way to describe, analyze, and communicate the architecture of any complex object. Building a CLR model is a five-step process: identify, decompose, assign, map, document. Using it for design, analysis, and communication makes complex structures manageable.</p>
-</section>
-<section id="key-takeaways" class="level2" data-number="19.7">
-<h2 data-number="19.7" class="anchored" data-anchor-id="key-takeaways"><span class="header-section-number">19.7</span> Key Takeaways</h2>
-<ul>
-<li>The CLR model integrates components, layers, and relations into one framework.</li>
-<li>Three elements: components (C), layers (L), relations (R).</li>
-<li>Each component belongs to exactly one layer.</li>
-<li>Five-step building process: identify → decompose → assign → map → document.</li>
-<li>Uses: design validation, architectural analysis, team communication.</li>
-</ul>
-</section>
-<section id="exercises" class="level2" data-number="19.8">
-<h2 data-number="19.8" class="anchored" data-anchor-id="exercises"><span class="header-section-number">19.8</span> Exercises</h2>
-<ol type="1">
-<li>Build a CLR model for a system you know well. Follow the five-step process.</li>
-<li>Compare your CLR model with the actual system. Where do they differ? What does the difference reveal?</li>
-<li>Use the CLR model to communicate the system to someone unfamiliar with it. Does the model make the structure clearer than a verbal description?</li>
-</ol>
-<hr>
-<p>This concludes Volume IV — Decomposition, Layering, and Relation. The framework presented here — components, layers, categories, relations, maps, and audit — is intended as a reusable toolkit for understanding, designing, and communicating the structure of any complex object.</p>
+<section id="chapter-summary" class="level2" data-number="19.4">
+<h2 data-number="19.4" class="anchored" data-anchor-id="chapter-summary"><span class="header-section-number">19.4</span> Chapter Summary</h2>
+<p>The Component-Layer-Relation model integrates the three dimensions of structural analysis into a unified framework. The following table consolidates the essential knowledge from this chapter.</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 25%">
+<col style="width: 22%">
+<col style="width: 30%">
+<col style="width: 22%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Element</th>
+<th>Symbol</th>
+<th>Definition</th>
+<th>Source</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Component</td>
+<td>C</td>
+<td>Atomic unit with name, purpose, boundary</td>
+<td>Decomposition (Parts I, II)</td>
+</tr>
+<tr class="even">
+<td>Layer</td>
+<td>L</td>
+<td>Level of organization with abstraction level</td>
+<td>Layering (Part III)</td>
+</tr>
+<tr class="odd">
+<td>Relation</td>
+<td>R</td>
+<td>Connection with type and direction</td>
+<td>Relation Mapping (Part IV)</td>
+</tr>
+</tbody>
+</table>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 29%">
+<col style="width: 19%">
+<col style="width: 12%">
+<col style="width: 38%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Mapping</th>
+<th>From</th>
+<th>To</th>
+<th>Constraint</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Component-to-Layer</td>
+<td>C</td>
+<td>L</td>
+<td>Each component maps to exactly one layer</td>
+</tr>
+<tr class="even">
+<td>Component-to-Component</td>
+<td>C</td>
+<td>C</td>
+<td>Relations are one of seven types</td>
+</tr>
+<tr class="odd">
+<td>Layer-to-Layer</td>
+<td>L</td>
+<td>L</td>
+<td>Typically dependency, sequence, or composition</td>
+</tr>
+</tbody>
+</table>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 35%">
+<col style="width: 25%">
+<col style="width: 38%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Build Step</th>
+<th>Action</th>
+<th>Validation</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Identify</td>
+<td>Define boundary</td>
+<td>Is the scope clear and unambiguous?</td>
+</tr>
+<tr class="even">
+<td>Decompose</td>
+<td>Identify components</td>
+<td>Do they satisfy the four properties?</td>
+</tr>
+<tr class="odd">
+<td>Assign</td>
+<td>Group into layers</td>
+<td>Does each component have exactly one layer?</td>
+</tr>
+<tr class="even">
+<td>Map</td>
+<td>Identify relations</td>
+<td>Are all relations one of the seven types?</td>
+</tr>
+<tr class="odd">
+<td>Document</td>
+<td>Record structured model</td>
+<td>Is the model complete and consistent?</td>
+</tr>
+</tbody>
+</table>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 34%">
+<col style="width: 34%">
+<col style="width: 31%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Use Case</th>
+<th>Approach</th>
+<th>Outcome</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Design</td>
+<td>Build model before implementation</td>
+<td>Gaps and overlaps found early</td>
+</tr>
+<tr class="even">
+<td>Analysis</td>
+<td>Build model from existing system</td>
+<td>Drift between design and reality revealed</td>
+</tr>
+<tr class="odd">
+<td>Communication</td>
+<td>Use model as shared vocabulary</td>
+<td>Precise discussion of structure across roles</td>
+</tr>
+</tbody>
+</table>
+<p>The essential knowledge to remember: the CLR model integrates components, layers, and relations into a single framework. It has three elements — components (C), layers (L), and relations (R) — and three mappings: component-to-layer, component-to-component, and layer-to-layer. Each component belongs to exactly one layer. The five-step building process is identify, decompose, assign, map, and document. The model serves three purposes: design (build before building), analysis (compare actual to intended), and communication (shared vocabulary for all stakeholders). The CLR model is the reusable toolkit that this entire volume has been building toward — a single, coherent framework for describing and analyzing the structure of any complex object.</p>
 
 
 </section>

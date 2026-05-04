@@ -134,7 +134,7 @@ ul.task-list li input[type="checkbox"] {
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./chapter-01.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">2</span>&nbsp; <span class="chapter-title">Why Decompose?</span></span></a>
+ <span class="menu-text"><span class="chapter-number">2</span>&nbsp; <span class="chapter-title">Why Decompose</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
@@ -319,23 +319,9 @@ ul.task-list li input[type="checkbox"] {
    
   <ul>
   <li><a href="#the-completeness-question" id="toc-the-completeness-question" class="nav-link active" data-scroll-target="#the-completeness-question"><span class="header-section-number">17.1</span> The Completeness Question</a></li>
-  <li><a href="#methods-for-checking-completeness" id="toc-methods-for-checking-completeness" class="nav-link" data-scroll-target="#methods-for-checking-completeness"><span class="header-section-number">17.2</span> Methods for Checking Completeness</a>
-  <ul class="collapse">
-  <li><a href="#functional-walkthrough" id="toc-functional-walkthrough" class="nav-link" data-scroll-target="#functional-walkthrough"><span class="header-section-number">17.2.1</span> 1. Functional Walkthrough</a></li>
-  <li><a href="#scenario-testing" id="toc-scenario-testing" class="nav-link" data-scroll-target="#scenario-testing"><span class="header-section-number">17.2.2</span> 2. Scenario Testing</a></li>
-  <li><a href="#boundary-analysis" id="toc-boundary-analysis" class="nav-link" data-scroll-target="#boundary-analysis"><span class="header-section-number">17.2.3</span> 3. Boundary Analysis</a></li>
-  <li><a href="#stakeholder-review" id="toc-stakeholder-review" class="nav-link" data-scroll-target="#stakeholder-review"><span class="header-section-number">17.2.4</span> 4. Stakeholder Review</a></li>
-  </ul></li>
-  <li><a href="#types-of-incompleteness" id="toc-types-of-incompleteness" class="nav-link" data-scroll-target="#types-of-incompleteness"><span class="header-section-number">17.3</span> Types of Incompleteness</a>
-  <ul class="collapse">
-  <li><a href="#structural-incompleteness" id="toc-structural-incompleteness" class="nav-link" data-scroll-target="#structural-incompleteness"><span class="header-section-number">17.3.1</span> Structural Incompleteness</a></li>
-  <li><a href="#behavioral-incompleteness" id="toc-behavioral-incompleteness" class="nav-link" data-scroll-target="#behavioral-incompleteness"><span class="header-section-number">17.3.2</span> Behavioral Incompleteness</a></li>
-  <li><a href="#interface-incompleteness" id="toc-interface-incompleteness" class="nav-link" data-scroll-target="#interface-incompleteness"><span class="header-section-number">17.3.3</span> Interface Incompleteness</a></li>
-  </ul></li>
-  <li><a href="#the-completeness-checklist" id="toc-the-completeness-checklist" class="nav-link" data-scroll-target="#the-completeness-checklist"><span class="header-section-number">17.4</span> The Completeness Checklist</a></li>
-  <li><a href="#summary" id="toc-summary" class="nav-link" data-scroll-target="#summary"><span class="header-section-number">17.5</span> Summary</a></li>
-  <li><a href="#key-takeaways" id="toc-key-takeaways" class="nav-link" data-scroll-target="#key-takeaways"><span class="header-section-number">17.6</span> Key Takeaways</a></li>
-  <li><a href="#exercises" id="toc-exercises" class="nav-link" data-scroll-target="#exercises"><span class="header-section-number">17.7</span> Exercises</a></li>
+  <li><a href="#methods-for-checking-completeness" id="toc-methods-for-checking-completeness" class="nav-link" data-scroll-target="#methods-for-checking-completeness"><span class="header-section-number">17.2</span> Methods for Checking Completeness</a></li>
+  <li><a href="#types-of-incompleteness-and-the-completeness-checklist" id="toc-types-of-incompleteness-and-the-completeness-checklist" class="nav-link" data-scroll-target="#types-of-incompleteness-and-the-completeness-checklist"><span class="header-section-number">17.3</span> Types of Incompleteness and the Completeness Checklist</a></li>
+  <li><a href="#chapter-summary" id="toc-chapter-summary" class="nav-link" data-scroll-target="#chapter-summary"><span class="header-section-number">17.4</span> Chapter Summary</a></li>
   </ul>
 </nav>
     </div>
@@ -361,85 +347,159 @@ ul.task-list li input[type="checkbox"] {
 </header>
 
 
-<blockquote class="blockquote">
-<p><strong>How to check whether the important parts of the object have been included.</strong></p>
-</blockquote>
 <section id="the-completeness-question" class="level2" data-number="17.1">
 <h2 data-number="17.1" class="anchored" data-anchor-id="the-completeness-question"><span class="header-section-number">17.1</span> The Completeness Question</h2>
-<p>Given a decomposition, how do we know it is complete? How do we know we have not omitted essential components? How do we know we have not included irrelevant ones?</p>
-<p>Completeness of decomposition means that every significant aspect of the object is represented by at least one component. An incomplete decomposition leaves gaps — parts of the object that are not addressed by any component. These gaps lead to integration failures, missing features, and unexpected behavior.</p>
+<p>Given a decomposition, how do we know it is complete? How do we know that no essential component has been omitted and no irrelevant component has been included?</p>
+<p>Completeness of decomposition means that every significant aspect of the object is represented by at least one component. An incomplete decomposition leaves gaps — parts of the object that are not addressed by any component. These gaps lead to integration failures, missing features, and unexpected behavior because the unaddressed aspects of the object do not disappear; they simply go unmanaged.</p>
+<p>The completeness question must be asked at every level of decomposition. A component may be complete at the top level but incomplete in its internal decomposition. A system may have all the right modules but miss critical sub-components within a module. Completeness is not a single check but a recursive property that must be verified at each level of the decomposition hierarchy.</p>
+<p>In summary, completeness ensures that every important aspect of the object is covered by at least one component. It is a recursive property that must be verified at every level of decomposition.</p>
 </section>
 <section id="methods-for-checking-completeness" class="level2" data-number="17.2">
 <h2 data-number="17.2" class="anchored" data-anchor-id="methods-for-checking-completeness"><span class="header-section-number">17.2</span> Methods for Checking Completeness</h2>
-<section id="functional-walkthrough" class="level3" data-number="17.2.1">
-<h3 data-number="17.2.1" class="anchored" data-anchor-id="functional-walkthrough"><span class="header-section-number">17.2.1</span> 1. Functional Walkthrough</h3>
-<p>Walk through every function of the object and verify that the decomposition includes a component responsible for that function. Any function that cannot be assigned to a component reveals a gap.</p>
-<p><strong>Example</strong>: In a web application, walk through “user registers → user logs in → user views dashboard → user performs action → user logs out.” Each step should map to one or more components. If “password reset” has no corresponding component, the decomposition is incomplete.</p>
+<p>Four methods provide systematic approaches to verifying completeness. Each method examines the decomposition from a different angle, and together they provide comprehensive coverage.</p>
+<p><strong>Functional walkthrough</strong> examines every function of the object and verifies that the decomposition includes a component responsible for that function. In a web application, walking through the sequence of user registration, login, dashboard viewing, action performance, and logout should find a component responsible for each step. Any function that cannot be assigned to a component reveals a gap.</p>
+<p><strong>Scenario testing</strong> creates end-to-end scenarios — use cases, user stories, or test cases — and traces them through the decomposition. Every step of every scenario must be handled by a component. Steps that fall through the cracks indicate incompleteness. Scenario testing is particularly effective because real usage patterns often reveal gaps that functional walkthroughs miss.</p>
+<p><strong>Boundary analysis</strong> examines the edges of the object’s domain — maximum load, error conditions, unusual inputs, and security threats. Each boundary condition should be addressed by a component or explicitly declared out of scope. Boundary conditions are a common source of incompleteness because they represent situations that occur less frequently but have higher impact when they do.</p>
+<p><strong>Stakeholder review</strong> recognizes that different stakeholders have different views of completeness. The developer’s view of what the system should do differs from the user’s, the operator’s, and the regulator’s. Reviewing the decomposition from each stakeholder’s perspective reveals gaps that a single-perspective review would miss.</p>
+<p>In summary, functional walkthrough, scenario testing, boundary analysis, and stakeholder review are four complementary methods for verifying completeness. Using all four provides far more confidence than any single method alone.</p>
 </section>
-<section id="scenario-testing" class="level3" data-number="17.2.2">
-<h3 data-number="17.2.2" class="anchored" data-anchor-id="scenario-testing"><span class="header-section-number">17.2.2</span> 2. Scenario Testing</h3>
-<p>Create end-to-end scenarios (use cases, user stories, test cases) and trace them through the decomposition. Every step of every scenario must be handled by a component. Steps that fall through the cracks indicate incompleteness.</p>
+<section id="types-of-incompleteness-and-the-completeness-checklist" class="level2" data-number="17.3">
+<h2 data-number="17.3" class="anchored" data-anchor-id="types-of-incompleteness-and-the-completeness-checklist"><span class="header-section-number">17.3</span> Types of Incompleteness and the Completeness Checklist</h2>
+<p>Incompleteness takes three forms, each requiring a different corrective action.</p>
+<p><strong>Structural incompleteness</strong> occurs when a component is missing entirely — the decomposition tree has a hole. A software architecture that includes modules for user management and payment processing but no module for notification means that users will never receive emails about their payments. The fix is to add the missing component.</p>
+<p><strong>Behavioral incompleteness</strong> occurs when components exist but their behavior does not fully cover the required functions. A payment processing module that handles successful payments but has no logic for declined cards, expired cards, or insufficient funds is behaviorally incomplete. The fix is to extend the component’s behavior to cover the missing cases.</p>
+<p><strong>Interface incompleteness</strong> occurs when components exist and behave correctly, but their interfaces do not provide everything that other components need. A payment processing module that provides a processPayment method but not a refundPayment method that the order management module requires has interface incompleteness. The fix is to extend the interface.</p>
+<p>The following checklist provides a systematic audit for any decomposition. Every function of the object should map to at least one component, and every component should map to at least one function of the object. All error conditions and edge cases should have corresponding components. All stakeholder concerns should be addressed by at least one component. End-to-end scenarios should be traceable through the decomposition without gaps. Boundary conditions covering maximum and minimum, start and end, and success and failure should be covered. Cross-cutting concerns such as security, logging, and metrics should be explicitly addressed by components that own them.</p>
+<p>In summary, the three types of incompleteness — structural, behavioral, and interface — require different corrective actions. The completeness checklist provides a systematic audit tool that covers functions, error conditions, stakeholder concerns, scenarios, boundaries, and cross-cutting concerns.</p>
 </section>
-<section id="boundary-analysis" class="level3" data-number="17.2.3">
-<h3 data-number="17.2.3" class="anchored" data-anchor-id="boundary-analysis"><span class="header-section-number">17.2.3</span> 3. Boundary Analysis</h3>
-<p>Examine the edges of the object’s domain. What happens at the boundaries — maximum load, error conditions, unusual inputs, security threats? Each boundary condition should be addressed by a component or explicitly declared out of scope.</p>
-</section>
-<section id="stakeholder-review" class="level3" data-number="17.2.4">
-<h3 data-number="17.2.4" class="anchored" data-anchor-id="stakeholder-review"><span class="header-section-number">17.2.4</span> 4. Stakeholder Review</h3>
-<p>Different stakeholders have different views of completeness. The developer’s view of “what the system should do” differs from the user’s, the operator’s, and the regulator’s. Review the decomposition from each stakeholder’s perspective.</p>
-</section>
-</section>
-<section id="types-of-incompleteness" class="level2" data-number="17.3">
-<h2 data-number="17.3" class="anchored" data-anchor-id="types-of-incompleteness"><span class="header-section-number">17.3</span> Types of Incompleteness</h2>
-<section id="structural-incompleteness" class="level3" data-number="17.3.1">
-<h3 data-number="17.3.1" class="anchored" data-anchor-id="structural-incompleteness"><span class="header-section-number">17.3.1</span> Structural Incompleteness</h3>
-<p>A component is missing entirely. The decomposition tree has a hole.</p>
-<p><strong>Example</strong>: A software architecture that includes modules for “User Management” and “Payment Processing” but no module for “Notification” — users never receive emails about their payments.</p>
-</section>
-<section id="behavioral-incompleteness" class="level3" data-number="17.3.2">
-<h3 data-number="17.3.2" class="anchored" data-anchor-id="behavioral-incompleteness"><span class="header-section-number">17.3.2</span> Behavioral Incompleteness</h3>
-<p>Components exist but their behavior does not fully cover the required functions. A component handles the happy path but not error cases.</p>
-<p><strong>Example</strong>: The “Payment Processing” module can process successful payments but has no logic for declined cards, expired cards, or insufficient funds.</p>
-</section>
-<section id="interface-incompleteness" class="level3" data-number="17.3.3">
-<h3 data-number="17.3.3" class="anchored" data-anchor-id="interface-incompleteness"><span class="header-section-number">17.3.3</span> Interface Incompleteness</h3>
-<p>Components exist and behave correctly, but their interfaces do not provide everything that other components need. The pieces exist but cannot connect.</p>
-<p><strong>Example</strong>: The “Payment Processing” module provides a <code>processPayment()</code> method, but the “Order Management” module also needs a <code>refundPayment()</code> method that does not exist.</p>
-</section>
-</section>
-<section id="the-completeness-checklist" class="level2" data-number="17.4">
-<h2 data-number="17.4" class="anchored" data-anchor-id="the-completeness-checklist"><span class="header-section-number">17.4</span> The Completeness Checklist</h2>
-<p>Use this checklist to audit any decomposition:</p>
-<ul class="task-list">
-<li><label><input type="checkbox">Every function of the object maps to at least one component.</label></li>
-<li><label><input type="checkbox">Every component maps to at least one function of the object.</label></li>
-<li><label><input type="checkbox">All error conditions and edge cases have corresponding components.</label></li>
-<li><label><input type="checkbox">All stakeholder concerns are addressed by at least one component.</label></li>
-<li><label><input type="checkbox">End-to-end scenarios can be traced through the decomposition without gaps.</label></li>
-<li><label><input type="checkbox">Boundary conditions (max/min, start/end, success/failure) are covered.</label></li>
-<li><label><input type="checkbox">Cross-cutting concerns (security, logging, metrics) are explicitly addressed.</label></li>
-</ul>
-</section>
-<section id="summary" class="level2" data-number="17.5">
-<h2 data-number="17.5" class="anchored" data-anchor-id="summary"><span class="header-section-number">17.5</span> Summary</h2>
-<p>Completeness ensures that every important aspect of the object is covered by the decomposition. Functional walkthroughs, scenario testing, boundary analysis, and stakeholder reviews are the primary methods. Incompleteness takes structural, behavioral, and interface forms. A checklist helps systematically evaluate completeness.</p>
-</section>
-<section id="key-takeaways" class="level2" data-number="17.6">
-<h2 data-number="17.6" class="anchored" data-anchor-id="key-takeaways"><span class="header-section-number">17.6</span> Key Takeaways</h2>
-<ul>
-<li>Completeness means every significant aspect of the object is represented by a component.</li>
-<li>Four methods: functional walkthrough, scenario testing, boundary analysis, stakeholder review.</li>
-<li>Three types of incompleteness: structural (missing component), behavioral (incomplete behavior), interface (incomplete connection).</li>
-<li>Use a checklist to systematically audit completeness.</li>
-</ul>
-</section>
-<section id="exercises" class="level2" data-number="17.7">
-<h2 data-number="17.7" class="anchored" data-anchor-id="exercises"><span class="header-section-number">17.7</span> Exercises</h2>
-<ol type="1">
-<li>Apply the completeness checklist to a decomposition you know. How many items pass? How many fail?</li>
-<li>Trace an end-to-end scenario through the decomposition. Did every step have a component? Where were the gaps?</li>
-<li>Identify a case of behavioral incompleteness — a component that handles normal but not exceptional cases.</li>
-</ol>
+<section id="chapter-summary" class="level2" data-number="17.4">
+<h2 data-number="17.4" class="anchored" data-anchor-id="chapter-summary"><span class="header-section-number">17.4</span> Chapter Summary</h2>
+<p>Completeness ensures that every important aspect of the object is covered by the decomposition. The following table consolidates the essential knowledge from this chapter.</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 17%">
+<col style="width: 21%">
+<col style="width: 36%">
+<col style="width: 25%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Method</th>
+<th>Approach</th>
+<th>Best At Finding</th>
+<th>Limitation</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Functional walkthrough</td>
+<td>Trace each function to a component</td>
+<td>Missing functions</td>
+<td>May miss unusual scenarios</td>
+</tr>
+<tr class="even">
+<td>Scenario testing</td>
+<td>Trace end-to-end scenarios</td>
+<td>Real-world gaps</td>
+<td>Requires representative scenarios</td>
+</tr>
+<tr class="odd">
+<td>Boundary analysis</td>
+<td>Examine edge conditions</td>
+<td>Edge-case gaps</td>
+<td>May miss core functions</td>
+</tr>
+<tr class="even">
+<td>Stakeholder review</td>
+<td>Review from each stakeholder’s perspective</td>
+<td>Perspective-specific gaps</td>
+<td>Requires stakeholder availability</td>
+</tr>
+</tbody>
+</table>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 58%">
+<col style="width: 26%">
+<col style="width: 14%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Incompleteness Type</th>
+<th>Symptom</th>
+<th>Fix</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Structural</td>
+<td>Component is missing entirely</td>
+<td>Add the missing component</td>
+</tr>
+<tr class="even">
+<td>Behavioral</td>
+<td>Component exists but behavior is incomplete</td>
+<td>Extend behavior to cover missing cases</td>
+</tr>
+<tr class="odd">
+<td>Interface</td>
+<td>Component exists but interface lacks needed operations</td>
+<td>Extend the interface</td>
+</tr>
+</tbody>
+</table>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 46%">
+<col style="width: 21%">
+<col style="width: 31%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Checklist Item</th>
+<th>Check</th>
+<th>Evidence</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Every function maps to a component</td>
+<td>Each function has an owner</td>
+<td>Function-to-component mapping</td>
+</tr>
+<tr class="even">
+<td>Every component maps to a function</td>
+<td>Each component justifies its existence</td>
+<td>Component-to-function mapping</td>
+</tr>
+<tr class="odd">
+<td>Error conditions covered</td>
+<td>Each exception has a handler</td>
+<td>Error handling table</td>
+</tr>
+<tr class="even">
+<td>Stakeholder concerns addressed</td>
+<td>Each perspective is represented</td>
+<td>Stakeholder review sign-off</td>
+</tr>
+<tr class="odd">
+<td>End-to-end scenarios traceable</td>
+<td>No gaps in scenario walkthrough</td>
+<td>Scenario trace document</td>
+</tr>
+<tr class="even">
+<td>Boundary conditions covered</td>
+<td>Min, max, start, end, success, failure</td>
+<td>Boundary analysis report</td>
+</tr>
+<tr class="odd">
+<td>Cross-cutting concerns addressed</td>
+<td>Security, logging, metrics owned</td>
+<td>Concern ownership matrix</td>
+</tr>
+</tbody>
+</table>
+<p>The essential knowledge to remember: completeness means that every significant aspect of the object is represented by a component. Four methods — functional walkthrough, scenario testing, boundary analysis, and stakeholder review — provide complementary verification angles. Three types of incompleteness — structural (missing component), behavioral (incomplete behavior), and interface (incomplete connection) — each require different corrective actions. The completeness checklist provides a systematic audit tool that should be applied at every level of decomposition. An incomplete decomposition will cause failures that are expensive to fix late in the development process.</p>
 
 
 </section>

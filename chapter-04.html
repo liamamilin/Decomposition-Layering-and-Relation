@@ -134,7 +134,7 @@ ul.task-list li input[type="checkbox"] {
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./chapter-01.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">2</span>&nbsp; <span class="chapter-title">Why Decompose?</span></span></a>
+ <span class="menu-text"><span class="chapter-number">2</span>&nbsp; <span class="chapter-title">Why Decompose</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
@@ -319,19 +319,9 @@ ul.task-list li input[type="checkbox"] {
    
   <ul>
   <li><a href="#the-need-for-categories" id="toc-the-need-for-categories" class="nav-link active" data-scroll-target="#the-need-for-categories"><span class="header-section-number">5.1</span> The Need for Categories</a></li>
-  <li><a href="#principles-of-good-classification" id="toc-principles-of-good-classification" class="nav-link" data-scroll-target="#principles-of-good-classification"><span class="header-section-number">5.2</span> Principles of Good Classification</a>
-  <ul class="collapse">
-  <li><a href="#mutual-exclusivity" id="toc-mutual-exclusivity" class="nav-link" data-scroll-target="#mutual-exclusivity"><span class="header-section-number">5.2.1</span> 1. Mutual Exclusivity</a></li>
-  <li><a href="#exhaustiveness" id="toc-exhaustiveness" class="nav-link" data-scroll-target="#exhaustiveness"><span class="header-section-number">5.2.2</span> 2. Exhaustiveness</a></li>
-  <li><a href="#consistent-basis" id="toc-consistent-basis" class="nav-link" data-scroll-target="#consistent-basis"><span class="header-section-number">5.2.3</span> 3. Consistent Basis</a></li>
-  <li><a href="#useful-granularity" id="toc-useful-granularity" class="nav-link" data-scroll-target="#useful-granularity"><span class="header-section-number">5.2.4</span> 4. Useful Granularity</a></li>
-  </ul></li>
-  <li><a href="#classification-schemes" id="toc-classification-schemes" class="nav-link" data-scroll-target="#classification-schemes"><span class="header-section-number">5.3</span> Classification Schemes</a></li>
-  <li><a href="#example-classifying-software-components" id="toc-example-classifying-software-components" class="nav-link" data-scroll-target="#example-classifying-software-components"><span class="header-section-number">5.4</span> Example: Classifying Software Components</a></li>
-  <li><a href="#the-relationship-between-decomposition-and-classification" id="toc-the-relationship-between-decomposition-and-classification" class="nav-link" data-scroll-target="#the-relationship-between-decomposition-and-classification"><span class="header-section-number">5.5</span> The Relationship Between Decomposition and Classification</a></li>
-  <li><a href="#summary" id="toc-summary" class="nav-link" data-scroll-target="#summary"><span class="header-section-number">5.6</span> Summary</a></li>
-  <li><a href="#key-takeaways" id="toc-key-takeaways" class="nav-link" data-scroll-target="#key-takeaways"><span class="header-section-number">5.7</span> Key Takeaways</a></li>
-  <li><a href="#exercises" id="toc-exercises" class="nav-link" data-scroll-target="#exercises"><span class="header-section-number">5.8</span> Exercises</a></li>
+  <li><a href="#principles-of-good-classification" id="toc-principles-of-good-classification" class="nav-link" data-scroll-target="#principles-of-good-classification"><span class="header-section-number">5.2</span> Principles of Good Classification</a></li>
+  <li><a href="#classification-schemes-and-their-relationship-to-decomposition" id="toc-classification-schemes-and-their-relationship-to-decomposition" class="nav-link" data-scroll-target="#classification-schemes-and-their-relationship-to-decomposition"><span class="header-section-number">5.3</span> Classification Schemes and Their Relationship to Decomposition</a></li>
+  <li><a href="#chapter-summary" id="toc-chapter-summary" class="nav-link" data-scroll-target="#chapter-summary"><span class="header-section-number">5.4</span> Chapter Summary</a></li>
   </ul>
 </nav>
     </div>
@@ -357,98 +347,102 @@ ul.task-list li input[type="checkbox"] {
 </header>
 
 
-<blockquote class="blockquote">
-<p><strong>How categories organize similar elements and reduce cognitive load.</strong></p>
-</blockquote>
 <section id="the-need-for-categories" class="level2" data-number="5.1">
 <h2 data-number="5.1" class="anchored" data-anchor-id="the-need-for-categories"><span class="header-section-number">5.1</span> The Need for Categories</h2>
 <p>Decomposition produces parts. Parts produce variety. When the number of parts grows large, we need a way to group similar parts together. This is the role of classification.</p>
-<p>Classification is the act of grouping elements into categories based on shared characteristics. It is the second fundamental operation in our trilogy: after we decompose a whole into parts, we classify those parts into groups that make sense together.</p>
-<p>Categories reduce cognitive load. Instead of reasoning about two hundred individual components, we reason about five categories of components. Instead of remembering the details of each component, we remember the characteristics of the category and infer the details.</p>
+<p>Classification is the act of grouping elements into categories based on shared characteristics. It is the second fundamental operation in our framework: after we decompose a whole into parts, we classify those parts into groups that make sense together. Decomposition gives us the units; classification gives us the structure among those units.</p>
+<p>Categories reduce cognitive load dramatically. Instead of reasoning about two hundred individual components, we reason about five categories of components. Instead of remembering the details of each component, we remember the characteristics of the category and infer the details of its members. This compression is essential for any system with more than a handful of parts. Without classification, the decomposer is left with an undifferentiated mass of components — the very condition that decomposition was meant to solve.</p>
+<p>In summary, classification restores manageability after decomposition has created granularity. It is the operation that prevents decomposition from producing chaos by organizing its output into coherent groups.</p>
 </section>
 <section id="principles-of-good-classification" class="level2" data-number="5.2">
 <h2 data-number="5.2" class="anchored" data-anchor-id="principles-of-good-classification"><span class="header-section-number">5.2</span> Principles of Good Classification</h2>
-<section id="mutual-exclusivity" class="level3" data-number="5.2.1">
-<h3 data-number="5.2.1" class="anchored" data-anchor-id="mutual-exclusivity"><span class="header-section-number">5.2.1</span> 1. Mutual Exclusivity</h3>
-<p>A good classification assigns each element to exactly one category. The categories do not overlap. If a component could reasonably belong to two categories, the categories are not well-defined.</p>
-<p>Mutual exclusivity is difficult to achieve in practice. Many real-world objects straddle boundaries. A software library might be both a “data processing” and a “networking” component. In such cases, the classification needs to be refined — either by redefining the categories or by accepting a small amount of overlap.</p>
+<p>Four principles distinguish a good classification from a poor one. These principles apply regardless of the domain or the purpose of the classification.</p>
+<p>The first principle is <strong>mutual exclusivity</strong>. A good classification assigns each element to exactly one category. The categories do not overlap. If a component could reasonably belong to two categories, the categories are not well-defined. Mutual exclusivity is difficult to achieve in practice — many real-world objects straddle boundaries — but it remains the ideal. When overlap cannot be eliminated, it should be explicitly documented and managed.</p>
+<p>The second principle is <strong>exhaustiveness</strong>. A good classification covers all elements. There are no orphans — components that do not belong to any category. If the classification relies on an “Other” or “Miscellaneous” category, this is a strong sign that the categories have not been well-chosen. The “Other” category should be treated as a diagnostic signal that the classification needs refinement.</p>
+<p>The third principle is <strong>consistent basis</strong>. A good classification uses a single consistent criterion for assigning elements to categories. If some categories are based on function, others on size, and others on location, the classification is not coherent. The user cannot predict where a new element will belong. A consistent basis makes the classification predictable and teachable.</p>
+<p>The fourth principle is <strong>useful granularity</strong>. Categories should be broad enough to provide meaningful grouping yet narrow enough to provide meaningful distinction. Too few categories collapse important differences and obscure the structure of the domain. Too many categories defeat the purpose of classification by failing to compress information.</p>
+<p>In summary, the four principles — mutual exclusivity, exhaustiveness, consistent basis, and useful granularity — provide a universal framework for evaluating classification schemes. A classification that violates any of these principles will create confusion rather than clarity.</p>
 </section>
-<section id="exhaustiveness" class="level3" data-number="5.2.2">
-<h3 data-number="5.2.2" class="anchored" data-anchor-id="exhaustiveness"><span class="header-section-number">5.2.2</span> 2. Exhaustiveness</h3>
-<p>A good classification covers all elements. There are no orphans — components that do not belong to any category. If the classification introduces an “other” category, it is a sign that the categories have not been well-chosen.</p>
+<section id="classification-schemes-and-their-relationship-to-decomposition" class="level2" data-number="5.3">
+<h2 data-number="5.3" class="anchored" data-anchor-id="classification-schemes-and-their-relationship-to-decomposition"><span class="header-section-number">5.3</span> Classification Schemes and Their Relationship to Decomposition</h2>
+<p>Different contexts call for different classification schemes. Three major schemes appear consistently across domains.</p>
+<p><strong>Hierarchical classification</strong> arranges categories in a tree, with subcategories at each level. The Linnaean taxonomy of living organisms is the classic example: kingdom, phylum, class, order, family, genus, species. Hierarchical classification is the most common scheme for complex domains because it provides multiple levels of granularity. The user can zoom in or out as needed. The trade-off is rigidity: once the hierarchy is fixed, it is difficult to express relationships that cross branches.</p>
+<p><strong>Faceted classification</strong> categorizes elements along multiple independent dimensions simultaneously. A product might be categorized by color, size, price range, and material simultaneously. Faceted classification is more flexible than hierarchical classification because it allows multiple entry points into the category system. The trade-off is complexity: managing multiple independent dimensions requires more careful design than a simple hierarchy.</p>
+<p><strong>Flat classification</strong> uses a simple list of categories with no hierarchy or facets. It is suitable for small sets of elements where the relationships are simple and well-understood. Most everyday classifications — the sections of a newspaper, the departments of a store — are flat classifications.</p>
+<p>The relationship between classification and decomposition is cyclical. Decomposition divides a whole into parts. Classification groups those parts into categories. The grouping reveals patterns that may suggest a better decomposition — perhaps some categories have too many members and should be split, or some categories have too few and should be merged. This leads to re-decomposition, followed by re-classification. Each cycle improves both the decomposition and the classification. The two operations are not sequential steps but intertwined activities that co-evolve.</p>
+<p>In summary, hierarchical, faceted, and flat schemes serve different needs. The choice depends on the complexity of the domain and the questions the classification must answer. Regardless of the scheme, classification and decomposition form a continuous improvement cycle.</p>
 </section>
-<section id="consistent-basis" class="level3" data-number="5.2.3">
-<h3 data-number="5.2.3" class="anchored" data-anchor-id="consistent-basis"><span class="header-section-number">5.2.3</span> 3. Consistent Basis</h3>
-<p>A good classification uses a single consistent criterion for assigning elements to categories. If some categories are based on function, others on size, and others on location, the classification is not coherent. The user cannot predict where a new element will belong.</p>
-</section>
-<section id="useful-granularity" class="level3" data-number="5.2.4">
-<h3 data-number="5.2.4" class="anchored" data-anchor-id="useful-granularity"><span class="header-section-number">5.2.4</span> 4. Useful Granularity</h3>
-<p>Categories should be broad enough to provide meaningful grouping, but narrow enough to provide meaningful distinction. Too few categories collapse important differences; too many categories defeat the purpose of classification.</p>
-</section>
-</section>
-<section id="classification-schemes" class="level2" data-number="5.3">
-<h2 data-number="5.3" class="anchored" data-anchor-id="classification-schemes"><span class="header-section-number">5.3</span> Classification Schemes</h2>
-<p>Different contexts call for different classification schemes:</p>
-<ul>
-<li><strong>Hierarchical classification</strong> — categories arranged in a tree, with subcategories at each level (e.g., Linnaean taxonomy). This is the most common scheme for complex domains.</li>
-<li><strong>Faceted classification</strong> — elements are categorized along multiple independent dimensions (e.g., a product categorized by color, size, and price range). This is more flexible than hierarchical classification.</li>
-<li><strong>Flat classification</strong> — a simple list of categories with no hierarchy or facets. Suitable for small sets of elements.</li>
-</ul>
-</section>
-<section id="example-classifying-software-components" class="level2" data-number="5.4">
-<h2 data-number="5.4" class="anchored" data-anchor-id="example-classifying-software-components"><span class="header-section-number">5.4</span> Example: Classifying Software Components</h2>
-<p>Consider a decomposed software system with the following components:</p>
-<ul>
-<li>User authentication</li>
-<li>Payment processing</li>
-<li>Email notification</li>
-<li>Order management</li>
-<li>Inventory tracking</li>
-<li>Report generation</li>
-<li>Search indexing</li>
-<li>API gateway</li>
-</ul>
-<p>A functional classification might group them as:</p>
-<ul>
-<li><strong>Core business</strong>: Order management, Inventory tracking, Payment processing</li>
-<li><strong>Communication</strong>: Email notification, API gateway</li>
-<li><strong>Analytics</strong>: Report generation, Search indexing</li>
-<li><strong>Infrastructure</strong>: User authentication</li>
-</ul>
-<p>This classification is consistent (all categories based on function), but is it exhaustive? Where does “user authentication” belong if it is used by all other components? Perhaps a better classification would distinguish between:</p>
-<ul>
-<li><strong>Domain services</strong>: Order management, Inventory tracking</li>
-<li><strong>Supporting services</strong>: Payment processing, Email notification, Search indexing</li>
-<li><strong>Cross-cutting concerns</strong>: User authentication, API gateway</li>
-<li><strong>Analytics</strong>: Report generation</li>
-</ul>
-<p>The choice of classification scheme depends on what question we are trying to answer. For deployment planning, classification by “criticality” (essential vs.&nbsp;optional) might be more useful. For team assignment, classification by “ownership” might be more appropriate.</p>
-</section>
-<section id="the-relationship-between-decomposition-and-classification" class="level2" data-number="5.5">
-<h2 data-number="5.5" class="anchored" data-anchor-id="the-relationship-between-decomposition-and-classification"><span class="header-section-number">5.5</span> The Relationship Between Decomposition and Classification</h2>
-<p>Decomposition and classification are complementary operations. Decomposition divides a whole into parts. Classification groups parts into categories. Decomposition creates granularity; classification restores manageability.</p>
-<p>The two operations form a cycle: decompose → classify → identify gaps → re-decompose → re-classify. Each cycle improves both the decomposition and the classification.</p>
-</section>
-<section id="summary" class="level2" data-number="5.6">
-<h2 data-number="5.6" class="anchored" data-anchor-id="summary"><span class="header-section-number">5.6</span> Summary</h2>
-<p>Classification organizes the parts produced by decomposition into meaningful groups. Good classification is mutually exclusive, exhaustive, consistent in basis, and usefully granular. Different schemes serve different purposes. Classification and decomposition work together as a cycle of analysis and organization.</p>
-</section>
-<section id="key-takeaways" class="level2" data-number="5.7">
-<h2 data-number="5.7" class="anchored" data-anchor-id="key-takeaways"><span class="header-section-number">5.7</span> Key Takeaways</h2>
-<ul>
-<li>Classification groups decomposed parts into categories to reduce cognitive load.</li>
-<li>Four principles: mutual exclusivity, exhaustiveness, consistent basis, useful granularity.</li>
-<li>Hierarchical, faceted, and flat schemes serve different needs.</li>
-<li>Decomposition and classification form a complementary cycle.</li>
-</ul>
-</section>
-<section id="exercises" class="level2" data-number="5.8">
-<h2 data-number="5.8" class="anchored" data-anchor-id="exercises"><span class="header-section-number">5.8</span> Exercises</h2>
-<ol type="1">
-<li>Classify the components of a system you know. What criterion did you use? Would a different criterion produce a more useful classification?</li>
-<li>Find an example of overlapping categories. Why do they overlap? How would you refine them?</li>
-<li>Apply faceted classification to a set of objects. What are the dimensions? How many categories does each dimension have?</li>
-</ol>
+<section id="chapter-summary" class="level2" data-number="5.4">
+<h2 data-number="5.4" class="anchored" data-anchor-id="chapter-summary"><span class="header-section-number">5.4</span> Chapter Summary</h2>
+<p>Classification organizes the parts produced by decomposition into meaningful groups. The following table consolidates the essential knowledge from this chapter.</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 26%">
+<col style="width: 26%">
+<col style="width: 46%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Principle</th>
+<th>Definition</th>
+<th>Violation Indicator</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Mutual exclusivity</td>
+<td>Each element belongs to exactly one category</td>
+<td>An element fits in multiple categories</td>
+</tr>
+<tr class="even">
+<td>Exhaustiveness</td>
+<td>All elements are covered</td>
+<td>A growing “Other” category</td>
+</tr>
+<tr class="odd">
+<td>Consistent basis</td>
+<td>Single criterion guides all categories</td>
+<td>Categories based on different criteria at same level</td>
+</tr>
+<tr class="even">
+<td>Useful granularity</td>
+<td>Categories are broad enough to group, narrow enough to distinguish</td>
+<td>Either too few or too many categories</td>
+</tr>
+</tbody>
+</table>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 28%">
+<col style="width: 32%">
+<col style="width: 39%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Scheme</th>
+<th>Best For</th>
+<th>Trade-off</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Hierarchical</td>
+<td>Complex domains with nested structure</td>
+<td>Rigidity; cross-branch relationships are hard to express</td>
+</tr>
+<tr class="even">
+<td>Faceted</td>
+<td>Multi-dimensional domains</td>
+<td>Complexity of managing multiple dimensions</td>
+</tr>
+<tr class="odd">
+<td>Flat</td>
+<td>Simple, small sets</td>
+<td>Does not scale to large or complex domains</td>
+</tr>
+</tbody>
+</table>
+<p>The essential knowledge to remember: classification is the complement of decomposition. Decomposition produces parts; classification groups them. Four principles — mutual exclusivity, exhaustiveness, consistent basis, and useful granularity — determine the quality of any classification. Three schemes — hierarchical, faceted, and flat — serve different needs. The two operations form a cycle: decompose, classify, identify gaps, re-decompose, re-classify. Neither operation is complete without the other.</p>
 
 
 </section>

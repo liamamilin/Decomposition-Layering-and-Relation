@@ -134,7 +134,7 @@ ul.task-list li input[type="checkbox"] {
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./chapter-01.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">2</span>&nbsp; <span class="chapter-title">Why Decompose?</span></span></a>
+ <span class="menu-text"><span class="chapter-number">2</span>&nbsp; <span class="chapter-title">Why Decompose</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
@@ -320,13 +320,8 @@ ul.task-list li input[type="checkbox"] {
   <ul>
   <li><a href="#abstraction-as-distance-from-detail" id="toc-abstraction-as-distance-from-detail" class="nav-link active" data-scroll-target="#abstraction-as-distance-from-detail"><span class="header-section-number">9.1</span> Abstraction as Distance from Detail</a></li>
   <li><a href="#the-abstraction-spectrum" id="toc-the-abstraction-spectrum" class="nav-link" data-scroll-target="#the-abstraction-spectrum"><span class="header-section-number">9.2</span> The Abstraction Spectrum</a></li>
-  <li><a href="#the-relationship-between-levels" id="toc-the-relationship-between-levels" class="nav-link" data-scroll-target="#the-relationship-between-levels"><span class="header-section-number">9.3</span> The Relationship Between Levels</a></li>
-  <li><a href="#jumping-levels" id="toc-jumping-levels" class="nav-link" data-scroll-target="#jumping-levels"><span class="header-section-number">9.4</span> Jumping Levels</a></li>
-  <li><a href="#the-abstraction-gap" id="toc-the-abstraction-gap" class="nav-link" data-scroll-target="#the-abstraction-gap"><span class="header-section-number">9.5</span> The Abstraction Gap</a></li>
-  <li><a href="#example-abstraction-levels-in-a-web-application" id="toc-example-abstraction-levels-in-a-web-application" class="nav-link" data-scroll-target="#example-abstraction-levels-in-a-web-application"><span class="header-section-number">9.6</span> Example: Abstraction Levels in a Web Application</a></li>
-  <li><a href="#summary" id="toc-summary" class="nav-link" data-scroll-target="#summary"><span class="header-section-number">9.7</span> Summary</a></li>
-  <li><a href="#key-takeaways" id="toc-key-takeaways" class="nav-link" data-scroll-target="#key-takeaways"><span class="header-section-number">9.8</span> Key Takeaways</a></li>
-  <li><a href="#exercises" id="toc-exercises" class="nav-link" data-scroll-target="#exercises"><span class="header-section-number">9.9</span> Exercises</a></li>
+  <li><a href="#the-abstraction-gap" id="toc-the-abstraction-gap" class="nav-link" data-scroll-target="#the-abstraction-gap"><span class="header-section-number">9.3</span> The Abstraction Gap</a></li>
+  <li><a href="#chapter-summary" id="toc-chapter-summary" class="nav-link" data-scroll-target="#chapter-summary"><span class="header-section-number">9.4</span> Chapter Summary</a></li>
   </ul>
 </nav>
     </div>
@@ -352,107 +347,112 @@ ul.task-list li input[type="checkbox"] {
 </header>
 
 
-<blockquote class="blockquote">
-<p><strong>How high-level principles, mid-level models, and low-level details relate.</strong></p>
-</blockquote>
 <section id="abstraction-as-distance-from-detail" class="level2" data-number="9.1">
 <h2 data-number="9.1" class="anchored" data-anchor-id="abstraction-as-distance-from-detail"><span class="header-section-number">9.1</span> Abstraction as Distance from Detail</h2>
-<p>A level of abstraction is a degree of removal from concrete detail. At a high level of abstraction, we see principles, patterns, and relationships. At a low level of abstraction, we see specific instances, data, and operations.</p>
-<p>Abstraction levels are related to layers, but they are not the same. Layers are a structural concept — components stacked on top of each other. Abstraction levels are a conceptual concept — ideas ranging from general to specific. A layer typically operates at a specific abstraction level, but one layer may contain multiple levels of abstraction within it.</p>
+<p>A level of abstraction is a degree of removal from concrete detail. At high levels of abstraction, we see principles, patterns, and relationships. At low levels of abstraction, we see specific instances, data, and operations.</p>
+<p>Abstraction levels are related to layers but are not the same thing. Layers are a structural concept — components stacked on top of each other in a system architecture. Abstraction levels are a conceptual concept — ideas ranging from general to specific. A layer typically operates at a specific abstraction level, but one layer may contain multiple levels of abstraction within it. For example, the business logic layer of an application contains both high-level strategy (what business rules apply) and low-level tactics (how to validate a specific input format).</p>
+<p>The ability to move fluidly between levels of abstraction is one of the most important cognitive skills for dealing with complexity. A good architect can zoom from a strategic principle to an implementation detail and back in a single conversation, without confusing the levels or losing coherence.</p>
+<p>In summary, abstraction levels provide a spectrum from the general to the specific. Understanding this spectrum and the relationship between adjacent levels is essential for reasoning about complex systems.</p>
 </section>
 <section id="the-abstraction-spectrum" class="level2" data-number="9.2">
 <h2 data-number="9.2" class="anchored" data-anchor-id="the-abstraction-spectrum"><span class="header-section-number">9.2</span> The Abstraction Spectrum</h2>
-<p>Levels of abstraction form a spectrum:</p>
+<p>Levels of abstraction form a continuous spectrum from philosophical principles to concrete instances. While the number of levels can vary by domain, six levels provide a useful framework for analysis.</p>
+<p>At the <strong>philosophical level</strong>, the focus is on first principles, values, and purpose. A statement at this level might be “the system should be secure.” At the <strong>strategic level</strong>, the focus shifts to goals, policies, and direction: “all data must be encrypted at rest.” The <strong>architectural level</strong> addresses structure, components, and relationships: “use AES-256 encryption for storage.” The <strong>design level</strong> specifies patterns, algorithms, and interfaces: “implement the encryption module with OpenSSL.” The <strong>implementation level</strong> produces concrete code, configuration, and deployment: “configure cipher block chaining mode.” Finally, the <strong>instance level</strong> describes a specific running system with concrete values: “encrypted file at /data/store.db.”</p>
+<p>Each level refines the one above and provides context for the one below. Higher levels serve as constraints and guides for lower levels. The principle “the system should be secure” constrains the architectural decision to use encryption, which constrains the design choice of AES-256, which constrains the implementation details. Lower levels provide evidence and feedback to higher levels. An implementation that proves too slow may force a reconsideration of the architecture, which may revise the strategy.</p>
+<p>The bidirectional relationship between levels is crucial. When information only flows downward (principles to implementation), the system becomes rigid and unresponsive to feedback. When it only flows upward (implementation to principles), the system becomes reactive and lacks coherent direction.</p>
+<p>In summary, the six levels — philosophical, strategic, architectural, design, implementation, instance — provide a vocabulary for discussing abstraction. The bidirectional flow of constraints downward and feedback upward keeps the system coherent yet adaptive.</p>
+</section>
+<section id="the-abstraction-gap" class="level2" data-number="9.3">
+<h2 data-number="9.3" class="anchored" data-anchor-id="the-abstraction-gap"><span class="header-section-number">9.3</span> The Abstraction Gap</h2>
+<p>An abstraction gap exists when the distance between two adjacent levels is too large, making it impossible to reason from one level to the next. A strategic goal of “improve customer satisfaction” with no intermediate architectural or design guidance leaves implementers without direction. How does improving database query performance relate to customer satisfaction? The gap is too wide for anyone to bridge without intermediate models.</p>
+<p>Filling the gap requires intermediate abstractions. A service-level objective for page load times creates a bridge: the strategy (improve customer satisfaction) produces an SLO (page loads under 200 milliseconds), which constrains the architecture (horizontal scaling), which guides the design (load balancer configuration), which directs the implementation (specific server setup). Each intermediate level makes the connection between adjacent levels tractable.</p>
+<p>The abstraction gap is a common source of misalignment in organizations. Executives operate at the strategic level; developers operate at the implementation level. Without intermediate models — architectural principles, design guidelines, operational policies — the two groups cannot effectively communicate. Each talks past the other because they occupy different positions on the abstraction spectrum.</p>
+<p>In summary, abstraction gaps occur when adjacent levels are too far apart. Filling the gap with intermediate models is essential for maintaining coherence across the abstraction spectrum, whether within a single system or across an organization.</p>
+</section>
+<section id="chapter-summary" class="level2" data-number="9.4">
+<h2 data-number="9.4" class="anchored" data-anchor-id="chapter-summary"><span class="header-section-number">9.4</span> Chapter Summary</h2>
+<p>Levels of abstraction span a spectrum from philosophical principles to concrete instances. The following table consolidates the essential knowledge from this chapter.</p>
 <table class="caption-top table">
 <colgroup>
-<col style="width: 30%">
-<col style="width: 30%">
-<col style="width: 39%">
+<col style="width: 17%">
+<col style="width: 17%">
+<col style="width: 41%">
+<col style="width: 24%">
 </colgroup>
 <thead>
 <tr class="header">
 <th>Level</th>
 <th>Focus</th>
-<th>Example</th>
+<th>Sample Statement</th>
+<th>Audience</th>
 </tr>
 </thead>
 <tbody>
 <tr class="odd">
-<td><strong>Philosophical</strong></td>
-<td>First principles, values, purpose</td>
-<td>“The system should be secure”</td>
+<td>Philosophical</td>
+<td>First principles, values</td>
+<td>“The system must be secure”</td>
+<td>Executives, stakeholders</td>
 </tr>
 <tr class="even">
-<td><strong>Strategic</strong></td>
-<td>Goals, policies, direction</td>
-<td>“All data must be encrypted at rest”</td>
+<td>Strategic</td>
+<td>Goals, policies</td>
+<td>“All data encrypted at rest”</td>
+<td>Architects, managers</td>
 </tr>
 <tr class="odd">
-<td><strong>Architectural</strong></td>
-<td>Structure, components, relationships</td>
-<td>“Use AES-256 encryption for storage”</td>
+<td>Architectural</td>
+<td>Structure, relationships</td>
+<td>“Use AES-256 encryption”</td>
+<td>Architects, designers</td>
 </tr>
 <tr class="even">
-<td><strong>Design</strong></td>
-<td>Patterns, algorithms, interfaces</td>
-<td>“Implement encryption module with OpenSSL”</td>
+<td>Design</td>
+<td>Patterns, algorithms</td>
+<td>“Implement with OpenSSL”</td>
+<td>Designers, developers</td>
 </tr>
 <tr class="odd">
-<td><strong>Implementation</strong></td>
-<td>Code, configuration, deployment</td>
-<td>“Configure cipher block chaining mode”</td>
+<td>Implementation</td>
+<td>Code, configuration</td>
+<td>“Configure CBC mode”</td>
+<td>Developers, operators</td>
 </tr>
 <tr class="even">
-<td><strong>Instance</strong></td>
-<td>Specific running system, concrete values</td>
-<td>“Encrypted file at /data/store.db”</td>
+<td>Instance</td>
+<td>Specific running system</td>
+<td>“File at /data/store.db”</td>
+<td>Operators, auditors</td>
 </tr>
 </tbody>
 </table>
-<p>This spectrum is continuous, not discrete. The number of levels depends on the complexity of the domain and the needs of the audience.</p>
-</section>
-<section id="the-relationship-between-levels" class="level2" data-number="9.3">
-<h2 data-number="9.3" class="anchored" data-anchor-id="the-relationship-between-levels"><span class="header-section-number">9.3</span> The Relationship Between Levels</h2>
-<p>Higher levels of abstraction serve as constraints and guides for lower levels. The principle “the system should be secure” constrains the architectural decision to use encryption, which constrains the design choice of AES-256, which constrains the implementation in OpenSSL.</p>
-<p>Lower levels provide evidence and feedback to higher levels. An implementation that proves too slow may force a reconsideration of the architecture, which may revise the strategy.</p>
-<p>This bidirectional relationship is crucial. When information only flows downward (principles → implementation), the system becomes rigid. When it only flows upward (implementation → principles), the system becomes reactive.</p>
-</section>
-<section id="jumping-levels" class="level2" data-number="9.4">
-<h2 data-number="9.4" class="anchored" data-anchor-id="jumping-levels"><span class="header-section-number">9.4</span> Jumping Levels</h2>
-<p>Effective reasoning requires moving between levels of abstraction fluidly. A good architect can zoom from a strategic principle to an implementation detail and back in a single conversation.</p>
-<p>But jumping levels carelessly causes confusion. A debate about whether to use microservices (architectural level) cannot be resolved by arguing about the color of a button (implementation level). Each level has its own vocabulary, concerns, and criteria.</p>
-</section>
-<section id="the-abstraction-gap" class="level2" data-number="9.5">
-<h2 data-number="9.5" class="anchored" data-anchor-id="the-abstraction-gap"><span class="header-section-number">9.5</span> The Abstraction Gap</h2>
-<p>An abstraction gap exists when the distance between two adjacent levels is too large. The gap makes it impossible to reason from one level to the next.</p>
-<p>For example, a strategic goal of “improve customer satisfaction” with no intermediate architectural or design guidance leaves implementers without direction. How does improving database query performance (implementation) relate to customer satisfaction (strategy)? The gap is too wide.</p>
-<p>Filling the gap requires intermediate models. A service-level objective (SLO) for page load times creates a bridge: strategy → SLO → architecture → implementation.</p>
-</section>
-<section id="example-abstraction-levels-in-a-web-application" class="level2" data-number="9.6">
-<h2 data-number="9.6" class="anchored" data-anchor-id="example-abstraction-levels-in-a-web-application"><span class="header-section-number">9.6</span> Example: Abstraction Levels in a Web Application</h2>
-<p><strong>Level 1 — Business Goal</strong>: Sell products online. <strong>Level 2 — System Requirement</strong>: Support 10,000 concurrent users with &lt; 200ms response time. <strong>Level 3 — Architecture</strong>: Horizontal scaling with load balancers, stateless application servers, distributed cache. <strong>Level 4 — Design</strong>: Redis cache cluster with consistent hashing, Nginx load balancing with round-robin. <strong>Level 5 — Implementation</strong>: Configure Redis with 6 nodes, set Nginx upstream block with 4 application servers. <strong>Level 6 — Instance</strong>: Deployed on AWS us-east-1, Redis cluster at cache-01 through cache-06.</p>
-<p>Each level refines the one above and provides context for the one below.</p>
-</section>
-<section id="summary" class="level2" data-number="9.7">
-<h2 data-number="9.7" class="anchored" data-anchor-id="summary"><span class="header-section-number">9.7</span> Summary</h2>
-<p>Levels of abstraction span a spectrum from philosophical principles to concrete instances. Higher levels constrain and guide lower levels; lower levels provide evidence and feedback. Effective thinking requires fluid movement between levels without confusing them.</p>
-</section>
-<section id="key-takeaways" class="level2" data-number="9.8">
-<h2 data-number="9.8" class="anchored" data-anchor-id="key-takeaways"><span class="header-section-number">9.8</span> Key Takeaways</h2>
-<ul>
-<li>Levels of abstraction range from philosophical to instance levels.</li>
-<li>Higher levels constrain lower levels; lower levels inform higher levels.</li>
-<li>The abstraction gap occurs when levels are too far apart; intermediate models bridge the gap.</li>
-<li>Moving between levels is essential but must be done deliberately.</li>
-</ul>
-</section>
-<section id="exercises" class="level2" data-number="9.9">
-<h2 data-number="9.9" class="anchored" data-anchor-id="exercises"><span class="header-section-number">9.9</span> Exercises</h2>
-<ol type="1">
-<li>Map the levels of abstraction for a system you work with. Include at least five levels.</li>
-<li>Find an abstraction gap in your map. What intermediate model would bridge it?</li>
-<li>Practice articulating the same problem at three different levels of abstraction.</li>
-</ol>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 28%">
+<col style="width: 15%">
+<col style="width: 56%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Direction</th>
+<th>Flow</th>
+<th>Consequence If Missing</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Top-down</td>
+<td>Higher levels constrain lower levels</td>
+<td>System lacks coherence and direction</td>
+</tr>
+<tr class="even">
+<td>Bottom-up</td>
+<td>Lower levels inform higher levels</td>
+<td>System becomes rigid and unresponsive</td>
+</tr>
+</tbody>
+</table>
+<p>The essential knowledge to remember: abstraction levels form a continuous spectrum from philosophical principles to concrete instances. Each level constrains the one below and provides feedback to the one above. The six-level framework — philosophical, strategic, architectural, design, implementation, instance — provides a vocabulary for discussing abstraction. The abstraction gap occurs when adjacent levels are too far apart and must be filled with intermediate models. Fluid movement between levels is a core cognitive skill for dealing with complexity, but careless jumping between levels causes confusion and miscommunication.</p>
 
 
 </section>

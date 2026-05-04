@@ -134,7 +134,7 @@ ul.task-list li input[type="checkbox"] {
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./chapter-01.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">2</span>&nbsp; <span class="chapter-title">Why Decompose?</span></span></a>
+ <span class="menu-text"><span class="chapter-number">2</span>&nbsp; <span class="chapter-title">Why Decompose</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
@@ -319,23 +319,9 @@ ul.task-list li input[type="checkbox"] {
    
   <ul>
   <li><a href="#beyond-a-single-object" id="toc-beyond-a-single-object" class="nav-link active" data-scroll-target="#beyond-a-single-object"><span class="header-section-number">16.1</span> Beyond a Single Object</a></li>
-  <li><a href="#dimensions-of-cross-volume-mapping" id="toc-dimensions-of-cross-volume-mapping" class="nav-link" data-scroll-target="#dimensions-of-cross-volume-mapping"><span class="header-section-number">16.2</span> Dimensions of Cross-Volume Mapping</a>
-  <ul class="collapse">
-  <li><a href="#dimension-1-scale" id="toc-dimension-1-scale" class="nav-link" data-scroll-target="#dimension-1-scale"><span class="header-section-number">16.2.1</span> Dimension 1: Scale</a></li>
-  <li><a href="#dimension-2-abstraction" id="toc-dimension-2-abstraction" class="nav-link" data-scroll-target="#dimension-2-abstraction"><span class="header-section-number">16.2.2</span> Dimension 2: Abstraction</a></li>
-  <li><a href="#dimension-3-domain" id="toc-dimension-3-domain" class="nav-link" data-scroll-target="#dimension-3-domain"><span class="header-section-number">16.2.3</span> Dimension 3: Domain</a></li>
-  </ul></li>
-  <li><a href="#creating-a-cross-volume-map" id="toc-creating-a-cross-volume-map" class="nav-link" data-scroll-target="#creating-a-cross-volume-map"><span class="header-section-number">16.3</span> Creating a Cross-Volume Map</a>
-  <ul class="collapse">
-  <li><a href="#matrix-map" id="toc-matrix-map" class="nav-link" data-scroll-target="#matrix-map"><span class="header-section-number">16.3.1</span> Matrix Map</a></li>
-  <li><a href="#network-map" id="toc-network-map" class="nav-link" data-scroll-target="#network-map"><span class="header-section-number">16.3.2</span> Network Map</a></li>
-  <li><a href="#layer-map" id="toc-layer-map" class="nav-link" data-scroll-target="#layer-map"><span class="header-section-number">16.3.3</span> Layer Map</a></li>
-  </ul></li>
-  <li><a href="#example-cross-volume-architecture-of-this-series" id="toc-example-cross-volume-architecture-of-this-series" class="nav-link" data-scroll-target="#example-cross-volume-architecture-of-this-series"><span class="header-section-number">16.4</span> Example: Cross-Volume Architecture of This Series</a></li>
-  <li><a href="#using-cross-volume-maps" id="toc-using-cross-volume-maps" class="nav-link" data-scroll-target="#using-cross-volume-maps"><span class="header-section-number">16.5</span> Using Cross-Volume Maps</a></li>
-  <li><a href="#summary" id="toc-summary" class="nav-link" data-scroll-target="#summary"><span class="header-section-number">16.6</span> Summary</a></li>
-  <li><a href="#key-takeaways" id="toc-key-takeaways" class="nav-link" data-scroll-target="#key-takeaways"><span class="header-section-number">16.7</span> Key Takeaways</a></li>
-  <li><a href="#exercises" id="toc-exercises" class="nav-link" data-scroll-target="#exercises"><span class="header-section-number">16.8</span> Exercises</a></li>
+  <li><a href="#dimensions-and-representations" id="toc-dimensions-and-representations" class="nav-link" data-scroll-target="#dimensions-and-representations"><span class="header-section-number">16.2</span> Dimensions and Representations</a></li>
+  <li><a href="#creating-and-using-cross-volume-maps" id="toc-creating-and-using-cross-volume-maps" class="nav-link" data-scroll-target="#creating-and-using-cross-volume-maps"><span class="header-section-number">16.3</span> Creating and Using Cross-Volume Maps</a></li>
+  <li><a href="#chapter-summary" id="toc-chapter-summary" class="nav-link" data-scroll-target="#chapter-summary"><span class="header-section-number">16.4</span> Chapter Summary</a></li>
   </ul>
 </nav>
     </div>
@@ -361,132 +347,160 @@ ul.task-list li input[type="checkbox"] {
 </header>
 
 
-<blockquote class="blockquote">
-<p><strong>How to map relations across volumes, parts, chapters, models, and tools.</strong></p>
-</blockquote>
 <section id="beyond-a-single-object" class="level2" data-number="16.1">
 <h2 data-number="16.1" class="anchored" data-anchor-id="beyond-a-single-object"><span class="header-section-number">16.1</span> Beyond a Single Object</h2>
-<p>So far, we have studied decomposition, layering, and relation within a single object. But complex thinking rarely stays within one object. Ideas span volumes. Concepts cross between domains. Models connect to tools.</p>
-<p>The cross-volume architecture map extends our mapping techniques across multiple objects, scales, or domains. It shows not just how a single object is structured, but how multiple objects relate to each other.</p>
+<p>The maps we have studied so far — whole-part maps and dependency maps — operate within a single object. But complex thinking rarely stays within one object. Ideas span volumes, concepts cross between domains, and models connect to tools. When the system of interest is composed of multiple independent objects — a book series, a software product suite, a set of related standards — we need a mapping technique that captures relations across objects, not just within them.</p>
+<p>The cross-volume architecture map extends our mapping techniques across multiple objects, scales, or domains. It shows not just how a single object is structured internally, but how multiple objects relate to each other. This is the difference between understanding a single chapter and understanding the architecture of an entire book series.</p>
+<p>Cross-volume mapping becomes necessary when the complexity of the whole cannot be captured by any single decomposition. Each volume or object has its own internal structure, and the relations between them form a higher-order structure that must be made explicit for navigation, integration, and gap analysis.</p>
+<p>In summary, cross-volume architecture maps extend mapping beyond a single object to capture the higher-order relations between multiple objects, volumes, or domains.</p>
 </section>
-<section id="dimensions-of-cross-volume-mapping" class="level2" data-number="16.2">
-<h2 data-number="16.2" class="anchored" data-anchor-id="dimensions-of-cross-volume-mapping"><span class="header-section-number">16.2</span> Dimensions of Cross-Volume Mapping</h2>
-<p>Cross-volume maps typically organize along two or more dimensions:</p>
-<section id="dimension-1-scale" class="level3" data-number="16.2.1">
-<h3 data-number="16.2.1" class="anchored" data-anchor-id="dimension-1-scale"><span class="header-section-number">16.2.1</span> Dimension 1: Scale</h3>
-<p>Objects at different scales may be related by composition (smaller objects compose larger ones) or by analogy (similar structure at different scales).</p>
-<p>Examples: - Cell → Tissue → Organ → Organism - Function → Module → Service → System - Line → Paragraph → Section → Chapter → Volume</p>
+<section id="dimensions-and-representations" class="level2" data-number="16.2">
+<h2 data-number="16.2" class="anchored" data-anchor-id="dimensions-and-representations"><span class="header-section-number">16.2</span> Dimensions and Representations</h2>
+<p>Cross-volume maps typically organize along three dimensions. The <strong>scale dimension</strong> arranges objects by size or granularity, from small to large. Objects at different scales may be related by composition (smaller objects compose larger ones) or by analogy (similar structure at different scales). Examples include cell to tissue to organ to organism, or function to module to service to system.</p>
+<p>The <strong>abstraction dimension</strong> arranges objects by their level of abstraction, from concrete to abstract. Objects at different levels may be related by refinement (abstract to concrete) or by correspondence (similar structure at different levels). Examples include principle to policy to standard to implementation, or goal to strategy to tactic to operation.</p>
+<p>The <strong>domain dimension</strong> arranges objects by their subject matter or field. Objects from different domains may be related by analogy, translation, or dependency. Examples include business model to software architecture to physical infrastructure, or legal framework to regulatory framework to compliance system.</p>
+<p>These three dimensions can be represented through three major visualization techniques. The <strong>matrix map</strong> uses rows for objects and columns for dimensions, with cells describing the relationship. The <strong>network map</strong> uses nodes for objects and edges for cross-volume relations, providing the most flexible representation. The <strong>layer map</strong> stacks objects by scale or abstraction level with connections between objects at the same level, combining the hierarchical sensibility of layering with cross-volume connections.</p>
+<p>In summary, cross-volume maps organize along scale, abstraction, and domain dimensions, and they can be represented as matrices, networks, or layered stacks.</p>
 </section>
-<section id="dimension-2-abstraction" class="level3" data-number="16.2.2">
-<h3 data-number="16.2.2" class="anchored" data-anchor-id="dimension-2-abstraction"><span class="header-section-number">16.2.2</span> Dimension 2: Abstraction</h3>
-<p>Objects at different levels of abstraction may be related by refinement (abstract → concrete) or by correspondence (similar structure at different levels of abstraction).</p>
-<p>Examples: - Principle → Policy → Standard → Implementation - Goal → Strategy → Tactic → Operation</p>
+<section id="creating-and-using-cross-volume-maps" class="level2" data-number="16.3">
+<h2 data-number="16.3" class="anchored" data-anchor-id="creating-and-using-cross-volume-maps"><span class="header-section-number">16.3</span> Creating and Using Cross-Volume Maps</h2>
+<p>Creating a cross-volume map follows three steps. First, define the scope by listing all objects that will be included, ensuring that each object has its own internal decomposition that can stand independently. Second, identify cross-volume relations for each pair of objects: composition (one is part of another across volumes), correspondence (structures in one volume map to structures in another), dependency (one volume requires concepts from another), and analogy (similar patterns appear in different volumes). Third, choose the representation — matrix, network, or layer — based on the number of objects and the complexity of their relationships.</p>
+<p>Cross-volume maps serve four purposes. <strong>Navigation</strong> helps readers find related content across volumes, which is essential for any multi-volume work. <strong>Integration</strong> ensures that different volumes are consistent with each other and that concepts are used uniformly. <strong>Gap analysis</strong> helps planners identify missing volumes or topics by revealing where the cross-volume structure has holes. <strong>Architecture decisions</strong> help architects determine the scope and boundaries of each volume by showing how they relate to the others.</p>
+<p>In summary, creating a cross-volume map is a three-step process of scoping, relation identification, and representation selection. The map serves navigation, integration, gap analysis, and architectural decision-making.</p>
 </section>
-<section id="dimension-3-domain" class="level3" data-number="16.2.3">
-<h3 data-number="16.2.3" class="anchored" data-anchor-id="dimension-3-domain"><span class="header-section-number">16.2.3</span> Dimension 3: Domain</h3>
-<p>Objects from different domains may be related by analogy, translation, or dependency.</p>
-<p>Examples: - Business model ↔︎ Software architecture ↔︎ Physical infrastructure - Legal framework ↔︎ Regulatory framework ↔︎ Compliance system</p>
-</section>
-</section>
-<section id="creating-a-cross-volume-map" class="level2" data-number="16.3">
-<h2 data-number="16.3" class="anchored" data-anchor-id="creating-a-cross-volume-map"><span class="header-section-number">16.3</span> Creating a Cross-Volume Map</h2>
-<p><strong>Step 1 — Define the Scope</strong> What objects are included? Each object should have its own decomposition that can stand independently.</p>
-<p><strong>Step 2 — Identify Cross-Volume Relations</strong> For each pair of objects, identify the type of relation: - <strong>Composition</strong>: One object is part of another across volumes. - <strong>Correspondence</strong>: Structures in one volume map to structures in another. - <strong>Dependency</strong>: One volume requires concepts or results from another. - <strong>Analogy</strong>: Similar patterns appear in different volumes.</p>
-<p><strong>Step 3 — Choose the Representation</strong></p>
-<section id="matrix-map" class="level3" data-number="16.3.1">
-<h3 data-number="16.3.1" class="anchored" data-anchor-id="matrix-map"><span class="header-section-number">16.3.1</span> Matrix Map</h3>
-<p>Rows are objects, columns are dimensions. Cells describe the relationship.</p>
+<section id="chapter-summary" class="level2" data-number="16.4">
+<h2 data-number="16.4" class="anchored" data-anchor-id="chapter-summary"><span class="header-section-number">16.4</span> Chapter Summary</h2>
+<p>Cross-volume architecture maps extend mapping beyond a single object to capture relations across multiple objects, volumes, or domains. The following table consolidates the essential knowledge from this chapter.</p>
 <table class="caption-top table">
 <thead>
 <tr class="header">
-<th>Object</th>
-<th>Scale</th>
-<th>Abstraction</th>
-<th>Domain</th>
+<th>Dimension</th>
+<th>Organizes By</th>
+<th>Example Relations</th>
 </tr>
 </thead>
 <tbody>
 <tr class="odd">
-<td>Volume I</td>
-<td>Highest</td>
-<td>Principles</td>
-<td>Theory</td>
+<td>Scale</td>
+<td>Size or granularity</td>
+<td>Composition, analogy</td>
 </tr>
 <tr class="even">
-<td>Volume II</td>
-<td>High</td>
-<td>Framework</td>
-<td>Theory</td>
+<td>Abstraction</td>
+<td>Level of detail</td>
+<td>Refinement, correspondence</td>
 </tr>
 <tr class="odd">
-<td>Volume III</td>
-<td>Medium</td>
-<td>Models</td>
-<td>Mixed</td>
-</tr>
-<tr class="even">
-<td>Volume IV</td>
-<td>Low</td>
-<td>Techniques</td>
-<td>Practice</td>
+<td>Domain</td>
+<td>Subject matter</td>
+<td>Analogy, translation, dependency</td>
 </tr>
 </tbody>
 </table>
-</section>
-<section id="network-map" class="level3" data-number="16.3.2">
-<h3 data-number="16.3.2" class="anchored" data-anchor-id="network-map"><span class="header-section-number">16.3.2</span> Network Map</h3>
-<p>Objects are nodes, cross-volume relations are edges. This is the most flexible representation but can become complex.</p>
-</section>
-<section id="layer-map" class="level3" data-number="16.3.3">
-<h3 data-number="16.3.3" class="anchored" data-anchor-id="layer-map"><span class="header-section-number">16.3.3</span> Layer Map</h3>
-<p>Objects are stacked by scale or abstraction level, with connections between objects at the same level.</p>
-<pre><code>Volume I:  Theory ──────── Volume II:  Framework
-   │                            │
-   │                            │
-Volume III: Models ──────── Volume IV: Practice</code></pre>
-</section>
-</section>
-<section id="example-cross-volume-architecture-of-this-series" class="level2" data-number="16.4">
-<h2 data-number="16.4" class="anchored" data-anchor-id="example-cross-volume-architecture-of-this-series"><span class="header-section-number">16.4</span> Example: Cross-Volume Architecture of This Series</h2>
-<p>This volume is part of a series. A cross-volume architecture map would show:</p>
-<ul>
-<li><strong>Volume I — Objects and Boundaries</strong>: Defines the fundamental entities that later volumes decompose and relate.</li>
-<li><strong>Volume II — Model Structure</strong>: Provides the modeling framework that this volume uses for decomposition.</li>
-<li><strong>Volume III — Dynamics and Change</strong>: Studies how decomposed objects evolve, which complements the static analysis in this volume.</li>
-<li><strong>Volume IV — Decomposition, Layering, and Relation</strong>: The current volume — the structural toolkit.</li>
-</ul>
-<p>The cross-volume relation is progressive: each volume builds on and refers to the ones before it. The relation type is <strong>dependency</strong> — Volume IV depends on concepts from Volumes I and II.</p>
-</section>
-<section id="using-cross-volume-maps" class="level2" data-number="16.5">
-<h2 data-number="16.5" class="anchored" data-anchor-id="using-cross-volume-maps"><span class="header-section-number">16.5</span> Using Cross-Volume Maps</h2>
-<p>Cross-volume maps serve several purposes:</p>
-<ul>
-<li><strong>Navigation</strong>: Readers find related content across volumes.</li>
-<li><strong>Integration</strong>: Designers ensure that different volumes are consistent.</li>
-<li><strong>Gap Analysis</strong>: Planners identify missing volumes or topics.</li>
-<li><strong>Architecture Decisions</strong>: Architects determine the scope and boundaries of each volume.</li>
-</ul>
-</section>
-<section id="summary" class="level2" data-number="16.6">
-<h2 data-number="16.6" class="anchored" data-anchor-id="summary"><span class="header-section-number">16.6</span> Summary</h2>
-<p>Cross-volume architecture maps extend mapping beyond a single object. They organize multiple objects along dimensions of scale, abstraction, and domain. They use matrix, network, and layer representations to show composition, correspondence, dependency, and analogy across volumes.</p>
-</section>
-<section id="key-takeaways" class="level2" data-number="16.7">
-<h2 data-number="16.7" class="anchored" data-anchor-id="key-takeaways"><span class="header-section-number">16.7</span> Key Takeaways</h2>
-<ul>
-<li>Cross-volume maps connect multiple decomposed objects.</li>
-<li>Three mapping dimensions: scale, abstraction, domain.</li>
-<li>Three representations: matrix, network, layer.</li>
-<li>Purposes: navigation, integration, gap analysis, architecture decisions.</li>
-</ul>
-</section>
-<section id="exercises" class="level2" data-number="16.8">
-<h2 data-number="16.8" class="anchored" data-anchor-id="exercises"><span class="header-section-number">16.8</span> Exercises</h2>
-<ol type="1">
-<li>Create a cross-volume map for a body of work you know — a book series, a software product suite, a set of related standards.</li>
-<li>Identify a cross-volume dependency where one volume depends on another. How does the dependency manifest?</li>
-<li>Find a cross-volume analogy — a pattern that appears in two different domains with similar structure.</li>
-</ol>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 39%">
+<col style="width: 26%">
+<col style="width: 34%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Representation</th>
+<th>Best For</th>
+<th>Limitations</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Matrix map</td>
+<td>Systematic comparison across dimensions</td>
+<td>Harder to see structural patterns</td>
+</tr>
+<tr class="even">
+<td>Network map</td>
+<td>Complex, non-hierarchical relations</td>
+<td>Can become visually cluttered</td>
+</tr>
+<tr class="odd">
+<td>Layer map</td>
+<td>Hierarchical organization by scale or abstraction</td>
+<td>Less suitable for non-hierarchical relations</td>
+</tr>
+</tbody>
+</table>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 52%">
+<col style="width: 26%">
+<col style="width: 21%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Cross-Volume Relation</th>
+<th>Definition</th>
+<th>Example</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Composition</td>
+<td>One object is part of another across volumes</td>
+<td>Chapter is part of Part which is part of Book</td>
+</tr>
+<tr class="even">
+<td>Correspondence</td>
+<td>Structures in one map to structures in another</td>
+<td>MVC pattern applies in both frontend and backend volumes</td>
+</tr>
+<tr class="odd">
+<td>Dependency</td>
+<td>One volume requires concepts from another</td>
+<td>Volume IV depends on concepts from Volumes I and II</td>
+</tr>
+<tr class="even">
+<td>Analogy</td>
+<td>Similar patterns in different domains</td>
+<td>Layering in software and layering in organizations</td>
+</tr>
+</tbody>
+</table>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 34%">
+<col style="width: 38%">
+<col style="width: 26%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Purpose</th>
+<th>Use Case</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Navigation</td>
+<td>Finding related content across volumes</td>
+<td>Readers can trace concepts across boundaries</td>
+</tr>
+<tr class="even">
+<td>Integration</td>
+<td>Ensuring consistency across volumes</td>
+<td>Concepts are used uniformly</td>
+</tr>
+<tr class="odd">
+<td>Gap analysis</td>
+<td>Identifying missing volumes or topics</td>
+<td>Planning efforts are directed to actual gaps</td>
+</tr>
+<tr class="even">
+<td>Architecture decisions</td>
+<td>Determining scope and boundaries</td>
+<td>Each volume has clear, justified boundaries</td>
+</tr>
+</tbody>
+</table>
+<p>The essential knowledge to remember: cross-volume architecture maps extend mapping beyond a single object along three dimensions — scale, abstraction, and domain. They can be represented as matrix, network, or layer maps. Four types of cross-volume relations — composition, correspondence, dependency, and analogy — capture the majority of meaningful connections between objects. The maps serve four purposes: navigation, integration, gap analysis, and architecture decisions. Cross-volume mapping becomes essential whenever the complexity of the whole exceeds what any single decomposition can capture.</p>
 
 
 </section>

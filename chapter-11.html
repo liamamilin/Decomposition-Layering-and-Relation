@@ -134,7 +134,7 @@ ul.task-list li input[type="checkbox"] {
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./chapter-01.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">2</span>&nbsp; <span class="chapter-title">Why Decompose?</span></span></a>
+ <span class="menu-text"><span class="chapter-number">2</span>&nbsp; <span class="chapter-title">Why Decompose</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
@@ -319,19 +319,9 @@ ul.task-list li input[type="checkbox"] {
    
   <ul>
   <li><a href="#the-nature-of-dependency" id="toc-the-nature-of-dependency" class="nav-link active" data-scroll-target="#the-nature-of-dependency"><span class="header-section-number">12.1</span> The Nature of Dependency</a></li>
-  <li><a href="#types-of-dependency" id="toc-types-of-dependency" class="nav-link" data-scroll-target="#types-of-dependency"><span class="header-section-number">12.2</span> Types of Dependency</a>
-  <ul class="collapse">
-  <li><a href="#by-direction" id="toc-by-direction" class="nav-link" data-scroll-target="#by-direction"><span class="header-section-number">12.2.1</span> By Direction</a></li>
-  <li><a href="#by-strength" id="toc-by-strength" class="nav-link" data-scroll-target="#by-strength"><span class="header-section-number">12.2.2</span> By Strength</a></li>
-  <li><a href="#by-semantics" id="toc-by-semantics" class="nav-link" data-scroll-target="#by-semantics"><span class="header-section-number">12.2.3</span> By Semantics</a></li>
-  </ul></li>
-  <li><a href="#dependency-direction-and-architecture" id="toc-dependency-direction-and-architecture" class="nav-link" data-scroll-target="#dependency-direction-and-architecture"><span class="header-section-number">12.3</span> Dependency Direction and Architecture</a></li>
-  <li><a href="#the-dependency-inversion-principle" id="toc-the-dependency-inversion-principle" class="nav-link" data-scroll-target="#the-dependency-inversion-principle"><span class="header-section-number">12.4</span> The Dependency Inversion Principle</a></li>
-  <li><a href="#dependency-metrics" id="toc-dependency-metrics" class="nav-link" data-scroll-target="#dependency-metrics"><span class="header-section-number">12.5</span> Dependency Metrics</a></li>
-  <li><a href="#example-dependency-analysis" id="toc-example-dependency-analysis" class="nav-link" data-scroll-target="#example-dependency-analysis"><span class="header-section-number">12.6</span> Example: Dependency Analysis</a></li>
-  <li><a href="#summary" id="toc-summary" class="nav-link" data-scroll-target="#summary"><span class="header-section-number">12.7</span> Summary</a></li>
-  <li><a href="#key-takeaways" id="toc-key-takeaways" class="nav-link" data-scroll-target="#key-takeaways"><span class="header-section-number">12.8</span> Key Takeaways</a></li>
-  <li><a href="#exercises" id="toc-exercises" class="nav-link" data-scroll-target="#exercises"><span class="header-section-number">12.9</span> Exercises</a></li>
+  <li><a href="#types-and-direction-of-dependencies" id="toc-types-and-direction-of-dependencies" class="nav-link" data-scroll-target="#types-and-direction-of-dependencies"><span class="header-section-number">12.2</span> Types and Direction of Dependencies</a></li>
+  <li><a href="#dependency-metrics-and-analysis" id="toc-dependency-metrics-and-analysis" class="nav-link" data-scroll-target="#dependency-metrics-and-analysis"><span class="header-section-number">12.3</span> Dependency Metrics and Analysis</a></li>
+  <li><a href="#chapter-summary" id="toc-chapter-summary" class="nav-link" data-scroll-target="#chapter-summary"><span class="header-section-number">12.4</span> Chapter Summary</a></li>
   </ul>
 </nav>
     </div>
@@ -357,97 +347,124 @@ ul.task-list li input[type="checkbox"] {
 </header>
 
 
-<blockquote class="blockquote">
-<p><strong>How one component depends on another for meaning, operation, or sequence.</strong></p>
-</blockquote>
 <section id="the-nature-of-dependency" class="level2" data-number="12.1">
 <h2 data-number="12.1" class="anchored" data-anchor-id="the-nature-of-dependency"><span class="header-section-number">12.1</span> The Nature of Dependency</h2>
-<p>Dependency is the most consequential of all relation types. When component A depends on component B, A’s ability to function correctly depends on B. If B changes, breaks, or disappears, A is affected.</p>
-<p>Dependency management is central to any complex system because dependencies are the primary vector for change propagation. A change in one component ripples through all its dependents. The structure of dependencies determines how much a system costs to maintain, how resilient it is, and how easy it is to modify.</p>
+<p>Dependency is the most consequential of all relation types. When component A depends on component B, A’s ability to function correctly depends on B. If B changes, breaks, or disappears, A is affected. Among the seven relation types, dependency deserves dedicated attention because it is the primary vector for change propagation in complex systems.</p>
+<p>The structure of dependencies determines how much a system costs to maintain, how resilient it is, and how easy it is to modify. A system whose dependency graph is a clean directed acyclic graph is analyzable, testable, and buildable. A system with tangled or circular dependencies is fragile, unpredictable, and expensive to change. This makes dependency management one of the most important skills in structural design.</p>
+<p>Every dependency is a promise and a risk. The promise is that the depended-upon component provides the required service correctly. The risk is that the depended-upon component may change, break, or be removed. Managing dependencies means maximizing the reliability of the promise while minimizing the exposure to the risk.</p>
+<p>In summary, dependency is the backbone relation in complex systems. Its structure determines the system’s resilience to change, and its management is essential for long-term maintainability.</p>
 </section>
-<section id="types-of-dependency" class="level2" data-number="12.2">
-<h2 data-number="12.2" class="anchored" data-anchor-id="types-of-dependency"><span class="header-section-number">12.2</span> Types of Dependency</h2>
-<p>Dependencies can be classified along several dimensions:</p>
-<section id="by-direction" class="level3" data-number="12.2.1">
-<h3 data-number="12.2.1" class="anchored" data-anchor-id="by-direction"><span class="header-section-number">12.2.1</span> By Direction</h3>
-<ul>
-<li><strong>Direct dependency</strong>: A depends on B directly. A calls B’s interface, imports B’s module, uses B’s output.</li>
-<li><strong>Transitive dependency</strong>: A depends on B, and B depends on C, so A depends on C indirectly. The longer the chain, the more fragile the dependency.</li>
-</ul>
+<section id="types-and-direction-of-dependencies" class="level2" data-number="12.2">
+<h2 data-number="12.2" class="anchored" data-anchor-id="types-and-direction-of-dependencies"><span class="header-section-number">12.2</span> Types and Direction of Dependencies</h2>
+<p>Dependencies can be classified along three dimensions. By <strong>direction</strong>, a dependency may be direct (A depends on B directly, calling B’s interface or using B’s output) or transitive (A depends on B, and B depends on C, so A depends on C indirectly). The longer the transitive chain, the more fragile the dependency structure. By <strong>strength</strong>, a dependency may exist at compile time (A cannot exist without B at build time), at runtime (A requires B to be operational), or at design time (A is designed with knowledge of B but could be re-implemented without it). Design-time dependencies are the loosest form. By <strong>semantics</strong>, a dependency may be semantic (A depends on B’s meaning — if B changes its interpretation of data, A breaks even if the interface is unchanged), temporal (A depends on B’s timing or response time), or resource-based (A depends on B for a resource such as memory, connections, or licenses).</p>
+<p>The direction of dependencies largely determines the architecture of a system. In a well-structured system, dependencies point in one direction: higher levels depend on lower levels. This creates a directed acyclic graph — a structure with no circular dependencies. A DAG-based dependency structure has three critical properties: it is analyzable (you can determine the impact of a change by following dependency arrows), testable (you can mock dependencies at the boundaries), and buildable (components can be developed and deployed in dependency order).</p>
+<p>The <strong>Dependency Inversion Principle</strong> is a key insight for managing dependency direction. High-level modules should not depend on low-level modules; both should depend on abstractions. By introducing an interface between a high-level and a low-level component, the direction of dependency flips: the low-level component now depends on the abstraction defined by the high-level component. This inversion is one of the most powerful techniques for reducing the impact of change, and it is foundational to most modern software architecture patterns.</p>
+<p>In summary, dependencies vary by direction, strength, and semantics. The ideal structure is a directed acyclic graph flowing from stable roots to volatile leaves. The Dependency Inversion Principle provides a mechanism for reducing coupling by flipping dependency direction through abstraction.</p>
 </section>
-<section id="by-strength" class="level3" data-number="12.2.2">
-<h3 data-number="12.2.2" class="anchored" data-anchor-id="by-strength"><span class="header-section-number">12.2.2</span> By Strength</h3>
-<ul>
-<li><strong>Compile-time dependency</strong>: A cannot exist without B at build time. The coupling is hard-coded.</li>
-<li><strong>Runtime dependency</strong>: A requires B to be present and operational at runtime. A fails if B is unavailable.</li>
-<li><strong>Design-time dependency</strong>: A is designed with knowledge of B but could be re-implemented without B. This is the loosest form.</li>
-</ul>
+<section id="dependency-metrics-and-analysis" class="level2" data-number="12.3">
+<h2 data-number="12.3" class="anchored" data-anchor-id="dependency-metrics-and-analysis"><span class="header-section-number">12.3</span> Dependency Metrics and Analysis</h2>
+<p>Three metrics provide quantitative insight into dependency structures. <strong>Afferent coupling</strong> (Ca) measures the number of components outside a component that depend on it. High Ca means the component is widely used and changes to it will have broad impact — such components should be stable. <strong>Efferent coupling</strong> (Ce) measures the number of components outside a component that it depends on. High Ce means the component is fragile because it can break due to changes in many other places. <strong>Instability</strong> is calculated as Ce divided by Ca plus Ce, producing a value from zero (completely stable, with many dependents and no dependencies) to one (completely unstable, with no dependents and many dependencies).</p>
+<p>In a well-structured system, stable components with low instability should be at the bottom of the dependency hierarchy, serving as foundations that everything depends on. Unstable components with high instability should be at the top, serving as consumers that depend on everything below. When instability is inverted — stable components at the top or unstable components at the bottom — the system has structural problems that will manifest as maintenance difficulty.</p>
+<p>Consider three components in an e-commerce system. The CustomerDatabase has Ca of two (FraudDetection and RiskEngine both depend on it) and Ce of zero, giving an instability of zero: it is a stable root. The RiskEngine has Ca of one and Ce of one, giving an instability of 0.5: it is moderately unstable. The PaymentGateway has Ca of zero and Ce of two, giving an instability of 1.0: it is a completely unstable leaf, which is appropriate for a top-level component.</p>
+<p>In summary, afferent coupling, efferent coupling, and instability provide a quantitative framework for evaluating dependency structures. The ideal is a hierarchy where stability increases as you move downward through the dependency graph.</p>
 </section>
-<section id="by-semantics" class="level3" data-number="12.2.3">
-<h3 data-number="12.2.3" class="anchored" data-anchor-id="by-semantics"><span class="header-section-number">12.2.3</span> By Semantics</h3>
-<ul>
-<li><strong>Semantic dependency</strong>: A depends on B’s meaning. If B changes its interpretation of data, A breaks even if the interface remains unchanged.</li>
-<li><strong>Temporal dependency</strong>: A depends on B’s timing. A expects B to respond within a certain time.</li>
-<li><strong>Resource dependency</strong>: A depends on B for a resource (memory, connections, licenses).</li>
-</ul>
-</section>
-</section>
-<section id="dependency-direction-and-architecture" class="level2" data-number="12.3">
-<h2 data-number="12.3" class="anchored" data-anchor-id="dependency-direction-and-architecture"><span class="header-section-number">12.3</span> Dependency Direction and Architecture</h2>
-<p>The direction of dependencies largely determines the architecture of a system. In a well-structured system, dependencies point in one direction: higher levels depend on lower levels. This creates a <strong>directed acyclic graph (DAG)</strong> — a structure with no circular dependencies.</p>
-<p>A DAG-based dependency structure has three critical properties:</p>
-<ul>
-<li><strong>Analyzable</strong>: You can determine the impact of a change by following dependency arrows.</li>
-<li><strong>Testable</strong>: You can mock dependencies at the boundaries.</li>
-<li><strong>Buildable</strong>: Components can be developed and deployed in dependency order.</li>
-</ul>
-</section>
-<section id="the-dependency-inversion-principle" class="level2" data-number="12.4">
-<h2 data-number="12.4" class="anchored" data-anchor-id="the-dependency-inversion-principle"><span class="header-section-number">12.4</span> The Dependency Inversion Principle</h2>
-<p>A key insight in managing dependencies is the Dependency Inversion Principle (DIP): high-level modules should not depend on low-level modules; both should depend on abstractions.</p>
-<p>In practice, this means introducing an interface (abstraction) between a high-level component and a low-level component. The high-level component depends on the interface; the low-level component implements the interface. The direction of dependency flips: the low-level component now depends on the abstraction defined by the high-level component.</p>
-<p>This inversion is one of the most powerful techniques in software architecture for reducing the impact of change.</p>
-</section>
-<section id="dependency-metrics" class="level2" data-number="12.5">
-<h2 data-number="12.5" class="anchored" data-anchor-id="dependency-metrics"><span class="header-section-number">12.5</span> Dependency Metrics</h2>
-<p>Several metrics help evaluate dependency structures:</p>
-<ul>
-<li><strong>Afferent Coupling (Ca)</strong>: The number of components outside a component that depend on it. High Ca means the component is widely used; changes to it will have broad impact.</li>
-<li><strong>Efferent Coupling (Ce)</strong>: The number of components outside a component that it depends on. High Ce means the component is fragile; it can break due to changes in many other places.</li>
-<li><strong>Instability (Ce / (Ca + Ce))</strong>: Ranges from 0 (stable, many dependents) to 1 (unstable, depends on many others). Stable components should be at the bottom of the dependency hierarchy.</li>
-</ul>
-</section>
-<section id="example-dependency-analysis" class="level2" data-number="12.6">
-<h2 data-number="12.6" class="anchored" data-anchor-id="example-dependency-analysis"><span class="header-section-number">12.6</span> Example: Dependency Analysis</h2>
-<p>Consider three components:</p>
-<ul>
-<li><strong>PaymentGateway</strong> depends on FraudDetection and BankConnector.</li>
-<li><strong>FraudDetection</strong> depends on RiskEngine and CustomerDatabase.</li>
-<li><strong>RiskEngine</strong> depends on CustomerDatabase.</li>
-</ul>
-<p>Metrics: - <strong>CustomerDatabase</strong>: Ca = 2 (FraudDetection, RiskEngine), Ce = 0. Instability = 0. Very stable. - <strong>RiskEngine</strong>: Ca = 1, Ce = 1. Instability = 0.5. Moderately unstable. - <strong>PaymentGateway</strong>: Ca = 0, Ce = 2. Instability = 1.0. Completely unstable — but that is appropriate for a top-level component.</p>
-</section>
-<section id="summary" class="level2" data-number="12.7">
-<h2 data-number="12.7" class="anchored" data-anchor-id="summary"><span class="header-section-number">12.7</span> Summary</h2>
-<p>Dependency is the backbone relation in complex systems. The structure of dependencies — their direction, strength, and semantics — determines how the system responds to change. Managing dependencies through principles like dependency inversion and through metrics like afferent/efferent coupling is essential for building maintainable systems.</p>
-</section>
-<section id="key-takeaways" class="level2" data-number="12.8">
-<h2 data-number="12.8" class="anchored" data-anchor-id="key-takeaways"><span class="header-section-number">12.8</span> Key Takeaways</h2>
-<ul>
-<li>Dependency is the primary vector for change propagation.</li>
-<li>Dependencies can be classified by direction, strength, and semantics.</li>
-<li>A directed acyclic graph (DAG) is the ideal dependency structure.</li>
-<li>Dependency inversion flips dependency direction to reduce coupling.</li>
-<li>Afferent/efferent coupling and instability metrics provide quantitative insight.</li>
-</ul>
-</section>
-<section id="exercises" class="level2" data-number="12.9">
-<h2 data-number="12.9" class="anchored" data-anchor-id="exercises"><span class="header-section-number">12.9</span> Exercises</h2>
-<ol type="1">
-<li>Draw the dependency graph for a system you know. Does it contain any cycles?</li>
-<li>Identify a component with high efferent coupling. What makes it fragile? Can you reduce its dependencies?</li>
-<li>Apply the Dependency Inversion Principle to a real dependency. Introduce an abstraction and invert the direction.</li>
-</ol>
+<section id="chapter-summary" class="level2" data-number="12.4">
+<h2 data-number="12.4" class="anchored" data-anchor-id="chapter-summary"><span class="header-section-number">12.4</span> Chapter Summary</h2>
+<p>Dependency is the primary vector for change propagation in complex systems. The following table consolidates the essential knowledge from this chapter.</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 42%">
+<col style="width: 14%">
+<col style="width: 44%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Dependency Dimension</th>
+<th>Types</th>
+<th>Impact on Architecture</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Direction</td>
+<td>Direct, transitive</td>
+<td>Longer chains = more fragility</td>
+</tr>
+<tr class="even">
+<td>Strength</td>
+<td>Compile-time, runtime, design-time</td>
+<td>Weaker strength = less coupling</td>
+</tr>
+<tr class="odd">
+<td>Semantics</td>
+<td>Semantic, temporal, resource</td>
+<td>Semantic dependencies are hardest to manage</td>
+</tr>
+</tbody>
+</table>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 15%">
+<col style="width: 17%">
+<col style="width: 33%">
+<col style="width: 33%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Metric</th>
+<th>Formula</th>
+<th>What It Measures</th>
+<th>High Value Means</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Afferent coupling (Ca)</td>
+<td>Count of dependents</td>
+<td>How many components depend on this one</td>
+<td>Broad change impact; keep stable</td>
+</tr>
+<tr class="even">
+<td>Efferent coupling (Ce)</td>
+<td>Count of dependencies</td>
+<td>How many components this one depends on</td>
+<td>Fragility; change risk from many sources</td>
+</tr>
+<tr class="odd">
+<td>Instability</td>
+<td>Ce / (Ca + Ce)</td>
+<td>0 = stable, 1 = unstable</td>
+<td>0: foundation component; 1: consumer component</td>
+</tr>
+</tbody>
+</table>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 31%">
+<col style="width: 31%">
+<col style="width: 37%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Principle</th>
+<th>Statement</th>
+<th>Application</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>DAG structure</td>
+<td>Dependencies form a directed acyclic graph</td>
+<td>No circular dependencies allowed</td>
+</tr>
+<tr class="even">
+<td>Dependency Inversion</td>
+<td>High-level and low-level modules depend on abstractions</td>
+<td>Introduce interfaces to flip dependency direction</td>
+</tr>
+</tbody>
+</table>
+<p>The essential knowledge to remember: dependency is the most consequential relation type because it is the primary vector for change propagation. Dependencies vary by direction (direct or transitive), strength (compile-time, runtime, or design-time), and semantics (semantic, temporal, or resource-based). The ideal dependency structure is a directed acyclic graph with stable roots at the bottom and volatile leaves at the top. The Dependency Inversion Principle provides a mechanism for reducing coupling by introducing abstractions. Three metrics — afferent coupling, efferent coupling, and instability — provide quantitative insight into the health of a dependency structure.</p>
 
 
 </section>

@@ -134,7 +134,7 @@ ul.task-list li input[type="checkbox"] {
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./chapter-01.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">2</span>&nbsp; <span class="chapter-title">Why Decompose?</span></span></a>
+ <span class="menu-text"><span class="chapter-number">2</span>&nbsp; <span class="chapter-title">Why Decompose</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
@@ -318,29 +318,10 @@ ul.task-list li input[type="checkbox"] {
     <h2 id="toc-title">Table of contents</h2>
    
   <ul>
-  <li><a href="#the-vertical-dimension" id="toc-the-vertical-dimension" class="nav-link active" data-scroll-target="#the-vertical-dimension"><span class="header-section-number">8.1</span> The Vertical Dimension</a></li>
-  <li><a href="#why-layer" id="toc-why-layer" class="nav-link" data-scroll-target="#why-layer"><span class="header-section-number">8.2</span> Why Layer?</a>
-  <ul class="collapse">
-  <li><a href="#separation-of-abstraction-levels" id="toc-separation-of-abstraction-levels" class="nav-link" data-scroll-target="#separation-of-abstraction-levels"><span class="header-section-number">8.2.1</span> 1. Separation of Abstraction Levels</a></li>
-  <li><a href="#replaceability" id="toc-replaceability" class="nav-link" data-scroll-target="#replaceability"><span class="header-section-number">8.2.2</span> 2. Replaceability</a></li>
-  <li><a href="#progressive-understanding" id="toc-progressive-understanding" class="nav-link" data-scroll-target="#progressive-understanding"><span class="header-section-number">8.2.3</span> 3. Progressive Understanding</a></li>
-  </ul></li>
-  <li><a href="#common-layer-architectures" id="toc-common-layer-architectures" class="nav-link" data-scroll-target="#common-layer-architectures"><span class="header-section-number">8.3</span> Common Layer Architectures</a>
-  <ul class="collapse">
-  <li><a href="#the-three-layer-architecture" id="toc-the-three-layer-architecture" class="nav-link" data-scroll-target="#the-three-layer-architecture"><span class="header-section-number">8.3.1</span> The Three-Layer Architecture</a></li>
-  <li><a href="#multi-layer-architectures" id="toc-multi-layer-architectures" class="nav-link" data-scroll-target="#multi-layer-architectures"><span class="header-section-number">8.3.2</span> Multi-Layer Architectures</a></li>
-  </ul></li>
-  <li><a href="#layer-geometry" id="toc-layer-geometry" class="nav-link" data-scroll-target="#layer-geometry"><span class="header-section-number">8.4</span> Layer Geometry</a>
-  <ul class="collapse">
-  <li><a href="#strict-layering" id="toc-strict-layering" class="nav-link" data-scroll-target="#strict-layering"><span class="header-section-number">8.4.1</span> Strict Layering</a></li>
-  <li><a href="#loose-layering" id="toc-loose-layering" class="nav-link" data-scroll-target="#loose-layering"><span class="header-section-number">8.4.2</span> Loose Layering</a></li>
-  <li><a href="#partial-layering" id="toc-partial-layering" class="nav-link" data-scroll-target="#partial-layering"><span class="header-section-number">8.4.3</span> Partial Layering</a></li>
-  </ul></li>
-  <li><a href="#example-the-osi-model" id="toc-example-the-osi-model" class="nav-link" data-scroll-target="#example-the-osi-model"><span class="header-section-number">8.5</span> Example: The OSI Model</a></li>
-  <li><a href="#when-layering-fails" id="toc-when-layering-fails" class="nav-link" data-scroll-target="#when-layering-fails"><span class="header-section-number">8.6</span> When Layering Fails</a></li>
-  <li><a href="#summary" id="toc-summary" class="nav-link" data-scroll-target="#summary"><span class="header-section-number">8.7</span> Summary</a></li>
-  <li><a href="#key-takeaways" id="toc-key-takeaways" class="nav-link" data-scroll-target="#key-takeaways"><span class="header-section-number">8.8</span> Key Takeaways</a></li>
-  <li><a href="#exercises" id="toc-exercises" class="nav-link" data-scroll-target="#exercises"><span class="header-section-number">8.9</span> Exercises</a></li>
+  <li><a href="#the-vertical-dimension-of-structure" id="toc-the-vertical-dimension-of-structure" class="nav-link active" data-scroll-target="#the-vertical-dimension-of-structure"><span class="header-section-number">8.1</span> The Vertical Dimension of Structure</a></li>
+  <li><a href="#benefits-and-common-architectures" id="toc-benefits-and-common-architectures" class="nav-link" data-scroll-target="#benefits-and-common-architectures"><span class="header-section-number">8.2</span> Benefits and Common Architectures</a></li>
+  <li><a href="#layer-geometry" id="toc-layer-geometry" class="nav-link" data-scroll-target="#layer-geometry"><span class="header-section-number">8.3</span> Layer Geometry</a></li>
+  <li><a href="#chapter-summary" id="toc-chapter-summary" class="nav-link" data-scroll-target="#chapter-summary"><span class="header-section-number">8.4</span> Chapter Summary</a></li>
   </ul>
 </nav>
     </div>
@@ -366,152 +347,135 @@ ul.task-list li input[type="checkbox"] {
 </header>
 
 
-<blockquote class="blockquote">
-<p><strong>How architecture uses layers to separate foundation, operation, strategy, tooling, and application.</strong></p>
-</blockquote>
-<section id="the-vertical-dimension" class="level2" data-number="8.1">
-<h2 data-number="8.1" class="anchored" data-anchor-id="the-vertical-dimension"><span class="header-section-number">8.1</span> The Vertical Dimension</h2>
+<section id="the-vertical-dimension-of-structure" class="level2" data-number="8.1">
+<h2 data-number="8.1" class="anchored" data-anchor-id="the-vertical-dimension-of-structure"><span class="header-section-number">8.1</span> The Vertical Dimension of Structure</h2>
 <p>Decomposition divides a whole into horizontal parts. But many complex objects also have a vertical dimension — layers of abstraction that stack on top of each other. A layer is a level of organization that provides services to the layer above and consumes services from the layer below.</p>
-<p>Layering is fundamentally different from decomposition. Decomposition splits a whole into peer parts. Layering builds a stack of dependent levels. Decomposition answers “what are the parts?” Layering answers “what sits on what?”</p>
+<p>Layering is fundamentally different from decomposition. Decomposition splits a whole into peer parts. Layering builds a stack of dependent levels. Decomposition answers the question “what are the parts?” while layering answers “what sits on what?” These two structural operations are complementary: a system can be decomposed into layers, and each layer can be further decomposed into components at that level.</p>
+<p>The vertical dimension arises naturally in any system with different levels of abstraction. Low-level concerns (how data is stored, how bits are transmitted) are fundamentally different from high-level concerns (what business rules apply, what the user sees). Mixing these concerns creates confusion. Layering keeps each level focused on its own domain while maintaining clear paths of communication between levels.</p>
+<p>In summary, layering introduces a vertical organizing principle that is independent of horizontal decomposition. It separates concerns by abstraction level and provides a structure for understanding how high-level and low-level aspects of a system relate.</p>
 </section>
-<section id="why-layer" class="level2" data-number="8.2">
-<h2 data-number="8.2" class="anchored" data-anchor-id="why-layer"><span class="header-section-number">8.2</span> Why Layer?</h2>
-<p>Layering provides three essential benefits:</p>
-<section id="separation-of-abstraction-levels" class="level3" data-number="8.2.1">
-<h3 data-number="8.2.1" class="anchored" data-anchor-id="separation-of-abstraction-levels"><span class="header-section-number">8.2.1</span> 1. Separation of Abstraction Levels</h3>
-<p>Different concerns belong at different levels of abstraction. A software application’s user interface (high level) should not be entangled with its memory management (low level). Layering keeps each level focused on its own concerns.</p>
+<section id="benefits-and-common-architectures" class="level2" data-number="8.2">
+<h2 data-number="8.2" class="anchored" data-anchor-id="benefits-and-common-architectures"><span class="header-section-number">8.2</span> Benefits and Common Architectures</h2>
+<p>Layering provides three essential benefits. The first is separation of abstraction levels: different concerns belong at different levels of abstraction, and layering keeps each level focused on its own concerns without entanglement. The second is replaceability: a layer can be replaced without affecting other layers as long as the interfaces between layers remain stable. The third is progressive understanding: layers allow a reader to understand the system at the appropriate level of detail, focusing on one layer without drowning in details from other layers.</p>
+<p>The most common pattern is the three-layer architecture. The presentation layer handles user interface, input, and output rendering. The business logic layer handles domain rules, workflows, and calculations. The data layer handles storage, retrieval, and persistence. This pattern appears in countless variants — Model-View-Controller, clean architecture, hexagonal architecture — with different names but the same underlying principle: separate what the user sees from what the system does from what the system remembers.</p>
+<p>More complex systems may require additional layers. An infrastructure layer handles hardware, network, and operating system concerns. A platform layer provides frameworks, middleware, and runtime services. A service layer exposes APIs and integration points. Each additional layer adds flexibility but also adds complexity and performance overhead. The number of layers should be driven by the actual abstraction boundaries in the system, not by architectural fashion.</p>
+<p>In summary, the three-layer architecture provides a robust starting point for most systems. Additional layers should be added only when the benefits of separation justify the costs of indirection and complexity.</p>
 </section>
-<section id="replaceability" class="level3" data-number="8.2.2">
-<h3 data-number="8.2.2" class="anchored" data-anchor-id="replaceability"><span class="header-section-number">8.2.2</span> 2. Replaceability</h3>
-<p>A layer can be replaced without affecting other layers, as long as the interfaces between layers remain stable. You can swap the database engine without rewriting the user interface.</p>
+<section id="layer-geometry" class="level2" data-number="8.3">
+<h2 data-number="8.3" class="anchored" data-anchor-id="layer-geometry"><span class="header-section-number">8.3</span> Layer Geometry</h2>
+<p>Layers can be organized in different geometries that represent different trade-offs. Understanding these geometries allows the architect to choose the right structure for the system’s needs.</p>
+<p><strong>Strict layering</strong> requires that each layer communicates only with the layer directly above and below. Layer N never calls Layer N-2 directly. This is the purest form of layering, providing the strongest separation but also the most rigidity. The OSI model is the canonical example of strict layering, with seven layers where each serves the layer above and uses the layer below.</p>
+<p><strong>Loose layering</strong> allows a layer to communicate with any layer below it, not just the immediate one. This is more flexible but creates more dependencies, and changes in lower layers can affect multiple higher layers. Most practical systems use loose layering because strict layering often imposes unacceptable performance or complexity penalties.</p>
+<p><strong>Partial layering</strong> recognizes that some layers are present only in certain paths through the system. A batch processing pipeline might skip the presentation layer entirely. Partial layering acknowledges that not every component needs every layer, and that rigid uniformity can be wasteful.</p>
+<p>In summary, the choice between strict, loose, and partial layering depends on the trade-off between purity and flexibility. Strict layering provides the cleanest separation but the most rigidity. Loose layering offers flexibility at the cost of increased dependencies. Partial layering avoids unnecessary structure where entire layers would serve no purpose.</p>
 </section>
-<section id="progressive-understanding" class="level3" data-number="8.2.3">
-<h3 data-number="8.2.3" class="anchored" data-anchor-id="progressive-understanding"><span class="header-section-number">8.2.3</span> 3. Progressive Understanding</h3>
-<p>Layers allow a reader to understand the system at the appropriate level of detail. A manager needs to understand the business logic layer; a developer needs to understand the infrastructure layer. Each reader can focus on their layer without drowning in details from other layers.</p>
-</section>
-</section>
-<section id="common-layer-architectures" class="level2" data-number="8.3">
-<h2 data-number="8.3" class="anchored" data-anchor-id="common-layer-architectures"><span class="header-section-number">8.3</span> Common Layer Architectures</h2>
-<section id="the-three-layer-architecture" class="level3" data-number="8.3.1">
-<h3 data-number="8.3.1" class="anchored" data-anchor-id="the-three-layer-architecture"><span class="header-section-number">8.3.1</span> The Three-Layer Architecture</h3>
-<p>One of the most common patterns in software architecture:</p>
-<ul>
-<li><strong>Presentation layer</strong> — user interface, input handling, output rendering</li>
-<li><strong>Business logic layer</strong> — domain rules, workflows, calculations</li>
-<li><strong>Data layer</strong> — storage, retrieval, persistence</li>
-</ul>
-<p>This pattern appears in countless variants: MVC (Model-View-Controller), clean architecture, hexagonal architecture. The specific names change, but the principle remains: separate what the user sees from what the system does from what the system remembers.</p>
-</section>
-<section id="multi-layer-architectures" class="level3" data-number="8.3.2">
-<h3 data-number="8.3.2" class="anchored" data-anchor-id="multi-layer-architectures"><span class="header-section-number">8.3.2</span> Multi-Layer Architectures</h3>
-<p>More complex systems may have additional layers:</p>
-<ul>
-<li><strong>Infrastructure layer</strong> — hardware, network, operating system</li>
-<li><strong>Platform layer</strong> — frameworks, middleware, runtime</li>
-<li><strong>Application layer</strong> — specific application logic</li>
-<li><strong>Service layer</strong> — APIs, integration points</li>
-<li><strong>Interface layer</strong> — user interface, external communication</li>
-</ul>
-<p>Each layer adds a level of indirection and a level of flexibility. Each layer also adds complexity and performance overhead.</p>
-</section>
-</section>
-<section id="layer-geometry" class="level2" data-number="8.4">
-<h2 data-number="8.4" class="anchored" data-anchor-id="layer-geometry"><span class="header-section-number">8.4</span> Layer Geometry</h2>
-<p>Layers can be organized in different geometries:</p>
-<section id="strict-layering" class="level3" data-number="8.4.1">
-<h3 data-number="8.4.1" class="anchored" data-anchor-id="strict-layering"><span class="header-section-number">8.4.1</span> Strict Layering</h3>
-<p>Each layer communicates only with the layer directly above and below. Layer N never calls Layer N-2 directly. This is the purest form of layering, providing the strongest separation but also the most rigidity.</p>
-</section>
-<section id="loose-layering" class="level3" data-number="8.4.2">
-<h3 data-number="8.4.2" class="anchored" data-anchor-id="loose-layering"><span class="header-section-number">8.4.2</span> Loose Layering</h3>
-<p>A layer may communicate with any layer below it, not just the immediate one. This is more flexible but creates more dependencies. Changes in lower layers can affect multiple higher layers.</p>
-</section>
-<section id="partial-layering" class="level3" data-number="8.4.3">
-<h3 data-number="8.4.3" class="anchored" data-anchor-id="partial-layering"><span class="header-section-number">8.4.3</span> Partial Layering</h3>
-<p>Some layers are present only in certain paths through the system. A batch processing pipeline might skip the presentation layer entirely.</p>
-</section>
-</section>
-<section id="example-the-osi-model" class="level2" data-number="8.5">
-<h2 data-number="8.5" class="anchored" data-anchor-id="example-the-osi-model"><span class="header-section-number">8.5</span> Example: The OSI Model</h2>
-<p>The Open Systems Interconnection (OSI) model is a classic example of strict layering:</p>
+<section id="chapter-summary" class="level2" data-number="8.4">
+<h2 data-number="8.4" class="anchored" data-anchor-id="chapter-summary"><span class="header-section-number">8.4</span> Chapter Summary</h2>
+<p>Layering organizes a system vertically by abstraction level. The following table consolidates the essential knowledge from this chapter.</p>
 <table class="caption-top table">
+<colgroup>
+<col style="width: 23%">
+<col style="width: 33%">
+<col style="width: 43%">
+</colgroup>
 <thead>
 <tr class="header">
-<th>Layer</th>
-<th>Name</th>
-<th>Function</th>
+<th>Benefit</th>
+<th>Description</th>
+<th>Practical Impact</th>
 </tr>
 </thead>
 <tbody>
 <tr class="odd">
-<td>7</td>
-<td>Application</td>
-<td>Network services to applications</td>
+<td>Separation of levels</td>
+<td>Each layer focuses on its own abstraction</td>
+<td>No entanglement between high and low concerns</td>
 </tr>
 <tr class="even">
-<td>6</td>
-<td>Presentation</td>
-<td>Data encoding, encryption</td>
+<td>Replaceability</td>
+<td>Layers can be swapped independently</td>
+<td>Swap database without rewriting UI</td>
 </tr>
 <tr class="odd">
-<td>5</td>
-<td>Session</td>
-<td>Session management</td>
-</tr>
-<tr class="even">
-<td>4</td>
-<td>Transport</td>
-<td>End-to-end delivery</td>
-</tr>
-<tr class="odd">
-<td>3</td>
-<td>Network</td>
-<td>Routing, addressing</td>
-</tr>
-<tr class="even">
-<td>2</td>
-<td>Data Link</td>
-<td>Framing, error detection</td>
-</tr>
-<tr class="odd">
-<td>1</td>
-<td>Physical</td>
-<td>Raw bit transmission</td>
+<td>Progressive understanding</td>
+<td>Readers focus on one layer at a time</td>
+<td>Manager reads business logic; developer reads infrastructure</td>
 </tr>
 </tbody>
 </table>
-<p>Each layer serves the layer above and uses the layer below. The model has been enormously influential, even though practical protocols (like TCP/IP) often violate strict layering for performance reasons.</p>
-</section>
-<section id="when-layering-fails" class="level2" data-number="8.6">
-<h2 data-number="8.6" class="anchored" data-anchor-id="when-layering-fails"><span class="header-section-number">8.6</span> When Layering Fails</h2>
-<p>Layering fails when:</p>
-<ul>
-<li><strong>The layers are leaky.</strong> Abstractions fail to hide their underlying details. A business logic layer that exposes SQL is leaky.</li>
-<li><strong>The layers are too numerous.</strong> Each layer adds overhead. A system with fifteen layers is unlikely to perform well or be maintainable.</li>
-<li><strong>The layers are too few.</strong> Important distinctions are collapsed into single layers.</li>
-<li><strong>Layers bypass each other.</strong> When higher layers regularly skip intermediate layers and call deep layers directly, the layering is not real.</li>
-</ul>
-</section>
-<section id="summary" class="level2" data-number="8.7">
-<h2 data-number="8.7" class="anchored" data-anchor-id="summary"><span class="header-section-number">8.7</span> Summary</h2>
-<p>Layering organizes a system vertically, with each level providing services to the level above and consuming services from below. It separates abstractions, enables replaceability, and supports progressive understanding. The key design choices are the number of layers, the strictness of layer boundaries, and the interfaces between layers.</p>
-</section>
-<section id="key-takeaways" class="level2" data-number="8.8">
-<h2 data-number="8.8" class="anchored" data-anchor-id="key-takeaways"><span class="header-section-number">8.8</span> Key Takeaways</h2>
-<ul>
-<li>Layers are vertical stacks; each layer serves the one above and uses those below.</li>
-<li>Three-layer architecture is the most common pattern: presentation, business logic, data.</li>
-<li>Strict, loose, and partial layering represent different trade-offs between purity and flexibility.</li>
-<li>Layers fail when they leak, are too numerous or too few, or are routinely bypassed.</li>
-</ul>
-</section>
-<section id="exercises" class="level2" data-number="8.9">
-<h2 data-number="8.9" class="anchored" data-anchor-id="exercises"><span class="header-section-number">8.9</span> Exercises</h2>
-<ol type="1">
-<li>Identify the layers in a system you use. Draw the stack. Is it strict or loose layering?</li>
-<li>Find a leaky layer in a system you know. What detail leaks across the boundary? How would you fix it?</li>
-<li>Design a layering scheme for a non-software system — an organization, a curriculum, a legal framework.</li>
-</ol>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 30%">
+<col style="width: 16%">
+<col style="width: 52%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Layer Type</th>
+<th>Role</th>
+<th>Example Components</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Presentation</td>
+<td>User interface, input/output</td>
+<td>Forms, pages, widgets</td>
+</tr>
+<tr class="even">
+<td>Business logic</td>
+<td>Domain rules, workflows</td>
+<td>Services, validators, calculators</td>
+</tr>
+<tr class="odd">
+<td>Data</td>
+<td>Storage, retrieval, persistence</td>
+<td>Repositories, databases, caches</td>
+</tr>
+<tr class="even">
+<td>Infrastructure</td>
+<td>Hardware, network, OS</td>
+<td>Servers, network stacks, drivers</td>
+</tr>
+<tr class="odd">
+<td>Platform</td>
+<td>Frameworks, runtime</td>
+<td>Middleware, containers, runtimes</td>
+</tr>
+</tbody>
+</table>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 37%">
+<col style="width: 22%">
+<col style="width: 40%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Geometry</th>
+<th>Rule</th>
+<th>Trade-off</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Strict</td>
+<td>Layer N only talks to N±1</td>
+<td>Cleanest separation, most rigid</td>
+</tr>
+<tr class="even">
+<td>Loose</td>
+<td>Layer N can talk to any lower layer</td>
+<td>Flexible, more dependencies</td>
+</tr>
+<tr class="odd">
+<td>Partial</td>
+<td>Some layers skipped for some paths</td>
+<td>Avoids unnecessary structure</td>
+</tr>
+</tbody>
+</table>
+<p>The essential knowledge to remember: layering is the vertical complement to horizontal decomposition. The three-layer architecture — presentation, business logic, data — is the most common and often sufficient starting point. The geometry of layering — strict, loose, or partial — determines the balance between separation and flexibility. Layers provide three essential benefits: separation of abstraction levels, replaceability, and progressive understanding. When layering fails, it is usually because layers are leaky, too numerous, too few, or routinely bypassed.</p>
 
 
 </section>

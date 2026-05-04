@@ -134,7 +134,7 @@ ul.task-list li input[type="checkbox"] {
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./chapter-01.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">2</span>&nbsp; <span class="chapter-title">Why Decompose?</span></span></a>
+ <span class="menu-text"><span class="chapter-number">2</span>&nbsp; <span class="chapter-title">Why Decompose</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
@@ -318,21 +318,10 @@ ul.task-list li input[type="checkbox"] {
     <h2 id="toc-title">Table of contents</h2>
    
   <ul>
-  <li><a href="#when-classification-goes-wrong" id="toc-when-classification-goes-wrong" class="nav-link active" data-scroll-target="#when-classification-goes-wrong"><span class="header-section-number">7.1</span> When Classification Goes Wrong</a>
-  <ul class="collapse">
-  <li><a href="#overlapping-categories" id="toc-overlapping-categories" class="nav-link" data-scroll-target="#overlapping-categories"><span class="header-section-number">7.1.1</span> 1. Overlapping Categories</a></li>
-  <li><a href="#incomplete-coverage" id="toc-incomplete-coverage" class="nav-link" data-scroll-target="#incomplete-coverage"><span class="header-section-number">7.1.2</span> 2. Incomplete Coverage</a></li>
-  <li><a href="#inconsistent-basis" id="toc-inconsistent-basis" class="nav-link" data-scroll-target="#inconsistent-basis"><span class="header-section-number">7.1.3</span> 3. Inconsistent Basis</a></li>
-  <li><a href="#false-precision" id="toc-false-precision" class="nav-link" data-scroll-target="#false-precision"><span class="header-section-number">7.1.4</span> 4. False Precision</a></li>
-  <li><a href="#obsolete-categories" id="toc-obsolete-categories" class="nav-link" data-scroll-target="#obsolete-categories"><span class="header-section-number">7.1.5</span> 5. Obsolete Categories</a></li>
-  <li><a href="#politically-motivated-categories" id="toc-politically-motivated-categories" class="nav-link" data-scroll-target="#politically-motivated-categories"><span class="header-section-number">7.1.6</span> 6. Politically Motivated Categories</a></li>
-  <li><a href="#category-proliferation" id="toc-category-proliferation" class="nav-link" data-scroll-target="#category-proliferation"><span class="header-section-number">7.1.7</span> 7. Category Proliferation</a></li>
-  </ul></li>
-  <li><a href="#diagnosing-category-failure" id="toc-diagnosing-category-failure" class="nav-link" data-scroll-target="#diagnosing-category-failure"><span class="header-section-number">7.2</span> Diagnosing Category Failure</a></li>
-  <li><a href="#repairing-a-failed-classification" id="toc-repairing-a-failed-classification" class="nav-link" data-scroll-target="#repairing-a-failed-classification"><span class="header-section-number">7.3</span> Repairing a Failed Classification</a></li>
-  <li><a href="#summary" id="toc-summary" class="nav-link" data-scroll-target="#summary"><span class="header-section-number">7.4</span> Summary</a></li>
-  <li><a href="#key-takeaways" id="toc-key-takeaways" class="nav-link" data-scroll-target="#key-takeaways"><span class="header-section-number">7.5</span> Key Takeaways</a></li>
-  <li><a href="#exercises" id="toc-exercises" class="nav-link" data-scroll-target="#exercises"><span class="header-section-number">7.6</span> Exercises</a></li>
+  <li><a href="#when-classification-goes-wrong" id="toc-when-classification-goes-wrong" class="nav-link active" data-scroll-target="#when-classification-goes-wrong"><span class="header-section-number">7.1</span> When Classification Goes Wrong</a></li>
+  <li><a href="#seven-modes-of-category-failure" id="toc-seven-modes-of-category-failure" class="nav-link" data-scroll-target="#seven-modes-of-category-failure"><span class="header-section-number">7.2</span> Seven Modes of Category Failure</a></li>
+  <li><a href="#diagnosis-and-principled-repair" id="toc-diagnosis-and-principled-repair" class="nav-link" data-scroll-target="#diagnosis-and-principled-repair"><span class="header-section-number">7.3</span> Diagnosis and Principled Repair</a></li>
+  <li><a href="#chapter-summary" id="toc-chapter-summary" class="nav-link" data-scroll-target="#chapter-summary"><span class="header-section-number">7.4</span> Chapter Summary</a></li>
   </ul>
 </nav>
     </div>
@@ -358,90 +347,135 @@ ul.task-list li input[type="checkbox"] {
 </header>
 
 
-<blockquote class="blockquote">
-<p><strong>How bad categories distort the object they are meant to clarify.</strong></p>
-</blockquote>
 <section id="when-classification-goes-wrong" class="level2" data-number="7.1">
 <h2 data-number="7.1" class="anchored" data-anchor-id="when-classification-goes-wrong"><span class="header-section-number">7.1</span> When Classification Goes Wrong</h2>
 <p>A bad classification is worse than no classification. A system with no categories is simply unorganized; a system with bad categories is actively misleading. It places elements where they do not belong, suggests relationships that do not exist, and obscures the structure of the domain.</p>
-<p>Seven common modes of category failure:</p>
-<section id="overlapping-categories" class="level3" data-number="7.1.1">
-<h3 data-number="7.1.1" class="anchored" data-anchor-id="overlapping-categories"><span class="header-section-number">7.1.1</span> 1. Overlapping Categories</h3>
-<p>When categories are not mutually exclusive, elements can be placed in multiple categories. This creates confusion: which category should the user look in? The classification loses its power to direct attention.</p>
-<p><strong>Example</strong>: A content management system with categories “Technology”, “Software”, and “Programming”. An article about Python could go in any of the three. The user must guess.</p>
+<p>The damage from bad classification is often invisible because it is structural. Users develop workarounds, managers reinterpret categories to fit their needs, and the classification system accumulates exceptions and special cases. Over time, the classification becomes a source of confusion rather than clarity, yet it remains in place because replacing it requires effort and organizational buy-in.</p>
+<p>Understanding the common modes of category failure is the first step toward prevention and repair. These modes recur across domains and contexts, which means that recognizing them in one domain equips us to detect them in others.</p>
+<p>In summary, bad classification is harmful and persistent. The seven modes of failure described below provide a diagnostic framework for recognizing when a classification has gone wrong.</p>
 </section>
-<section id="incomplete-coverage" class="level3" data-number="7.1.2">
-<h3 data-number="7.1.2" class="anchored" data-anchor-id="incomplete-coverage"><span class="header-section-number">7.1.2</span> 2. Incomplete Coverage</h3>
-<p>When categories do not cover all elements, orphans accumulate. The “Miscellaneous” or “Other” category grows until it contains most of the elements, defeating the purpose of classification.</p>
-<p><strong>Example</strong>: A bug tracker with categories “UI Bug”, “Performance Issue”, “Security Issue”. A bug that causes incorrect calculations has no home — it goes into “Other” and is never found again.</p>
+<section id="seven-modes-of-category-failure" class="level2" data-number="7.2">
+<h2 data-number="7.2" class="anchored" data-anchor-id="seven-modes-of-category-failure"><span class="header-section-number">7.2</span> Seven Modes of Category Failure</h2>
+<p>The first mode is <strong>overlapping categories</strong>. When categories are not mutually exclusive, elements can be placed in multiple categories, creating confusion about which category to look in. The classification loses its power to direct attention. A content management system with categories labeled “Technology,” “Software,” and “Programming” exemplifies this failure — an article about Python could go in any of the three, leaving the user to guess.</p>
+<p>The second mode is <strong>incomplete coverage</strong>. When categories do not cover all elements, orphans accumulate in a “Miscellaneous” or “Other” category that grows until it contains most of the elements, defeating the purpose of classification. A bug tracker with categories for “UI Bug,” “Performance Issue,” and “Security Issue” but none for calculation errors forces calculation bugs into “Other,” where they are effectively lost.</p>
+<p>The third mode is <strong>inconsistent basis</strong>. When categories are defined by different criteria at the same level, the classification becomes incoherent. A library classification with categories “Fiction,” “Non-Fiction,” “Large Print,” and “Reference” mixes content type (fiction/non-fiction), format (large print), and usage (reference). A large-print reference book on fiction has no obvious home.</p>
+<p>The fourth mode is <strong>false precision</strong>. When categories create distinctions that do not correspond to real differences in the domain, the classification adds complexity without value. A project management system that distinguishes between “Task,” “Subtask,” “Activity,” “Action Item,” and “To-Do” — where all five refer to essentially the same concept — burdens users with unnecessary choices.</p>
+<p>The fifth mode is <strong>obsolete categories</strong>. When categories reflect past structures that no longer exist, the classification becomes a museum of outdated concepts. A code repository organized by programming paradigm — “Procedural,” “Object-Oriented,” “Functional” — becomes obsolete when modern code uses all three paradigms simultaneously.</p>
+<p>The sixth mode is <strong>politically motivated categories</strong>. When categories are designed to serve organizational politics rather than the structure of the domain, they distort rather than clarify. A company that renames “Customer Support” to “Customer Success” and creates a separate “Technical Support” category to redistribute headcount, even though the work is identical, creates confusion for customers and staff alike.</p>
+<p>The seventh mode is <strong>category proliferation</strong>. When new categories are added for every new element without consolidating existing ones, the number of categories approaches the number of elements, and the classification provides no compression. Proliferation is the death of classification by a thousand additions.</p>
+<p>In summary, these seven modes — overlapping, incomplete, inconsistent, falsely precise, obsolete, politically motivated, and proliferated — cover the majority of classification failures. Each has distinct causes and requires distinct remedies.</p>
 </section>
-<section id="inconsistent-basis" class="level3" data-number="7.1.3">
-<h3 data-number="7.1.3" class="anchored" data-anchor-id="inconsistent-basis"><span class="header-section-number">7.1.3</span> 3. Inconsistent Basis</h3>
-<p>When categories are defined by different criteria at the same level, the classification is incoherent. The user cannot predict where something belongs.</p>
-<p><strong>Example</strong>: A library classification with categories “Fiction”, “Non-Fiction”, “Large Print”, and “Reference”. The first two are based on content type, the third on format, the fourth on usage. A large-print reference book on fiction — where does it go?</p>
+<section id="diagnosis-and-principled-repair" class="level2" data-number="7.3">
+<h2 data-number="7.3" class="anchored" data-anchor-id="diagnosis-and-principled-repair"><span class="header-section-number">7.3</span> Diagnosis and Principled Repair</h2>
+<p>Diagnosing category failure begins with a few simple questions. Is there an “Other” or “Miscellaneous” category, and how large is it? Can a user confidently predict where a new element will be classified? Do users disagree about where elements belong? Has the classification been changed recently, and were those changes reactive or principled? Does the classification make the domain easier or harder to understand? Honest answers to these questions reveal whether a classification is healthy or failing.</p>
+<p>When a classification fails, the response must be principled rather than reactive. Adding another category to fix a symptom (such as a growing “Other” bucket) treats the result rather than the cause. The proper repair sequence has five steps. First, re-examine the purpose of the classification: what question is it trying to answer, and for whom? Second, identify the root cause of the failure by matching the symptoms to one of the seven failure modes. Third, design a new classification based on the natural structure of the domain, applying the four principles from Chapter 4. Fourth, migrate existing elements carefully, one category at a time, ensuring that no elements are lost or misclassified during the transition. Fifth, establish governance to prevent the new classification from degrading — this includes assigning ownership, scheduling periodic reviews, and defining a change process.</p>
+<p>In summary, repairing a failed classification requires diagnosis followed by principled redesign. The five-step repair sequence — purpose, root cause, redesign, migration, governance — provides a systematic approach that avoids the reactive patching that led to the failure in the first place.</p>
 </section>
-<section id="false-precision" class="level3" data-number="7.1.4">
-<h3 data-number="7.1.4" class="anchored" data-anchor-id="false-precision"><span class="header-section-number">7.1.4</span> 4. False Precision</h3>
-<p>When categories create distinctions that do not correspond to real differences in the domain, the classification adds complexity without value.</p>
-<p><strong>Example</strong>: A project management system that distinguishes between “Task”, “Subtask”, “Activity”, “Action Item”, and “To-Do” when all five refer to essentially the same thing.</p>
-</section>
-<section id="obsolete-categories" class="level3" data-number="7.1.5">
-<h3 data-number="7.1.5" class="anchored" data-anchor-id="obsolete-categories"><span class="header-section-number">7.1.5</span> 5. Obsolete Categories</h3>
-<p>When categories reflect past structures that no longer exist, the classification becomes a museum of outdated concepts.</p>
-<p><strong>Example</strong>: A code repository organized by programming paradigm with categories “Procedural”, “Object-Oriented”, “Functional” — but modern code uses all three paradigms simultaneously.</p>
-</section>
-<section id="politically-motivated-categories" class="level3" data-number="7.1.6">
-<h3 data-number="7.1.6" class="anchored" data-anchor-id="politically-motivated-categories"><span class="header-section-number">7.1.6</span> 6. Politically Motivated Categories</h3>
-<p>When categories are designed to serve organizational politics rather than the structure of the domain, they distort rather than clarify.</p>
-<p><strong>Example</strong>: A company renames “Customer Support” to “Customer Success” and creates a separate “Technical Support” category to redistribute headcount, even though the work is identical.</p>
-</section>
-<section id="category-proliferation" class="level3" data-number="7.1.7">
-<h3 data-number="7.1.7" class="anchored" data-anchor-id="category-proliferation"><span class="header-section-number">7.1.7</span> 7. Category Proliferation</h3>
-<p>When new categories are added for every new element, the classification grows without bound. The number of categories approaches the number of elements, and the classification provides no compression.</p>
-</section>
-</section>
-<section id="diagnosing-category-failure" class="level2" data-number="7.2">
-<h2 data-number="7.2" class="anchored" data-anchor-id="diagnosing-category-failure"><span class="header-section-number">7.2</span> Diagnosing Category Failure</h2>
-<p>Ask these questions to diagnose a failing classification:</p>
-<ul>
-<li>Is there an “Other” or “Miscellaneous” category? How large is it?</li>
-<li>Can a user confidently predict where a new element will be classified?</li>
-<li>Do users disagree about where elements belong?</li>
-<li>Has the classification been changed recently? Were the changes reactive or principled?</li>
-<li>Does the classification make the domain easier or harder to understand?</li>
-</ul>
-</section>
-<section id="repairing-a-failed-classification" class="level2" data-number="7.3">
-<h2 data-number="7.3" class="anchored" data-anchor-id="repairing-a-failed-classification"><span class="header-section-number">7.3</span> Repairing a Failed Classification</h2>
-<p>When a classification fails, the response should be principled, not reactive. Do not add another category to fix a symptom. Instead:</p>
-<ol type="1">
-<li><strong>Re-examine the purpose</strong> of the classification. What question is it trying to answer?</li>
-<li><strong>Identify the root cause</strong> of the failure. Is it overlap, incompleteness, inconsistency, or something else?</li>
-<li><strong>Design a new classification</strong> based on the natural structure of the domain, not on convenience.</li>
-<li><strong>Migrate existing elements</strong> carefully, one category at a time.</li>
-<li><strong>Establish governance</strong> to prevent the new classification from degrading.</li>
-</ol>
-</section>
-<section id="summary" class="level2" data-number="7.4">
-<h2 data-number="7.4" class="anchored" data-anchor-id="summary"><span class="header-section-number">7.4</span> Summary</h2>
-<p>Category failure is common and costly. The seven modes — overlap, incompleteness, inconsistency, false precision, obsolescence, political distortion, and proliferation — each have distinct causes and remedies. Diagnosis is the first step. Principled redesign, not reactive patching, is the cure.</p>
-</section>
-<section id="key-takeaways" class="level2" data-number="7.5">
-<h2 data-number="7.5" class="anchored" data-anchor-id="key-takeaways"><span class="header-section-number">7.5</span> Key Takeaways</h2>
-<ul>
-<li>Bad classifications are worse than none: they actively mislead.</li>
-<li>Seven failure modes: overlapping, incomplete, inconsistent, falsely precise, obsolete, political, proliferated.</li>
-<li>Diagnosis uses simple questions: does the “Other” category dominate? Can users predict placement?</li>
-<li>Repair requires principled redesign, not reactive patchwork.</li>
-</ul>
-</section>
-<section id="exercises" class="level2" data-number="7.6">
-<h2 data-number="7.6" class="anchored" data-anchor-id="exercises"><span class="header-section-number">7.6</span> Exercises</h2>
-<ol type="1">
-<li>Find an example of each of the seven failure modes in real-world classifications.</li>
-<li>Audit a classification you use daily. Does it have any of the seven symptoms?</li>
-<li>Practice repairing a failed classification: identify the root cause, design a new scheme, plan the migration.</li>
-</ol>
+<section id="chapter-summary" class="level2" data-number="7.4">
+<h2 data-number="7.4" class="anchored" data-anchor-id="chapter-summary"><span class="header-section-number">7.4</span> Chapter Summary</h2>
+<p>Category failure is common and costly. The following table consolidates the essential knowledge from this chapter.</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 26%">
+<col style="width: 18%">
+<col style="width: 22%">
+<col style="width: 34%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Failure Mode</th>
+<th>Symptom</th>
+<th>Root Cause</th>
+<th>Repair Direction</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Overlapping</td>
+<td>Element fits multiple categories</td>
+<td>Poorly defined boundaries</td>
+<td>Redefine boundaries for mutual exclusivity</td>
+</tr>
+<tr class="even">
+<td>Incomplete</td>
+<td>Large “Other” category</td>
+<td>Categories do not cover domain</td>
+<td>Add missing categories or redesign</td>
+</tr>
+<tr class="odd">
+<td>Inconsistent</td>
+<td>Users cannot predict placement</td>
+<td>Mixed classification criteria</td>
+<td>Unify criteria within each level</td>
+</tr>
+<tr class="even">
+<td>False precision</td>
+<td>Distinctions without difference</td>
+<td>Over-analysis of domain</td>
+<td>Merge indistinguishable categories</td>
+</tr>
+<tr class="odd">
+<td>Obsolete</td>
+<td>Categories reflect past structures</td>
+<td>Failure to update</td>
+<td>Remove or replace outdated categories</td>
+</tr>
+<tr class="even">
+<td>Political</td>
+<td>Categories serve org politics</td>
+<td>Non-structural design motivation</td>
+<td>Redesign based on domain structure</td>
+</tr>
+<tr class="odd">
+<td>Proliferation</td>
+<td>Categories ≈ elements</td>
+<td>Adding without consolidating</td>
+<td>Consolidate; enforce governance</td>
+</tr>
+</tbody>
+</table>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 30%">
+<col style="width: 27%">
+<col style="width: 42%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Repair Step</th>
+<th>Key Action</th>
+<th>Pitfall to Avoid</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Purpose</td>
+<td>What question must the classification answer?</td>
+<td>Assuming existing purpose is still valid</td>
+</tr>
+<tr class="even">
+<td>Root cause</td>
+<td>Match symptoms to failure mode</td>
+<td>Treating symptoms instead of causes</td>
+</tr>
+<tr class="odd">
+<td>Redesign</td>
+<td>Apply four principles from Chapter 4</td>
+<td>Reusing flawed old structure</td>
+</tr>
+<tr class="even">
+<td>Migration</td>
+<td>Move elements one category at a time</td>
+<td>Moving in bulk and losing elements</td>
+</tr>
+<tr class="odd">
+<td>Governance</td>
+<td>Assign owner, schedule reviews, define change process</td>
+<td>Neglecting after redesign</td>
+</tr>
+</tbody>
+</table>
+<p>The essential knowledge to remember: bad classifications are worse than none because they actively mislead. The seven failure modes — overlapping, incomplete, inconsistent, falsely precise, obsolete, politically motivated, and proliferated — provide a diagnostic framework. When a classification fails, do not patch it reactively. Follow the five-step repair sequence: re-examine the purpose, identify the root cause, design a new classification, migrate elements carefully, and establish governance. Prevention through principled design is always cheaper than repair.</p>
 
 
 </section>

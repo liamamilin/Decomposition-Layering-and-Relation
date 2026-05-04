@@ -134,7 +134,7 @@ ul.task-list li input[type="checkbox"] {
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./chapter-01.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">2</span>&nbsp; <span class="chapter-title">Why Decompose?</span></span></a>
+ <span class="menu-text"><span class="chapter-number">2</span>&nbsp; <span class="chapter-title">Why Decompose</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
@@ -318,23 +318,10 @@ ul.task-list li input[type="checkbox"] {
     <h2 id="toc-title">Table of contents</h2>
    
   <ul>
-  <li><a href="#beyond-parts" id="toc-beyond-parts" class="nav-link active" data-scroll-target="#beyond-parts"><span class="header-section-number">11.1</span> Beyond Parts</a></li>
-  <li><a href="#the-seven-relation-types" id="toc-the-seven-relation-types" class="nav-link" data-scroll-target="#the-seven-relation-types"><span class="header-section-number">11.2</span> The Seven Relation Types</a>
-  <ul class="collapse">
-  <li><a href="#cause" id="toc-cause" class="nav-link" data-scroll-target="#cause"><span class="header-section-number">11.2.1</span> 1. Cause</a></li>
-  <li><a href="#condition" id="toc-condition" class="nav-link" data-scroll-target="#condition"><span class="header-section-number">11.2.2</span> 2. Condition</a></li>
-  <li><a href="#dependency" id="toc-dependency" class="nav-link" data-scroll-target="#dependency"><span class="header-section-number">11.2.3</span> 3. Dependency</a></li>
-  <li><a href="#sequence" id="toc-sequence" class="nav-link" data-scroll-target="#sequence"><span class="header-section-number">11.2.4</span> 4. Sequence</a></li>
-  <li><a href="#contrast" id="toc-contrast" class="nav-link" data-scroll-target="#contrast"><span class="header-section-number">11.2.5</span> 5. Contrast</a></li>
-  <li><a href="#composition" id="toc-composition" class="nav-link" data-scroll-target="#composition"><span class="header-section-number">11.2.6</span> 6. Composition</a></li>
-  <li><a href="#constraint" id="toc-constraint" class="nav-link" data-scroll-target="#constraint"><span class="header-section-number">11.2.7</span> 7. Constraint</a></li>
-  </ul></li>
-  <li><a href="#mapping-relations" id="toc-mapping-relations" class="nav-link" data-scroll-target="#mapping-relations"><span class="header-section-number">11.3</span> Mapping Relations</a></li>
-  <li><a href="#relation-density" id="toc-relation-density" class="nav-link" data-scroll-target="#relation-density"><span class="header-section-number">11.4</span> Relation Density</a></li>
-  <li><a href="#example-relations-in-an-e-commerce-system" id="toc-example-relations-in-an-e-commerce-system" class="nav-link" data-scroll-target="#example-relations-in-an-e-commerce-system"><span class="header-section-number">11.5</span> Example: Relations in an E-Commerce System</a></li>
-  <li><a href="#summary" id="toc-summary" class="nav-link" data-scroll-target="#summary"><span class="header-section-number">11.6</span> Summary</a></li>
-  <li><a href="#key-takeaways" id="toc-key-takeaways" class="nav-link" data-scroll-target="#key-takeaways"><span class="header-section-number">11.7</span> Key Takeaways</a></li>
-  <li><a href="#exercises" id="toc-exercises" class="nav-link" data-scroll-target="#exercises"><span class="header-section-number">11.8</span> Exercises</a></li>
+  <li><a href="#beyond-parts-the-need-for-relations" id="toc-beyond-parts-the-need-for-relations" class="nav-link active" data-scroll-target="#beyond-parts-the-need-for-relations"><span class="header-section-number">11.1</span> Beyond Parts: The Need for Relations</a></li>
+  <li><a href="#the-seven-relation-types" id="toc-the-seven-relation-types" class="nav-link" data-scroll-target="#the-seven-relation-types"><span class="header-section-number">11.2</span> The Seven Relation Types</a></li>
+  <li><a href="#mapping-and-density" id="toc-mapping-and-density" class="nav-link" data-scroll-target="#mapping-and-density"><span class="header-section-number">11.3</span> Mapping and Density</a></li>
+  <li><a href="#chapter-summary" id="toc-chapter-summary" class="nav-link" data-scroll-target="#chapter-summary"><span class="header-section-number">11.4</span> Chapter Summary</a></li>
   </ul>
 </nav>
     </div>
@@ -360,142 +347,157 @@ ul.task-list li input[type="checkbox"] {
 </header>
 
 
-<blockquote class="blockquote">
-<p><strong>How to identify relation types: cause, condition, dependency, sequence, contrast, composition, and constraint.</strong></p>
-</blockquote>
-<section id="beyond-parts" class="level2" data-number="11.1">
-<h2 data-number="11.1" class="anchored" data-anchor-id="beyond-parts"><span class="header-section-number">11.1</span> Beyond Parts</h2>
-<p>Decomposition gives us parts. Classification groups them. Layering stacks them. But a collection of parts is not a system — it is a pile. What makes a collection of parts into a system is the relations between them. A relation is any meaningful connection between two or more components.</p>
-<p>Relation mapping is the act of identifying and documenting the relations between components. It is the third fundamental operation of our framework. Without it, we have analysis without synthesis — we have taken the object apart but cannot put it back together.</p>
+<section id="beyond-parts-the-need-for-relations" class="level2" data-number="11.1">
+<h2 data-number="11.1" class="anchored" data-anchor-id="beyond-parts-the-need-for-relations"><span class="header-section-number">11.1</span> Beyond Parts: The Need for Relations</h2>
+<p>Decomposition gives us parts. Classification groups them. Layering stacks them. But a collection of parts is not a system — it is a pile. What transforms a collection of parts into a system is the relations between them. A relation is any meaningful connection between two or more components.</p>
+<p>Relation mapping is the act of identifying and documenting the relations between components. It is the third fundamental operation of our framework. Without it, we have analysis without synthesis — we have taken the object apart but cannot put it back together. Decomposition without relation mapping produces a list of components that cannot interact, which is not a system but a catalog.</p>
+<p>The importance of relations is easy to overlook because the components are visible while the relations between them are not. We see the modules, the layers, the categories. The dependencies, dependencies, and constraints that connect them are invisible. Making these invisible connections visible is the purpose of relation mapping.</p>
+<p>In summary, relations are what make a collection of parts into a functioning system. Relation mapping is the synthesis operation that complements the analysis of decomposition.</p>
 </section>
 <section id="the-seven-relation-types" class="level2" data-number="11.2">
 <h2 data-number="11.2" class="anchored" data-anchor-id="the-seven-relation-types"><span class="header-section-number">11.2</span> The Seven Relation Types</h2>
-<p>While there are many possible relations between components, seven types appear consistently across domains:</p>
-<section id="cause" class="level3" data-number="11.2.1">
-<h3 data-number="11.2.1" class="anchored" data-anchor-id="cause"><span class="header-section-number">11.2.1</span> 1. Cause</h3>
-<p>Component A causes Component B to happen. A cause relation implies a temporal or logical direction: A precedes B, and A’s occurrence is necessary for B’s occurrence.</p>
-<p><strong>Example</strong>: A user login (A) causes a session creation (B).</p>
+<p>While many possible relations exist between components, seven types appear consistently across domains and capture the majority of meaningful connections.</p>
+<p><strong>Cause</strong> means that component A causes component B to happen. A cause relation implies a temporal or logical direction: A precedes B, and A’s occurrence is necessary for B’s occurrence. A user login causes a session to be created.</p>
+<p><strong>Condition</strong> means that component B exists or operates only if component A is true or present. A condition is a gate: it does not cause B, but it enables or disables B. The payment module operates only if the inventory check passes.</p>
+<p><strong>Dependency</strong> means that component A depends on component B for its own operation. Dependency is directional: A depends on B, but B does not necessarily depend on A. The report generator depends on the database, but the database does not depend on the report generator.</p>
+<p><strong>Sequence</strong> means that component A precedes component B in a temporal order. Sequence is neutral about causation — A may simply come before B without causing it. Data validation occurs before data storage, but validation does not cause storage.</p>
+<p><strong>Contrast</strong> means that component A and component B are alternatives serving the same purpose through different means. Contrast relations are symmetrical. MySQL and PostgreSQL are contrasting database systems that serve the same role.</p>
+<p><strong>Composition</strong> means that component A is a part of component B. Composition is the relation that decomposition creates: the whole-part relation. The search module is a component of the web application.</p>
+<p><strong>Constraint</strong> means that component A restricts the behavior of component B. Constraint relations define boundaries within which B must operate. The security policy constrains what operations the file access module can perform.</p>
+<p>In summary, these seven relation types — cause, condition, dependency, sequence, contrast, composition, constraint — provide a vocabulary for describing how components interact. Identifying the type of each relation is the first step in understanding the system’s structure.</p>
 </section>
-<section id="condition" class="level3" data-number="11.2.2">
-<h3 data-number="11.2.2" class="anchored" data-anchor-id="condition"><span class="header-section-number">11.2.2</span> 2. Condition</h3>
-<p>Component B exists or operates only if Component A is true or present. A condition is a gate: it does not cause B, but it enables or disables B.</p>
-<p><strong>Example</strong>: The payment module operates only if the inventory check passes.</p>
+<section id="mapping-and-density" class="level2" data-number="11.3">
+<h2 data-number="11.3" class="anchored" data-anchor-id="mapping-and-density"><span class="header-section-number">11.3</span> Mapping and Density</h2>
+<p>A relation map can be represented in several ways depending on the size and complexity of the system. The <strong>graph representation</strong> uses nodes for components and edges for relations, with directional arrows for directed relations. This is the most intuitive format for small to medium systems of up to approximately one hundred components. The <strong>matrix representation</strong> uses rows and columns for components, with cells indicating the type and direction of relations. The matrix scales better for larger systems but requires more effort to read at a glance. The <strong>list representation</strong> is a structured inventory: “component A — relation type — component B.” Lists are the simplest to create but reveal patterns less readily than graphs or matrices.</p>
+<p>Not every pair of components has a meaningful relation, and the density of relations is a useful diagnostic metric. Relation density is the number of actual relations divided by the number of possible relations. Low density (below ten percent) suggests that the components may be too independent and the system may lack coherence. Moderate density (ten to thirty percent) indicates a healthy level of connection. High density (above thirty percent) suggests that components are too connected and that changes will ripple widely through the system.</p>
+<p>In summary, the choice of representation — graph, matrix, or list — depends on the scale of the system and the audience. Relation density provides a quick diagnostic of whether the system is overly independent, healthily connected, or excessively entangled.</p>
 </section>
-<section id="dependency" class="level3" data-number="11.2.3">
-<h3 data-number="11.2.3" class="anchored" data-anchor-id="dependency"><span class="header-section-number">11.2.3</span> 3. Dependency</h3>
-<p>Component A depends on Component B if A requires B for its own operation. Dependency is directional: A depends on B, but B does not (necessarily) depend on A.</p>
-<p><strong>Example</strong>: The report generator depends on the database. The database does not depend on the report generator.</p>
-</section>
-<section id="sequence" class="level3" data-number="11.2.4">
-<h3 data-number="11.2.4" class="anchored" data-anchor-id="sequence"><span class="header-section-number">11.2.4</span> 4. Sequence</h3>
-<p>Component A precedes Component B in a temporal order. Sequence is neutral about causation — A may simply come before B without causing it.</p>
-<p><strong>Example</strong>: Data validation (A) occurs before data storage (B). Validation does not cause storage, but it precedes it.</p>
-</section>
-<section id="contrast" class="level3" data-number="11.2.5">
-<h3 data-number="11.2.5" class="anchored" data-anchor-id="contrast"><span class="header-section-number">11.2.5</span> 5. Contrast</h3>
-<p>Component A and Component B are alternatives. They serve the same purpose through different means. Contrast relations are symmetrical.</p>
-<p><strong>Example</strong>: MySQL and PostgreSQL are contrasting database systems. They serve the same role; you choose one.</p>
-</section>
-<section id="composition" class="level3" data-number="11.2.6">
-<h3 data-number="11.2.6" class="anchored" data-anchor-id="composition"><span class="header-section-number">11.2.6</span> 6. Composition</h3>
-<p>Component A is a part of Component B. Composition is the relation that decomposition creates: the whole-part relation.</p>
-<p><strong>Example</strong>: The search module is a component of the web application.</p>
-</section>
-<section id="constraint" class="level3" data-number="11.2.7">
-<h3 data-number="11.2.7" class="anchored" data-anchor-id="constraint"><span class="header-section-number">11.2.7</span> 7. Constraint</h3>
-<p>Component A restricts the behavior of Component B. Constraint relations define boundaries: B must operate within limits set by A.</p>
-<p><strong>Example</strong>: The security policy constrains what operations the file access module can perform.</p>
-</section>
-</section>
-<section id="mapping-relations" class="level2" data-number="11.3">
-<h2 data-number="11.3" class="anchored" data-anchor-id="mapping-relations"><span class="header-section-number">11.3</span> Mapping Relations</h2>
-<p>A relation map can be represented in several ways:</p>
-<ul>
-<li><strong>Graph</strong> — nodes are components, edges are relations. Directional relations use arrows.</li>
-<li><strong>Matrix</strong> — rows and columns are components; cells indicate the type and direction of relations.</li>
-<li><strong>List</strong> — a structured inventory: “Component A — relation type → Component B.”</li>
-</ul>
-<p>The graph representation is most intuitive for small to medium systems (up to 100 components). The matrix representation scales better for larger systems.</p>
-</section>
-<section id="relation-density" class="level2" data-number="11.4">
-<h2 data-number="11.4" class="anchored" data-anchor-id="relation-density"><span class="header-section-number">11.4</span> Relation Density</h2>
-<p>Not every pair of components has a meaningful relation. The density of relations — the number of actual relations divided by the number of possible relations — is a useful diagnostic metric.</p>
-<ul>
-<li><strong>Low density</strong> (&lt; 10%): The components may be too independent. The system may lack coherence.</li>
-<li><strong>Moderate density</strong> (10–30%): Healthy. Components are connected but not entangled.</li>
-<li><strong>High density</strong> (&gt; 30%): The components may be too connected. Changes will ripple widely.</li>
-</ul>
-</section>
-<section id="example-relations-in-an-e-commerce-system" class="level2" data-number="11.5">
-<h2 data-number="11.5" class="anchored" data-anchor-id="example-relations-in-an-e-commerce-system"><span class="header-section-number">11.5</span> Example: Relations in an E-Commerce System</h2>
+<section id="chapter-summary" class="level2" data-number="11.4">
+<h2 data-number="11.4" class="anchored" data-anchor-id="chapter-summary"><span class="header-section-number">11.4</span> Chapter Summary</h2>
+<p>Relations connect components into systems. The following table consolidates the essential knowledge from this chapter.</p>
 <table class="caption-top table">
+<colgroup>
+<col style="width: 32%">
+<col style="width: 25%">
+<col style="width: 20%">
+<col style="width: 20%">
+</colgroup>
 <thead>
 <tr class="header">
-<th>Component A</th>
-<th>Relation</th>
-<th>Component B</th>
+<th>Relation Type</th>
+<th>Direction</th>
+<th>Meaning</th>
+<th>Example</th>
 </tr>
 </thead>
 <tbody>
 <tr class="odd">
-<td>User Login</td>
-<td>Causes</td>
-<td>Session Created</td>
+<td>Cause</td>
+<td>A → B</td>
+<td>A makes B happen</td>
+<td>Login causes session creation</td>
 </tr>
 <tr class="even">
-<td>Cart Update</td>
-<td>Depends on</td>
-<td>User Session</td>
+<td>Condition</td>
+<td>A → B</td>
+<td>A enables or disables B</td>
+<td>Pay only if inventory check passes</td>
 </tr>
 <tr class="odd">
-<td>Order Submit</td>
-<td>Sequence →</td>
-<td>Payment Process</td>
+<td>Dependency</td>
+<td>A → B</td>
+<td>A requires B to function</td>
+<td>Report generator depends on database</td>
 </tr>
 <tr class="even">
-<td>Payment Process</td>
-<td>Depends on</td>
-<td>Inventory Check</td>
+<td>Sequence</td>
+<td>A → B</td>
+<td>A precedes B in time</td>
+<td>Validation before storage</td>
 </tr>
 <tr class="odd">
-<td>Email Service</td>
-<td>Contrast with</td>
-<td>SMS Service</td>
+<td>Contrast</td>
+<td>A ↔︎ B</td>
+<td>A and B are alternatives</td>
+<td>MySQL versus PostgreSQL</td>
 </tr>
 <tr class="even">
-<td>Checkout Module</td>
 <td>Composition</td>
-<td>Order Submission</td>
+<td>A ⊂ B</td>
+<td>A is part of B</td>
+<td>Search module is part of web app</td>
 </tr>
 <tr class="odd">
-<td>Security Policy</td>
-<td>Constrains</td>
-<td>All Modules</td>
+<td>Constraint</td>
+<td>A → B</td>
+<td>A limits B’s behavior</td>
+<td>Security policy constrains file access</td>
 </tr>
 </tbody>
 </table>
-<p>This map reveals the structure: dependencies flow through the checkout process, the security policy constrains everything, and the notification services are alternatives.</p>
-</section>
-<section id="summary" class="level2" data-number="11.6">
-<h2 data-number="11.6" class="anchored" data-anchor-id="summary"><span class="header-section-number">11.6</span> Summary</h2>
-<p>Relations connect components into systems. The seven fundamental types — cause, condition, dependency, sequence, contrast, composition, constraint — cover the majority of meaningful connections. Mapping them reveals the structure of the system and diagnoses problems like excessive coupling or insufficient integration.</p>
-</section>
-<section id="key-takeaways" class="level2" data-number="11.7">
-<h2 data-number="11.7" class="anchored" data-anchor-id="key-takeaways"><span class="header-section-number">11.7</span> Key Takeaways</h2>
-<ul>
-<li>Without relations, parts remain a pile, not a system.</li>
-<li>Seven relation types: cause, condition, dependency, sequence, contrast, composition, constraint.</li>
-<li>Relation maps can be graphs, matrices, or lists.</li>
-<li>Relation density is a diagnostic metric: too low = incoherence, too high = entanglement.</li>
-</ul>
-</section>
-<section id="exercises" class="level2" data-number="11.8">
-<h2 data-number="11.8" class="anchored" data-anchor-id="exercises"><span class="header-section-number">11.8</span> Exercises</h2>
-<ol type="1">
-<li>Map the relations between five components of a system you know. Use all seven relation types where applicable.</li>
-<li>Calculate the relation density of your map. Is it too low, moderate, or too high?</li>
-<li>Find an example of each relation type in a non-software domain (biology, law, organizations).</li>
-</ol>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 42%">
+<col style="width: 28%">
+<col style="width: 28%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Representation</th>
+<th>Best For</th>
+<th>Weakness</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Graph</td>
+<td>Up to 100 components, intuitive reading</td>
+<td>Becomes cluttered at scale</td>
+</tr>
+<tr class="even">
+<td>Matrix</td>
+<td>Large systems, quantitative analysis</td>
+<td>Harder to read patterns visually</td>
+</tr>
+<tr class="odd">
+<td>List</td>
+<td>Simple systems, quick documentation</td>
+<td>Does not reveal structural patterns</td>
+</tr>
+</tbody>
+</table>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 42%">
+<col style="width: 33%">
+<col style="width: 24%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Density Range</th>
+<th>Diagnosis</th>
+<th>Action</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>&lt; 10%</td>
+<td>Components too independent</td>
+<td>Look for missing relations</td>
+</tr>
+<tr class="even">
+<td>10–30%</td>
+<td>Healthy connection</td>
+<td>Maintain</td>
+</tr>
+<tr class="odd">
+<td>&gt; 30%</td>
+<td>Excessive entanglement</td>
+<td>Consider consolidation or decoupling</td>
+</tr>
+</tbody>
+</table>
+<p>The essential knowledge to remember: relations are what turn a collection of parts into a functioning system. The seven fundamental types — cause, condition, dependency, sequence, contrast, composition, constraint — provide a complete vocabulary for describing how components interact. Relation maps can be represented as graphs, matrices, or lists depending on scale. Relation density is a diagnostic metric: too low indicates incoherence, too high indicates entanglement. The ideal range of ten to thirty percent indicates a healthy level of connection.</p>
 
 
 </section>

@@ -134,7 +134,7 @@ ul.task-list li input[type="checkbox"] {
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./chapter-01.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">2</span>&nbsp; <span class="chapter-title">Why Decompose?</span></span></a>
+ <span class="menu-text"><span class="chapter-number">2</span>&nbsp; <span class="chapter-title">Why Decompose</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
@@ -318,13 +318,10 @@ ul.task-list li input[type="checkbox"] {
     <h2 id="toc-title">Table of contents</h2>
    
   <ul>
-  <li><a href="#where-one-category-ends-and-another-begins" id="toc-where-one-category-ends-and-another-begins" class="nav-link active" data-scroll-target="#where-one-category-ends-and-another-begins"><span class="header-section-number">6.1</span> Where One Category Ends and Another Begins</a></li>
-  <li><a href="#the-hard-part-edge-cases" id="toc-the-hard-part-edge-cases" class="nav-link" data-scroll-target="#the-hard-part-edge-cases"><span class="header-section-number">6.2</span> The Hard Part: Edge Cases</a></li>
-  <li><a href="#defining-boundaries-explicitly" id="toc-defining-boundaries-explicitly" class="nav-link" data-scroll-target="#defining-boundaries-explicitly"><span class="header-section-number">6.3</span> Defining Boundaries Explicitly</a></li>
-  <li><a href="#boundary-drift" id="toc-boundary-drift" class="nav-link" data-scroll-target="#boundary-drift"><span class="header-section-number">6.4</span> Boundary Drift</a></li>
-  <li><a href="#summary" id="toc-summary" class="nav-link" data-scroll-target="#summary"><span class="header-section-number">6.5</span> Summary</a></li>
-  <li><a href="#key-takeaways" id="toc-key-takeaways" class="nav-link" data-scroll-target="#key-takeaways"><span class="header-section-number">6.6</span> Key Takeaways</a></li>
-  <li><a href="#exercises" id="toc-exercises" class="nav-link" data-scroll-target="#exercises"><span class="header-section-number">6.7</span> Exercises</a></li>
+  <li><a href="#the-critical-role-of-boundaries" id="toc-the-critical-role-of-boundaries" class="nav-link active" data-scroll-target="#the-critical-role-of-boundaries"><span class="header-section-number">6.1</span> The Critical Role of Boundaries</a></li>
+  <li><a href="#edge-cases-and-explicit-boundaries" id="toc-edge-cases-and-explicit-boundaries" class="nav-link" data-scroll-target="#edge-cases-and-explicit-boundaries"><span class="header-section-number">6.2</span> Edge Cases and Explicit Boundaries</a></li>
+  <li><a href="#boundary-drift-and-maintenance" id="toc-boundary-drift-and-maintenance" class="nav-link" data-scroll-target="#boundary-drift-and-maintenance"><span class="header-section-number">6.3</span> Boundary Drift and Maintenance</a></li>
+  <li><a href="#chapter-summary" id="toc-chapter-summary" class="nav-link" data-scroll-target="#chapter-summary"><span class="header-section-number">6.4</span> Chapter Summary</a></li>
   </ul>
 </nav>
     </div>
@@ -350,72 +347,129 @@ ul.task-list li input[type="checkbox"] {
 </header>
 
 
-<blockquote class="blockquote">
-<p><strong>How category boundaries define inclusion, exclusion, and edge cases.</strong></p>
-</blockquote>
-<section id="where-one-category-ends-and-another-begins" class="level2" data-number="6.1">
-<h2 data-number="6.1" class="anchored" data-anchor-id="where-one-category-ends-and-another-begins"><span class="header-section-number">6.1</span> Where One Category Ends and Another Begins</h2>
-<p>Once we have defined categories, we must define their boundaries. A category boundary is the line that separates “inside” from “outside” — the criterion that determines whether an element belongs to this category or that one.</p>
-<p>Boundaries are the most critical and the most fragile part of any classification. A boundary that is too wide admits elements that do not belong. A boundary that is too narrow excludes elements that should be included. A boundary that is vaguely defined makes classification ambiguous.</p>
+<section id="the-critical-role-of-boundaries" class="level2" data-number="6.1">
+<h2 data-number="6.1" class="anchored" data-anchor-id="the-critical-role-of-boundaries"><span class="header-section-number">6.1</span> The Critical Role of Boundaries</h2>
+<p>Once we have defined categories, we must define their boundaries. A category boundary is the line that separates inside from outside — the criterion that determines whether an element belongs to this category or that one. Boundaries are the most critical and the most fragile part of any classification.</p>
+<p>A boundary that is too wide admits elements that do not belong. A boundary that is too narrow excludes elements that should be included. A boundary that is vaguely defined makes classification arbitrary. The quality of a classification is ultimately determined by the quality of its boundaries, not by the names or number of its categories.</p>
+<p>Boundaries matter because classification is used for action. When elements are misclassified due to poor boundaries, the consequences are not merely conceptual but practical. A security vulnerability classified as “minor” due to a poorly defined severity boundary may go unfixed. A customer support ticket classified into the wrong department due to an ambiguous category boundary may go unanswered. The boundary is where classification meets reality.</p>
+<p>In summary, category boundaries determine what belongs and what does not. A classification is only as good as its boundaries. Time spent defining boundaries is time invested in the practical usefulness of the classification.</p>
 </section>
-<section id="the-hard-part-edge-cases" class="level2" data-number="6.2">
-<h2 data-number="6.2" class="anchored" data-anchor-id="the-hard-part-edge-cases"><span class="header-section-number">6.2</span> The Hard Part: Edge Cases</h2>
-<p>Every classification has edge cases — elements that sit on or near the boundary between categories. These elements test the classification. A good classification makes clear, principled decisions about edge cases. A poor classification ignores them, leaving classification to guesswork.</p>
-<p>Edge cases arise for several reasons:</p>
-<ul>
-<li><strong>Gradation.</strong> The characteristic that distinguishes categories is a continuum rather than a binary distinction. “Large” and “small” shade into each other.</li>
-<li><strong>Multiple membership.</strong> An element has characteristics that qualify it for two different categories.</li>
-<li><strong>Evolving objects.</strong> An element changes over time and crosses a boundary.</li>
-<li><strong>Context dependence.</strong> An element’s category depends on context that may not be available at classification time.</li>
-</ul>
+<section id="edge-cases-and-explicit-boundaries" class="level2" data-number="6.2">
+<h2 data-number="6.2" class="anchored" data-anchor-id="edge-cases-and-explicit-boundaries"><span class="header-section-number">6.2</span> Edge Cases and Explicit Boundaries</h2>
+<p>Every classification has edge cases — elements that sit on or near the boundary between categories. These elements test the classification. A good classification makes clear, principled decisions about edge cases. A poor classification ignores them, leaving classification to guesswork or arbitrary judgment.</p>
+<p>Edge cases arise from four recurring sources. The first is gradation: the characteristic that distinguishes categories is a continuum rather than a binary distinction. Large and small shade into each other; there is no natural cutoff. The second is multiple membership: an element has characteristics that qualify it for two different categories. The third is evolution: an element changes over time and crosses a boundary that was correct at the time of classification. The fourth is context dependence: an element’s category depends on the situation, which may not be available at classification time.</p>
+<p>The antidote to edge-case confusion is explicit boundary definition. Every category boundary should be defined by three elements: a clear criterion specifying what characteristic determines membership; a decision rule specifying how that criterion is applied to a specific element; and an edge-case policy specifying what happens when the criterion is ambiguous. For example, a classification of software bugs by severity — critical, major, minor, trivial — should define each level with concrete conditions (data loss for critical, no workaround for major, workaround exists for minor) and an explicit policy for edge cases such as a security vulnerability that requires physical access to exploit.</p>
+<p>In summary, edge cases are not exceptions to be ignored but design challenges to be addressed. Explicit boundaries with clear criteria, decision rules, and edge-case policies make classifications robust against ambiguity.</p>
 </section>
-<section id="defining-boundaries-explicitly" class="level2" data-number="6.3">
-<h2 data-number="6.3" class="anchored" data-anchor-id="defining-boundaries-explicitly"><span class="header-section-number">6.3</span> Defining Boundaries Explicitly</h2>
-<p>Vague boundaries are the enemy of good classification. Every category boundary should be defined by:</p>
-<ol type="1">
-<li><strong>A clear criterion</strong> — what characteristic determines membership?</li>
-<li><strong>A decision rule</strong> — how is the criterion applied to a specific element?</li>
-<li><strong>An edge-case policy</strong> — what happens when the criterion is ambiguous?</li>
-</ol>
-<p>For example, consider a classification of software bugs by severity:</p>
-<ul>
-<li><strong>Critical</strong>: System crash, data loss, security breach</li>
-<li><strong>Major</strong>: Feature completely broken, no workaround</li>
-<li><strong>Minor</strong>: Feature partially broken, workaround exists</li>
-<li><strong>Trivial</strong>: Cosmetic issue, no functional impact</li>
-</ul>
-<p>The boundaries here are defined by concrete conditions (data loss, no workaround). But edge cases still exist: is a security vulnerability that requires physical access to exploit “critical” or “major”? The classification needs an explicit policy for such cases.</p>
+<section id="boundary-drift-and-maintenance" class="level2" data-number="6.3">
+<h2 data-number="6.3" class="anchored" data-anchor-id="boundary-drift-and-maintenance"><span class="header-section-number">6.3</span> Boundary Drift and Maintenance</h2>
+<p>Categories are not static. As the domain evolves, elements change, and the boundaries that once worked may no longer be appropriate. Boundary drift occurs when categories are used beyond their original design scope without corresponding adjustment.</p>
+<p>Boundary drift manifests in three ways. First, orphan elements appear that do not fit any existing category, suggesting that the domain has expanded beyond the original scope. Second, elements appear that could reasonably be placed in two categories, suggesting that the distinctions between categories have eroded. Third, the classification no longer serves its original purpose, either because the purpose has changed or because the domain has changed around the fixed categories.</p>
+<p>Preventing boundary drift requires periodic review. The classification should be audited regularly for orphans, ambiguous elements, and purpose alignment. When drift is detected, the response should be principled: identify the root cause (new domain elements, changed boundaries, evolved purpose), redesign the affected boundaries, and migrate existing elements to the new structure. Reactive patching — adding one-off categories for orphans without revisiting the boundary definitions — accelerates drift rather than correcting it.</p>
+<p>In summary, boundaries drift because domains evolve and classifications are designed for a moment in time. Periodic review and principled correction are necessary to maintain classification quality over its lifespan.</p>
 </section>
-<section id="boundary-drift" class="level2" data-number="6.4">
-<h2 data-number="6.4" class="anchored" data-anchor-id="boundary-drift"><span class="header-section-number">6.4</span> Boundary Drift</h2>
-<p>Categories are not static. As the domain evolves, elements change, and the boundaries that once worked may no longer be appropriate. Boundary drift occurs when categories are used beyond their original design scope.</p>
-<p>Preventing boundary drift requires periodic review:</p>
-<ul>
-<li>Are there orphan elements that do not fit any category?</li>
-<li>Are there elements that could reasonably be placed in two categories?</li>
-<li>Does the classification still serve its original purpose?</li>
-</ul>
-</section>
-<section id="summary" class="level2" data-number="6.5">
-<h2 data-number="6.5" class="anchored" data-anchor-id="summary"><span class="header-section-number">6.5</span> Summary</h2>
-<p>Category boundaries determine what belongs and what does not. Explicit boundaries with clear criteria, decision rules, and edge-case policies make classifications robust. Edge cases are not exceptions to be ignored but design challenges to be addressed. Regular review prevents boundary drift.</p>
-</section>
-<section id="key-takeaways" class="level2" data-number="6.6">
-<h2 data-number="6.6" class="anchored" data-anchor-id="key-takeaways"><span class="header-section-number">6.6</span> Key Takeaways</h2>
-<ul>
-<li>Category boundaries must be explicit, with clear criteria and decision rules.</li>
-<li>Edge cases are inevitable; they require principled policies, not ad hoc decisions.</li>
-<li>Gradation, multiple membership, evolution, and context dependence create edge cases.</li>
-<li>Categories drift over time; periodic review is necessary.</li>
-</ul>
-</section>
-<section id="exercises" class="level2" data-number="6.7">
-<h2 data-number="6.7" class="anchored" data-anchor-id="exercises"><span class="header-section-number">6.7</span> Exercises</h2>
-<ol type="1">
-<li>Identify a classification you use regularly. Define its boundaries explicitly. Where are the edge cases?</li>
-<li>Take a classification with edge cases. Design an explicit policy for handling them.</li>
-<li>Review a classification that has been in use for a year or more. Has boundary drift occurred? How would you correct it?</li>
-</ol>
+<section id="chapter-summary" class="level2" data-number="6.4">
+<h2 data-number="6.4" class="anchored" data-anchor-id="chapter-summary"><span class="header-section-number">6.4</span> Chapter Summary</h2>
+<p>Category boundaries determine the practical quality of a classification. The following table consolidates the essential knowledge from this chapter.</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 48%">
+<col style="width: 28%">
+<col style="width: 23%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Boundary Component</th>
+<th>Definition</th>
+<th>Example</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Criterion</td>
+<td>What characteristic determines membership</td>
+<td>“Data loss” for critical severity</td>
+</tr>
+<tr class="even">
+<td>Decision rule</td>
+<td>How the criterion applies to an element</td>
+<td>“If data is lost, classify as critical”</td>
+</tr>
+<tr class="odd">
+<td>Edge-case policy</td>
+<td>What happens when criterion is ambiguous</td>
+<td>“Security vuln requiring physical access: default to major unless data loss confirmed”</td>
+</tr>
+</tbody>
+</table>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 46%">
+<col style="width: 28%">
+<col style="width: 24%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Source of Edge Cases</th>
+<th>Description</th>
+<th>Mitigation</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Gradation</td>
+<td>Continuous characteristic with arbitrary cutoff</td>
+<td>Define explicit thresholds; document rationale</td>
+</tr>
+<tr class="even">
+<td>Multiple membership</td>
+<td>Element qualifies for two categories</td>
+<td>Refine categories; or accept managed overlap</td>
+</tr>
+<tr class="odd">
+<td>Evolution</td>
+<td>Element changes over time</td>
+<td>Schedule periodic reclassification</td>
+</tr>
+<tr class="even">
+<td>Context dependence</td>
+<td>Category depends on situation</td>
+<td>Defer classification to context; or define context rules</td>
+</tr>
+</tbody>
+</table>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 40%">
+<col style="width: 40%">
+<col style="width: 20%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Drift Indicator</th>
+<th>What It Signals</th>
+<th>Action</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Orphan elements</td>
+<td>Domain has expanded</td>
+<td>Redesign boundaries, don’t add ad hoc categories</td>
+</tr>
+<tr class="even">
+<td>Ambiguous placement</td>
+<td>Distinctions have eroded</td>
+<td>Revisit criteria and decision rules</td>
+</tr>
+<tr class="odd">
+<td>Purpose mismatch</td>
+<td>Classification no longer serves original goal</td>
+<td>Redesign from purpose, not from existing categories</td>
+</tr>
+</tbody>
+</table>
+<p>The essential knowledge to remember: boundaries are the most critical and most fragile part of any classification. Every boundary must have a clear criterion, a decision rule, and an edge-case policy. The four sources of edge cases — gradation, multiple membership, evolution, and context dependence — can be anticipated and addressed through explicit design. Boundary drift is inevitable over time and requires periodic principled review, not reactive patching.</p>
 
 
 </section>

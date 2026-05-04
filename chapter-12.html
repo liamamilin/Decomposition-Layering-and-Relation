@@ -134,7 +134,7 @@ ul.task-list li input[type="checkbox"] {
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./chapter-01.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">2</span>&nbsp; <span class="chapter-title">Why Decompose?</span></span></a>
+ <span class="menu-text"><span class="chapter-number">2</span>&nbsp; <span class="chapter-title">Why Decompose</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
@@ -319,27 +319,9 @@ ul.task-list li input[type="checkbox"] {
    
   <ul>
   <li><a href="#the-point-of-connection" id="toc-the-point-of-connection" class="nav-link active" data-scroll-target="#the-point-of-connection"><span class="header-section-number">13.1</span> The Point of Connection</a></li>
-  <li><a href="#properties-of-a-good-interface" id="toc-properties-of-a-good-interface" class="nav-link" data-scroll-target="#properties-of-a-good-interface"><span class="header-section-number">13.2</span> Properties of a Good Interface</a>
-  <ul class="collapse">
-  <li><a href="#stable" id="toc-stable" class="nav-link" data-scroll-target="#stable"><span class="header-section-number">13.2.1</span> 1. Stable</a></li>
-  <li><a href="#complete" id="toc-complete" class="nav-link" data-scroll-target="#complete"><span class="header-section-number">13.2.2</span> 2. Complete</a></li>
-  <li><a href="#minimal" id="toc-minimal" class="nav-link" data-scroll-target="#minimal"><span class="header-section-number">13.2.3</span> 3. Minimal</a></li>
-  <li><a href="#self-documenting" id="toc-self-documenting" class="nav-link" data-scroll-target="#self-documenting"><span class="header-section-number">13.2.4</span> 4. Self-Documenting</a></li>
-  <li><a href="#cohesive" id="toc-cohesive" class="nav-link" data-scroll-target="#cohesive"><span class="header-section-number">13.2.5</span> 5. Cohesive</a></li>
-  </ul></li>
-  <li><a href="#interface-styles" id="toc-interface-styles" class="nav-link" data-scroll-target="#interface-styles"><span class="header-section-number">13.3</span> Interface Styles</a>
-  <ul class="collapse">
-  <li><a href="#procedural-interface" id="toc-procedural-interface" class="nav-link" data-scroll-target="#procedural-interface"><span class="header-section-number">13.3.1</span> Procedural Interface</a></li>
-  <li><a href="#declarative-interface" id="toc-declarative-interface" class="nav-link" data-scroll-target="#declarative-interface"><span class="header-section-number">13.3.2</span> Declarative Interface</a></li>
-  <li><a href="#event-based-interface" id="toc-event-based-interface" class="nav-link" data-scroll-target="#event-based-interface"><span class="header-section-number">13.3.3</span> Event-Based Interface</a></li>
-  <li><a href="#stream-interface" id="toc-stream-interface" class="nav-link" data-scroll-target="#stream-interface"><span class="header-section-number">13.3.4</span> Stream Interface</a></li>
-  </ul></li>
-  <li><a href="#interface-versioning" id="toc-interface-versioning" class="nav-link" data-scroll-target="#interface-versioning"><span class="header-section-number">13.4</span> Interface Versioning</a></li>
-  <li><a href="#interface-contract-testing" id="toc-interface-contract-testing" class="nav-link" data-scroll-target="#interface-contract-testing"><span class="header-section-number">13.5</span> Interface Contract Testing</a></li>
-  <li><a href="#example-designing-an-interface" id="toc-example-designing-an-interface" class="nav-link" data-scroll-target="#example-designing-an-interface"><span class="header-section-number">13.6</span> Example: Designing an Interface</a></li>
-  <li><a href="#summary" id="toc-summary" class="nav-link" data-scroll-target="#summary"><span class="header-section-number">13.7</span> Summary</a></li>
-  <li><a href="#key-takeaways" id="toc-key-takeaways" class="nav-link" data-scroll-target="#key-takeaways"><span class="header-section-number">13.8</span> Key Takeaways</a></li>
-  <li><a href="#exercises" id="toc-exercises" class="nav-link" data-scroll-target="#exercises"><span class="header-section-number">13.9</span> Exercises</a></li>
+  <li><a href="#properties-and-styles-of-good-interfaces" id="toc-properties-and-styles-of-good-interfaces" class="nav-link" data-scroll-target="#properties-and-styles-of-good-interfaces"><span class="header-section-number">13.2</span> Properties and Styles of Good Interfaces</a></li>
+  <li><a href="#interface-versioning-and-testing" id="toc-interface-versioning-and-testing" class="nav-link" data-scroll-target="#interface-versioning-and-testing"><span class="header-section-number">13.3</span> Interface Versioning and Testing</a></li>
+  <li><a href="#chapter-summary" id="toc-chapter-summary" class="nav-link" data-scroll-target="#chapter-summary"><span class="header-section-number">13.4</span> Chapter Summary</a></li>
   </ul>
 </nav>
     </div>
@@ -365,122 +347,145 @@ ul.task-list li input[type="checkbox"] {
 </header>
 
 
-<blockquote class="blockquote">
-<p><strong>How components connect, exchange information, and interact within a structure.</strong></p>
-</blockquote>
 <section id="the-point-of-connection" class="level2" data-number="13.1">
 <h2 data-number="13.1" class="anchored" data-anchor-id="the-point-of-connection"><span class="header-section-number">13.1</span> The Point of Connection</h2>
-<p>An interface is the point where two components meet. It defines how they interact: what data passes between them, what operations one can invoke on the other, and what constraints govern the interaction.</p>
-<p>Interfaces are the most important design element in any decomposed system. A good interface makes components independent. A bad interface binds them together. The quality of the interfaces determines the quality of the decomposition.</p>
+<p>An interface is the point where two components meet. It defines how they interact: what data passes between them, what operations one can invoke on the other, and what constraints govern the interaction. In a decomposed system, interfaces are the most important design element.</p>
+<p>The quality of the interfaces determines the quality of the decomposition. Good interfaces make components truly independent — each component can evolve, be tested, and be replaced without affecting others. Bad interfaces bind components together, creating implicit dependencies that undermine the purpose of decomposition. A decomposition with excellent cohesion and separation of concerns but poor interfaces will still result in a system that is expensive to change.</p>
+<p>Interfaces serve as contracts between components. Like legal contracts, they specify obligations and expectations that both parties must meet. Unlike legal contracts, interfaces can and should be enforced mechanically through type systems, schema validation, and contract testing.</p>
+<p>In summary, interfaces are the contracts that connect components. The quality of a decomposition is ultimately determined by the quality of its interfaces, not by the quality of its components in isolation.</p>
 </section>
-<section id="properties-of-a-good-interface" class="level2" data-number="13.2">
-<h2 data-number="13.2" class="anchored" data-anchor-id="properties-of-a-good-interface"><span class="header-section-number">13.2</span> Properties of a Good Interface</h2>
-<section id="stable" class="level3" data-number="13.2.1">
-<h3 data-number="13.2.1" class="anchored" data-anchor-id="stable"><span class="header-section-number">13.2.1</span> 1. Stable</h3>
-<p>A good interface changes infrequently. The implementation behind the interface may change, but the interface itself should remain stable. Stability allows components to evolve independently.</p>
+<section id="properties-and-styles-of-good-interfaces" class="level2" data-number="13.2">
+<h2 data-number="13.2" class="anchored" data-anchor-id="properties-and-styles-of-good-interfaces"><span class="header-section-number">13.2</span> Properties and Styles of Good Interfaces</h2>
+<p>A good interface possesses five properties. <strong>Stability</strong> means the interface changes less frequently than the implementation behind it, allowing components to evolve independently. <strong>Completeness</strong> means the interface provides everything the consumer needs without requiring the consumer to reach around it. <strong>Minimality</strong> means the interface exposes only what is necessary, because every element of an interface is a commitment that must be supported once published. <strong>Self-documentation</strong> means the interface communicates its purpose and usage through descriptive names and types without requiring external documentation. <strong>Cohesion</strong> means the interface groups related operations — a single interface should not mix unrelated concerns such as user management and payment processing.</p>
+<p>Beyond properties, interfaces come in different styles suited to different interaction patterns. The <strong>procedural interface</strong> is the most common style, where the consumer invokes operations on the provider through function calls, API endpoints, or method invocations. The <strong>declarative interface</strong> allows the consumer to declare what it wants while the provider determines how to deliver it, as in SQL queries or configuration files. The <strong>event-based interface</strong> uses asynchronous notifications where the provider emits events and consumers react, with neither knowing about the other beyond the event schema. The <strong>stream interface</strong> handles continuous data flow between components, as in data pipelines or real-time feeds.</p>
+<p>Each style serves different needs. Procedural interfaces are best for request-response interactions where control flow matters. Declarative interfaces excel when the consumer should focus on intent rather than mechanism. Event-based interfaces suit systems where layers operate at different time scales or need maximum decoupling. Stream interfaces are appropriate for continuous data processing.</p>
+<p>In summary, the five properties of good interfaces — stability, completeness, minimality, self-documentation, and cohesion — provide design criteria. The four interface styles — procedural, declarative, event-based, and stream — provide implementation options suited to different interaction patterns.</p>
 </section>
-<section id="complete" class="level3" data-number="13.2.2">
-<h3 data-number="13.2.2" class="anchored" data-anchor-id="complete"><span class="header-section-number">13.2.2</span> 2. Complete</h3>
-<p>A good interface provides everything the consumer needs. If the consumer must reach around the interface to get information that the interface should provide, the interface is incomplete.</p>
+<section id="interface-versioning-and-testing" class="level2" data-number="13.3">
+<h2 data-number="13.3" class="anchored" data-anchor-id="interface-versioning-and-testing"><span class="header-section-number">13.3</span> Interface Versioning and Testing</h2>
+<p>Interfaces change. The question is not whether they will change, but how to manage change without breaking consumers. Three versioning strategies provide different trade-offs.</p>
+<p><strong>Additive changes</strong> add new operations without modifying existing ones. Existing consumers are unaffected, and this is always the safest strategy. Additive changes should be the default approach whenever possible. <strong>Deprecation</strong> marks old operations as deprecated before removing them, giving consumers a migration window. The deprecation period should be long enough for all consumers to migrate but short enough to avoid maintaining dead interfaces indefinitely. <strong>Versioned interfaces</strong> introduce a new version of the interface while maintaining the old version for consumers that have not yet migrated. This is the most flexible strategy but also the most expensive, requiring parallel maintenance of multiple interface versions.</p>
+<p>An interface is a contract, and both sides of the contract should be verified. <strong>Contract testing</strong> verifies that the provider implements the interface correctly, that the consumer uses it correctly, and that both sides agree on the meaning of the data exchanged. Contract testing prevents the most common interface failures: changes on one side that silently break the other. In distributed systems, contract testing is essential for maintaining reliability across service boundaries.</p>
+<p>In summary, interface change is inevitable and must be managed through additive changes, deprecation, or versioning. Contract testing ensures that both sides of the interface remain aligned as the system evolves.</p>
 </section>
-<section id="minimal" class="level3" data-number="13.2.3">
-<h3 data-number="13.2.3" class="anchored" data-anchor-id="minimal"><span class="header-section-number">13.2.3</span> 3. Minimal</h3>
-<p>A good interface exposes only what is necessary. Every element of an interface is a commitment: once published, it must be supported. Minimal interfaces reduce the surface area for change.</p>
-</section>
-<section id="self-documenting" class="level3" data-number="13.2.4">
-<h3 data-number="13.2.4" class="anchored" data-anchor-id="self-documenting"><span class="header-section-number">13.2.4</span> 4. Self-Documenting</h3>
-<p>A good interface communicates its purpose and usage without requiring external documentation. Type names, parameter names, and operation names should be descriptive.</p>
-</section>
-<section id="cohesive" class="level3" data-number="13.2.5">
-<h3 data-number="13.2.5" class="anchored" data-anchor-id="cohesive"><span class="header-section-number">13.2.5</span> 5. Cohesive</h3>
-<p>A good interface groups related operations. A single interface should not mix concerns. A “UserManager” interface should not include payment operations.</p>
-</section>
-</section>
-<section id="interface-styles" class="level2" data-number="13.3">
-<h2 data-number="13.3" class="anchored" data-anchor-id="interface-styles"><span class="header-section-number">13.3</span> Interface Styles</h2>
-<section id="procedural-interface" class="level3" data-number="13.3.1">
-<h3 data-number="13.3.1" class="anchored" data-anchor-id="procedural-interface"><span class="header-section-number">13.3.1</span> Procedural Interface</h3>
-<p>The consumer invokes operations on the provider. This is the most common style. Examples: function calls, API endpoints, method invocations.</p>
-<pre><code>interface PaymentProcessor {
-  charge(amount: Money, source: PaymentSource): Receipt
-  refund(transactionId: Id): Receipt
-  getStatus(transactionId: Id): Status
-}</code></pre>
-</section>
-<section id="declarative-interface" class="level3" data-number="13.3.2">
-<h3 data-number="13.3.2" class="anchored" data-anchor-id="declarative-interface"><span class="header-section-number">13.3.2</span> Declarative Interface</h3>
-<p>The consumer declares what it wants; the provider determines how to deliver it. Examples: SQL queries, configuration files, policy descriptions.</p>
-<pre><code>SELECT amount, currency FROM payments WHERE status = 'completed'</code></pre>
-</section>
-<section id="event-based-interface" class="level3" data-number="13.3.3">
-<h3 data-number="13.3.3" class="anchored" data-anchor-id="event-based-interface"><span class="header-section-number">13.3.3</span> Event-Based Interface</h3>
-<p>The provider emits events; the consumer reacts. Neither knows about the other. Examples: message queues, webhooks, publish-subscribe systems.</p>
-<pre><code>event PaymentReceived { amount: Money, source: PaymentSource }
-event PaymentFailed { reason: String, details: Error }</code></pre>
-</section>
-<section id="stream-interface" class="level3" data-number="13.3.4">
-<h3 data-number="13.3.4" class="anchored" data-anchor-id="stream-interface"><span class="header-section-number">13.3.4</span> Stream Interface</h3>
-<p>Data flows continuously between components. Examples: data pipelines, real-time feeds, audio/video streams.</p>
-</section>
-</section>
-<section id="interface-versioning" class="level2" data-number="13.4">
-<h2 data-number="13.4" class="anchored" data-anchor-id="interface-versioning"><span class="header-section-number">13.4</span> Interface Versioning</h2>
-<p>Interfaces change. The question is not whether they will change, but how to manage the change without breaking consumers. Interface versioning strategies include:</p>
-<ul>
-<li><strong>Additive changes</strong>: Add new operations without changing existing ones. Consumers are unaffected. This is the safest strategy.</li>
-<li><strong>Deprecation</strong>: Mark old operations as deprecated before removing them. Give consumers a migration window.</li>
-<li><strong>Versioned interfaces</strong>: Introduce a new version of the interface while maintaining the old version. Consumers migrate at their own pace.</li>
-</ul>
-</section>
-<section id="interface-contract-testing" class="level2" data-number="13.5">
-<h2 data-number="13.5" class="anchored" data-anchor-id="interface-contract-testing"><span class="header-section-number">13.5</span> Interface Contract Testing</h2>
-<p>An interface is a contract. Both sides — provider and consumer — should test against the contract. Contract testing verifies that:</p>
-<ul>
-<li>The provider implements the interface correctly.</li>
-<li>The consumer uses the interface correctly.</li>
-<li>Both sides agree on the meaning of the data exchanged.</li>
-</ul>
-</section>
-<section id="example-designing-an-interface" class="level2" data-number="13.6">
-<h2 data-number="13.6" class="anchored" data-anchor-id="example-designing-an-interface"><span class="header-section-number">13.6</span> Example: Designing an Interface</h2>
-<p>Poor interface design:</p>
-<pre><code>interface UserManager {
-  saveUser(data: Map&lt;String, Any&gt;): Boolean
-  loadUser(id: String): Map&lt;String, Any&gt;
-  execute(query: String): List&lt;Map&lt;String, Any&gt;&gt;
-}</code></pre>
-<p>Problems: uses raw maps instead of typed objects, exposes a generic execute method that bypasses the interface, returns ambiguous Boolean instead of meaningful results.</p>
-<p>Good interface design:</p>
-<pre><code>interface UserRepository {
-  createUser(user: NewUser): Result&lt;User&gt;
-  getUser(id: UserId): Result&lt;User&gt;
-  findUsersByEmail(email: Email): Result&lt;List&lt;User&gt;&gt;
-  updateUser(id: UserId, update: UserUpdate): Result&lt;User&gt;
-  deleteUser(id: UserId): Result&lt;Void&gt;
-}</code></pre>
-<p>This interface is stable (typed), complete (covers CRUD operations), minimal (no generic bypass), self-documenting (clear names), and cohesive (all user-related).</p>
-</section>
-<section id="summary" class="level2" data-number="13.7">
-<h2 data-number="13.7" class="anchored" data-anchor-id="summary"><span class="header-section-number">13.7</span> Summary</h2>
-<p>Interfaces are the contracts that connect components in a decomposed system. Good interfaces are stable, complete, minimal, self-documenting, and cohesive. Different interface styles — procedural, declarative, event-based, stream — serve different needs. Interface versioning and contract testing ensure that interfaces remain reliable as systems evolve.</p>
-</section>
-<section id="key-takeaways" class="level2" data-number="13.8">
-<h2 data-number="13.8" class="anchored" data-anchor-id="key-takeaways"><span class="header-section-number">13.8</span> Key Takeaways</h2>
-<ul>
-<li>Interfaces determine the quality of a decomposition.</li>
-<li>Five properties of a good interface: stable, complete, minimal, self-documenting, cohesive.</li>
-<li>Four interface styles: procedural, declarative, event-based, stream.</li>
-<li>Interface versioning strategies: additive changes, deprecation, versioned interfaces.</li>
-<li>Contract testing verifies that both sides of an interface agree.</li>
-</ul>
-</section>
-<section id="exercises" class="level2" data-number="13.9">
-<h2 data-number="13.9" class="anchored" data-anchor-id="exercises"><span class="header-section-number">13.9</span> Exercises</h2>
-<ol type="1">
-<li>Evaluate an interface you use against the five properties. How does it score?</li>
-<li>Redesign a poor interface you know. What changes would you make?</li>
-<li>Design an event-based interface for a system that currently uses direct calls. What events would it emit? What would consumers do?</li>
-</ol>
+<section id="chapter-summary" class="level2" data-number="13.4">
+<h2 data-number="13.4" class="anchored" data-anchor-id="chapter-summary"><span class="header-section-number">13.4</span> Chapter Summary</h2>
+<p>Interfaces are the contracts that connect components in a decomposed system. The following table consolidates the essential knowledge from this chapter.</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 27%">
+<col style="width: 29%">
+<col style="width: 43%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Property</th>
+<th>Definition</th>
+<th>Violation Sign</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Stability</td>
+<td>Interface changes less than implementation</td>
+<td>Consumer breaks when implementation changes</td>
+</tr>
+<tr class="even">
+<td>Completeness</td>
+<td>Interface provides everything needed</td>
+<td>Consumer must reach around the interface</td>
+</tr>
+<tr class="odd">
+<td>Minimality</td>
+<td>Interface exposes only what is necessary</td>
+<td>Elements that no consumer uses</td>
+</tr>
+<tr class="even">
+<td>Self-documentation</td>
+<td>Names and types communicate purpose</td>
+<td>External documentation required to understand usage</td>
+</tr>
+<tr class="odd">
+<td>Cohesion</td>
+<td>Related operations grouped together</td>
+<td>User management and payment in same interface</td>
+</tr>
+</tbody>
+</table>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 20%">
+<col style="width: 25%">
+<col style="width: 28%">
+<col style="width: 25%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Style</th>
+<th>Pattern</th>
+<th>Best For</th>
+<th>Example</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Procedural</td>
+<td>Consumer invokes operations</td>
+<td>Request-response control flow</td>
+<td>REST API, method calls</td>
+</tr>
+<tr class="even">
+<td>Declarative</td>
+<td>Consumer states intent</td>
+<td>Decoupling what from how</td>
+<td>SQL, configuration files</td>
+</tr>
+<tr class="odd">
+<td>Event-based</td>
+<td>Provider emits, consumer reacts</td>
+<td>Async, loose coupling</td>
+<td>Message queues, webhooks</td>
+</tr>
+<tr class="even">
+<td>Stream</td>
+<td>Continuous data flow</td>
+<td>Data pipelines, real-time feeds</td>
+<td>Kafka streams, video feeds</td>
+</tr>
+</tbody>
+</table>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 46%">
+<col style="width: 23%">
+<col style="width: 30%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Versioning Strategy</th>
+<th>Approach</th>
+<th>When to Use</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Additive</td>
+<td>Add new operations without changing existing ones</td>
+<td>Default strategy, always preferred</td>
+</tr>
+<tr class="even">
+<td>Deprecation</td>
+<td>Mark old operations, remove after migration window</td>
+<td>When removing operations is necessary</td>
+</tr>
+<tr class="odd">
+<td>Versioned interfaces</td>
+<td>Maintain old and new versions in parallel</td>
+<td>When consumers cannot migrate synchronously</td>
+</tr>
+</tbody>
+</table>
+<p>The essential knowledge to remember: interfaces determine the quality of a decomposition. Five properties — stability, completeness, minimality, self-documentation, and cohesion — define a good interface. Four styles — procedural, declarative, event-based, and stream — serve different interaction patterns. Interface change must be managed through additive changes (preferred), deprecation, or versioning. Contract testing verifies that both sides of an interface remain aligned as the system evolves. A poor interface undoes the benefits of even the best decomposition.</p>
 
 
 </section>

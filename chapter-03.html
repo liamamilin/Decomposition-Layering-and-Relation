@@ -153,7 +153,7 @@ div.csl-indent {
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./chapter-01.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">2</span>&nbsp; <span class="chapter-title">Why Decompose?</span></span></a>
+ <span class="menu-text"><span class="chapter-number">2</span>&nbsp; <span class="chapter-title">Why Decompose</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
@@ -338,19 +338,9 @@ div.csl-indent {
    
   <ul>
   <li><a href="#the-fragmentation-trap" id="toc-the-fragmentation-trap" class="nav-link active" data-scroll-target="#the-fragmentation-trap"><span class="header-section-number">4.1</span> The Fragmentation Trap</a></li>
-  <li><a href="#signs-of-over-decomposition" id="toc-signs-of-over-decomposition" class="nav-link" data-scroll-target="#signs-of-over-decomposition"><span class="header-section-number">4.2</span> Signs of Over-Decomposition</a>
-  <ul class="collapse">
-  <li><a href="#the-map-becomes-larger-than-the-territory" id="toc-the-map-becomes-larger-than-the-territory" class="nav-link" data-scroll-target="#the-map-becomes-larger-than-the-territory"><span class="header-section-number">4.2.1</span> 1. The Map Becomes Larger Than the Territory</a></li>
-  <li><a href="#interfaces-outnumber-implementations" id="toc-interfaces-outnumber-implementations" class="nav-link" data-scroll-target="#interfaces-outnumber-implementations"><span class="header-section-number">4.2.2</span> 2. Interfaces Outnumber Implementations</a></li>
-  <li><a href="#atomic-obsolescence" id="toc-atomic-obsolescence" class="nav-link" data-scroll-target="#atomic-obsolescence"><span class="header-section-number">4.2.3</span> 3. Atomic Obsolescence</a></li>
-  <li><a href="#the-herding-problem" id="toc-the-herding-problem" class="nav-link" data-scroll-target="#the-herding-problem"><span class="header-section-number">4.2.4</span> 4. The Herding Problem</a></li>
-  </ul></li>
-  <li><a href="#why-over-decomposition-happens" id="toc-why-over-decomposition-happens" class="nav-link" data-scroll-target="#why-over-decomposition-happens"><span class="header-section-number">4.3</span> Why Over-Decomposition Happens</a></li>
-  <li><a href="#the-cost-of-fragmentation" id="toc-the-cost-of-fragmentation" class="nav-link" data-scroll-target="#the-cost-of-fragmentation"><span class="header-section-number">4.4</span> The Cost of Fragmentation</a></li>
-  <li><a href="#the-right-level-of-granularity" id="toc-the-right-level-of-granularity" class="nav-link" data-scroll-target="#the-right-level-of-granularity"><span class="header-section-number">4.5</span> The Right Level of Granularity</a></li>
-  <li><a href="#summary" id="toc-summary" class="nav-link" data-scroll-target="#summary"><span class="header-section-number">4.6</span> Summary</a></li>
-  <li><a href="#key-takeaways" id="toc-key-takeaways" class="nav-link" data-scroll-target="#key-takeaways"><span class="header-section-number">4.7</span> Key Takeaways</a></li>
-  <li><a href="#exercises" id="toc-exercises" class="nav-link" data-scroll-target="#exercises"><span class="header-section-number">4.8</span> Exercises</a></li>
+  <li><a href="#signs-and-causes-of-over-decomposition" id="toc-signs-and-causes-of-over-decomposition" class="nav-link" data-scroll-target="#signs-and-causes-of-over-decomposition"><span class="header-section-number">4.2</span> Signs and Causes of Over-Decomposition</a></li>
+  <li><a href="#costs-and-the-right-level-of-granularity" id="toc-costs-and-the-right-level-of-granularity" class="nav-link" data-scroll-target="#costs-and-the-right-level-of-granularity"><span class="header-section-number">4.3</span> Costs and the Right Level of Granularity</a></li>
+  <li><a href="#chapter-summary" id="toc-chapter-summary" class="nav-link" data-scroll-target="#chapter-summary"><span class="header-section-number">4.4</span> Chapter Summary</a></li>
   </ul>
 </nav>
     </div>
@@ -376,80 +366,71 @@ div.csl-indent {
 </header>
 
 
-<blockquote class="blockquote">
-<p><strong>How excessive splitting destroys coherence and makes the object harder to understand.</strong></p>
-</blockquote>
 <section id="the-fragmentation-trap" class="level2" data-number="4.1">
 <h2 data-number="4.1" class="anchored" data-anchor-id="the-fragmentation-trap"><span class="header-section-number">4.1</span> The Fragmentation Trap</h2>
-<p>If decomposition is good, is more decomposition better? Intuitively, it seems so: finer granularity should give us more precision, more flexibility, more control. But there is a point beyond which further decomposition destroys the value of the decomposition itself. This is the fragmentation trap.</p>
-<p>Fragmentation occurs when an object is divided into so many parts that the parts themselves become unmanageable. The whole is lost. The connections between parts overwhelm the parts themselves. The cost of integration exceeds the cost of comprehension.</p>
+<p>If decomposition is good, is more decomposition better? Intuitively, finer granularity should give more precision, more flexibility, and more control. Yet there is a point beyond which further decomposition destroys the value of the decomposition itself. This is the fragmentation trap.</p>
+<p>Fragmentation occurs when an object is divided into so many parts that the parts themselves become unmanageable. The whole is lost from view. The connections between parts overwhelm the parts themselves. The cost of integration exceeds the cost of comprehension. At this point, decomposition has reversed its purpose: instead of making the object easier to understand, it has made it harder.</p>
+<p>The fragmentation trap is insidious because each individual split seems reasonable. The architect adds one more module, one more abstraction, one more layer, believing each division brings clarity. The problem is cumulative — no single split crosses the threshold, but the sum of many splits does. This is why fragmentation requires deliberate discipline to avoid.</p>
+<p>In summary, fragmentation is decomposition carried beyond the point of usefulness. It is the most common failure mode of otherwise well-intentioned structural thinking. Recognizing fragmentation requires understanding its signs, causes, and costs.</p>
 </section>
-<section id="signs-of-over-decomposition" class="level2" data-number="4.2">
-<h2 data-number="4.2" class="anchored" data-anchor-id="signs-of-over-decomposition"><span class="header-section-number">4.2</span> Signs of Over-Decomposition</h2>
-<p>How do you know when you have fragmented an object? Look for these warning signs:</p>
-<section id="the-map-becomes-larger-than-the-territory" class="level3" data-number="4.2.1">
-<h3 data-number="4.2.1" class="anchored" data-anchor-id="the-map-becomes-larger-than-the-territory"><span class="header-section-number">4.2.1</span> 1. The Map Becomes Larger Than the Territory</h3>
-<p>When the documentation of the decomposition — the list of components, their interfaces, and their dependencies — is larger and more complex than the original undivided object, the decomposition has failed its purpose. The cure has become worse than the disease.</p>
+<section id="signs-and-causes-of-over-decomposition" class="level2" data-number="4.2">
+<h2 data-number="4.2" class="anchored" data-anchor-id="signs-and-causes-of-over-decomposition"><span class="header-section-number">4.2</span> Signs and Causes of Over-Decomposition</h2>
+<p>Four warning signs indicate that over-decomposition has occurred. The first sign is when the map becomes larger than the territory — the documentation of components, interfaces, and dependencies exceeds the original undivided object in size and complexity. The cure has become worse than the disease. If understanding how the parts fit together requires more effort than understanding the original whole, the decomposition has failed.</p>
+<p>The second sign is when interfaces outnumber implementations. In a well-decomposed system, each component has a small number of connections to other components. When the number of interfaces and dependencies exceeds the number of components, coordination overhead has consumed the savings from decomposition. The third sign is atomic obsolescence, where components become so fine-grained that they cannot exist independently. Each tiny component depends on a web of other tiny components, defeating the purpose of modularity. The fourth sign is the herding problem, where modifying any behavior requires changes to dozens of components. Good decomposition isolates change; over-decomposition distributes change across many components.</p>
+<p>Understanding these signs is only half the picture. Over-decomposition also has identifiable causes. The purity reflex drives architects to split components that are better kept together in pursuit of a perfectly clean decomposition where every component has exactly one responsibility. The anticipation trap causes decomposing for future needs that never materialize, adding boundaries that serve no current purpose but add complexity. The organizational mirror, described by Conway’s Law <span class="citation" data-cites="conway1968">(<a href="references.html#ref-conway1968" role="doc-biblioref">Conway 1968</a>)</span>, causes system decompositions to follow organizational structures: when a team splits into smaller groups, the system tends to be split into smaller components regardless of whether the system benefits.</p>
+<p>In summary, over-decomposition is detectable through four signs and attributable to three causes. Recognizing these patterns is the first step toward avoiding fragmentation.</p>
 </section>
-<section id="interfaces-outnumber-implementations" class="level3" data-number="4.2.2">
-<h3 data-number="4.2.2" class="anchored" data-anchor-id="interfaces-outnumber-implementations"><span class="header-section-number">4.2.2</span> 2. Interfaces Outnumber Implementations</h3>
-<p>In a well-decomposed system, each component has a small number of well-defined connections to other components. When the number of interfaces and dependencies exceeds the number of components, the decomposition has created more coordination overhead than it has saved in complexity reduction.</p>
+<section id="costs-and-the-right-level-of-granularity" class="level2" data-number="4.3">
+<h2 data-number="4.3" class="anchored" data-anchor-id="costs-and-the-right-level-of-granularity"><span class="header-section-number">4.3</span> Costs and the Right Level of Granularity</h2>
+<p>Fragmentation exacts four distinct costs. The cognitive cost arises because the mind must keep track of more components, more interfaces, and more relationships. The performance cost arises from increased communication between components, which is slower than communication within components. The coordination cost arises when changes that cross component boundaries require coordination between component owners. The integration cost arises from the increased effort to assemble fragmented parts into a working whole.</p>
+<p>Given these costs, how fine should a decomposition be? The answer is contextual but follows three guidelines. First, decompose until the components are understandable, then stop. If a component fits in your head, it is small enough — there is no benefit to further subdivision. Second, decompose until the cost of splitting another component exceeds the benefit. This is the economic optimum, and it varies by domain, team size, and system maturity. Third, decompose to match the natural boundaries of the object, not the convenience of the decomposer. When these guidelines conflict, the natural boundaries should take precedence, as they are the most stable over time.</p>
+<p>In summary, the right level of granularity balances the benefits of decomposition against its costs. The guidelines of understandability, economic optimality, and natural boundaries provide a framework for making this judgment. When in doubt, err on the side of fewer, larger components — it is easier to split a component later than to merge components that should never have been separated.</p>
 </section>
-<section id="atomic-obsolescence" class="level3" data-number="4.2.3">
-<h3 data-number="4.2.3" class="anchored" data-anchor-id="atomic-obsolescence"><span class="header-section-number">4.2.3</span> 3. Atomic Obsolescence</h3>
-<p>When components become so fine-grained that they cannot exist independently — each tiny component depends on a web of other tiny components to do anything useful — the decomposition has reached the point of diminishing returns. Microservices architectures sometimes exhibit this problem when services are split too finely.</p>
-</section>
-<section id="the-herding-problem" class="level3" data-number="4.2.4">
-<h3 data-number="4.2.4" class="anchored" data-anchor-id="the-herding-problem"><span class="header-section-number">4.2.4</span> 4. The Herding Problem</h3>
-<p>When modifying any behavior requires changes to dozens of components, the decomposition has become a hindrance rather than a help. Good decomposition isolates change. Over-decomposition distributes change across many components.</p>
-</section>
-</section>
-<section id="why-over-decomposition-happens" class="level2" data-number="4.3">
-<h2 data-number="4.3" class="anchored" data-anchor-id="why-over-decomposition-happens"><span class="header-section-number">4.3</span> Why Over-Decomposition Happens</h2>
-<p>Over-decomposition does not happen accidentally. It is driven by recognizable forces:</p>
-<p><strong>The purity reflex.</strong> The desire for a “pure” decomposition — one where every component has exactly one responsibility — can drive architects to split components that, in practice, are better kept together. A function that does two closely related things may be better left undivided than split into two functions that are always used together.</p>
-<p><strong>The anticipation trap.</strong> Decomposing for future needs that never materialize. The assumption that “we might need to swap this component someday” leads to boundaries that serve no current purpose but add complexity.</p>
-<p><strong>The organizational mirror.</strong> Conway’s Law states that organizations design systems that mirror their communication structures <span class="citation" data-cites="conway1968">(<a href="references.html#ref-conway1968" role="doc-biblioref">Conway 1968</a>)</span>. When a team is reorganized into smaller groups, the system tends to be decomposed into smaller components, regardless of whether the system benefits from further decomposition.</p>
-</section>
-<section id="the-cost-of-fragmentation" class="level2" data-number="4.4">
-<h2 data-number="4.4" class="anchored" data-anchor-id="the-cost-of-fragmentation"><span class="header-section-number">4.4</span> The Cost of Fragmentation</h2>
-<p>Fragmentation exacts real costs:</p>
-<ul>
-<li><strong>Cognitive cost.</strong> The human mind must keep track of more components, more interfaces, more relationships.</li>
-<li><strong>Performance cost.</strong> In software systems, communication between components is slower than communication within components.</li>
-<li><strong>Coordination cost.</strong> Changes that cross component boundaries require coordination between component owners.</li>
-<li><strong>Integration cost.</strong> The effort to assemble parts into a working whole increases with the number of parts.</li>
-</ul>
-</section>
-<section id="the-right-level-of-granularity" class="level2" data-number="4.5">
-<h2 data-number="4.5" class="anchored" data-anchor-id="the-right-level-of-granularity"><span class="header-section-number">4.5</span> The Right Level of Granularity</h2>
-<p>How fine should a decomposition be? The answer is contextual, but there are guidelines:</p>
-<ul>
-<li><strong>Decompose until the components are understandable, then stop.</strong> If a component fits in your head, it is small enough.</li>
-<li><strong>Decompose until the cost of splitting another component exceeds the benefit.</strong> This is the economic optimum.</li>
-<li><strong>Decompose to match the natural boundaries of the object, not the convenience of the decomposer.</strong></li>
-</ul>
-</section>
-<section id="summary" class="level2" data-number="4.6">
-<h2 data-number="4.6" class="anchored" data-anchor-id="summary"><span class="header-section-number">4.6</span> Summary</h2>
-<p>Over-decomposition leads to fragmentation. Fragmentation destroys the coherence that decomposition is meant to preserve. The signs are clear: the map larger than the territory, interfaces outnumbering implementations, atomic obsolescence, and the herding problem. The antidote is restraint: decompose only as far as necessary, and always with the whole in view.</p>
-</section>
-<section id="key-takeaways" class="level2" data-number="4.7">
-<h2 data-number="4.7" class="anchored" data-anchor-id="key-takeaways"><span class="header-section-number">4.7</span> Key Takeaways</h2>
-<ul>
-<li>More decomposition is not always better; beyond a point, it destroys value.</li>
-<li>Signs of fragmentation include: excessive interfaces, atomic obsolescence, and the herding problem.</li>
-<li>Over-decomposition is driven by the purity reflex, the anticipation trap, and organizational structures.</li>
-<li>The right level of granularity is the smallest number of components that makes each component understandable.</li>
-</ul>
-</section>
-<section id="exercises" class="level2" data-number="4.8">
-<h2 data-number="4.8" class="anchored" data-anchor-id="exercises"><span class="header-section-number">4.8</span> Exercises</h2>
-<ol type="1">
-<li>Find a system that has been over-decomposed. What are the symptoms? What would you reunite?</li>
-<li>Apply the “map larger than territory” test to a system you work with. Is the documentation simpler or more complex than the system itself?</li>
-<li>Consider a component you have thought about splitting. What would be the cost of not splitting it? What would be the cost of splitting it? Which is larger?</li>
-</ol>
+<section id="chapter-summary" class="level2" data-number="4.4">
+<h2 data-number="4.4" class="anchored" data-anchor-id="chapter-summary"><span class="header-section-number">4.4</span> Chapter Summary</h2>
+<p>Over-decomposition and fragmentation represent the failure mode of excessive division. The following table consolidates the essential knowledge from this chapter.</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 31%">
+<col style="width: 41%">
+<col style="width: 27%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Concept</th>
+<th>Key Insight</th>
+<th>Action</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Fragmentation trap</td>
+<td>Beyond a point, decomposition destroys value</td>
+<td>Recognize the cumulative nature of the problem</td>
+</tr>
+<tr class="even">
+<td>Four warning signs</td>
+<td>Map &gt; territory, interfaces &gt; implementations, atomic obsolescence, herding problem</td>
+<td>Check for these signs regularly during decomposition</td>
+</tr>
+<tr class="odd">
+<td>Three causes</td>
+<td>Purity reflex, anticipation trap, organizational mirror</td>
+<td>Be aware of these psychological and organizational drivers</td>
+</tr>
+<tr class="even">
+<td>Four costs</td>
+<td>Cognitive, performance, coordination, integration</td>
+<td>Weigh these against the benefits before further splitting</td>
+</tr>
+<tr class="odd">
+<td>Granularity guidelines</td>
+<td>Understandable components, economic optimum, natural boundaries</td>
+<td>Stop when components are understandable; split no further</td>
+</tr>
+</tbody>
+</table>
+<p>The essential knowledge to remember: more decomposition is not always better. The four warning signs — map larger than territory, interfaces outnumbering implementations, atomic obsolescence, and the herding problem — indicate that fragmentation has occurred. The three drivers — purity reflex, anticipation trap, and organizational mirror — explain why it happens despite good intentions. The right level of granularity is the smallest number of components that makes each component independently understandable. When in doubt, decompose less, not more.</p>
 
 
 <div id="refs" class="references csl-bib-body hanging-indent" role="list" style="display: none">

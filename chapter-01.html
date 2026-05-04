@@ -7,7 +7,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
 
-<title>2&nbsp; Why Decompose? – Decomposition, Layering, and Relation</title>
+<title>2&nbsp; Why Decompose – Decomposition, Layering, and Relation</title>
 <style>
 /* Default styles provided by pandoc.
 ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
@@ -104,7 +104,7 @@ div.csl-indent {
       <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
         <i class="bi bi-layout-text-sidebar-reverse"></i>
       </button>
-        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./chapter-01.html">Part I — Decomposition</a></li><li class="breadcrumb-item"><a href="./chapter-01.html"><span class="chapter-number">2</span>&nbsp; <span class="chapter-title">Why Decompose?</span></a></li></ol></nav>
+        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./chapter-01.html">Part I — Decomposition</a></li><li class="breadcrumb-item"><a href="./chapter-01.html"><span class="chapter-number">2</span>&nbsp; <span class="chapter-title">Why Decompose</span></a></li></ol></nav>
         <a class="flex-grow-1" role="navigation" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
         </a>
       <button type="button" class="btn quarto-search-button" aria-label="Search" onclick="window.quartoOpenSearch();">
@@ -153,7 +153,7 @@ div.csl-indent {
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./chapter-01.html" class="sidebar-item-text sidebar-link active">
- <span class="menu-text"><span class="chapter-number">2</span>&nbsp; <span class="chapter-title">Why Decompose?</span></span></a>
+ <span class="menu-text"><span class="chapter-number">2</span>&nbsp; <span class="chapter-title">Why Decompose</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
@@ -337,28 +337,19 @@ div.csl-indent {
     <h2 id="toc-title">Table of contents</h2>
    
   <ul>
-  <li><a href="#the-problem-of-wholes" id="toc-the-problem-of-wholes" class="nav-link active" data-scroll-target="#the-problem-of-wholes"><span class="header-section-number">2.1</span> The Problem of Wholes</a></li>
-  <li><a href="#why-we-decompose" id="toc-why-we-decompose" class="nav-link" data-scroll-target="#why-we-decompose"><span class="header-section-number">2.2</span> Why We Decompose</a>
-  <ul class="collapse">
-  <li><a href="#cognitive-accessibility" id="toc-cognitive-accessibility" class="nav-link" data-scroll-target="#cognitive-accessibility"><span class="header-section-number">2.2.1</span> 1. Cognitive Accessibility</a></li>
-  <li><a href="#parallel-work" id="toc-parallel-work" class="nav-link" data-scroll-target="#parallel-work"><span class="header-section-number">2.2.2</span> 2. Parallel Work</a></li>
-  <li><a href="#error-isolation" id="toc-error-isolation" class="nav-link" data-scroll-target="#error-isolation"><span class="header-section-number">2.2.3</span> 3. Error Isolation</a></li>
-  <li><a href="#reuse-and-substitution" id="toc-reuse-and-substitution" class="nav-link" data-scroll-target="#reuse-and-substitution"><span class="header-section-number">2.2.4</span> 4. Reuse and Substitution</a></li>
-  </ul></li>
-  <li><a href="#the-cost-of-decomposition" id="toc-the-cost-of-decomposition" class="nav-link" data-scroll-target="#the-cost-of-decomposition"><span class="header-section-number">2.3</span> The Cost of Decomposition</a></li>
-  <li><a href="#when-decomposition-is-necessary" id="toc-when-decomposition-is-necessary" class="nav-link" data-scroll-target="#when-decomposition-is-necessary"><span class="header-section-number">2.4</span> When Decomposition Is Necessary</a></li>
-  <li><a href="#summary" id="toc-summary" class="nav-link" data-scroll-target="#summary"><span class="header-section-number">2.5</span> Summary</a></li>
-  <li><a href="#key-takeaways" id="toc-key-takeaways" class="nav-link" data-scroll-target="#key-takeaways"><span class="header-section-number">2.6</span> Key Takeaways</a></li>
-  <li><a href="#exercises" id="toc-exercises" class="nav-link" data-scroll-target="#exercises"><span class="header-section-number">2.7</span> Exercises</a></li>
+  <li><a href="#the-cognitive-necessity-of-decomposition" id="toc-the-cognitive-necessity-of-decomposition" class="nav-link active" data-scroll-target="#the-cognitive-necessity-of-decomposition"><span class="header-section-number">2.1</span> The Cognitive Necessity of Decomposition</a></li>
+  <li><a href="#the-four-benefits-of-decomposition" id="toc-the-four-benefits-of-decomposition" class="nav-link" data-scroll-target="#the-four-benefits-of-decomposition"><span class="header-section-number">2.2</span> The Four Benefits of Decomposition</a></li>
+  <li><a href="#costs-thresholds-and-judgment" id="toc-costs-thresholds-and-judgment" class="nav-link" data-scroll-target="#costs-thresholds-and-judgment"><span class="header-section-number">2.3</span> Costs, Thresholds, and Judgment</a></li>
+  <li><a href="#chapter-summary" id="toc-chapter-summary" class="nav-link" data-scroll-target="#chapter-summary"><span class="header-section-number">2.4</span> Chapter Summary</a></li>
   </ul>
 </nav>
     </div>
 <!-- main -->
 <main class="content" id="quarto-document-content">
 
-<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./chapter-01.html">Part I — Decomposition</a></li><li class="breadcrumb-item"><a href="./chapter-01.html"><span class="chapter-number">2</span>&nbsp; <span class="chapter-title">Why Decompose?</span></a></li></ol></nav>
+<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./chapter-01.html">Part I — Decomposition</a></li><li class="breadcrumb-item"><a href="./chapter-01.html"><span class="chapter-number">2</span>&nbsp; <span class="chapter-title">Why Decompose</span></a></li></ol></nav>
 <div class="quarto-title">
-<h1 class="title"><span class="chapter-number">2</span>&nbsp; <span class="chapter-title">Why Decompose?</span></h1>
+<h1 class="title"><span class="chapter-number">2</span>&nbsp; <span class="chapter-title">Why Decompose</span></h1>
 </div>
 
 
@@ -375,65 +366,74 @@ div.csl-indent {
 </header>
 
 
-<blockquote class="blockquote">
-<p><strong>How decomposition turns overwhelming complexity into workable units.</strong></p>
-</blockquote>
-<section id="the-problem-of-wholes" class="level2" data-number="2.1">
-<h2 data-number="2.1" class="anchored" data-anchor-id="the-problem-of-wholes"><span class="header-section-number">2.1</span> The Problem of Wholes</h2>
-<p>Every complex object presents a challenge: it is too large to grasp all at once. The human mind can hold only a limited number of distinct elements in working memory — roughly seven, according to Miller’s classic formulation <span class="citation" data-cites="miller1956">(<a href="references.html#ref-miller1956" role="doc-biblioref">Miller 1956</a>)</span>. When an object exceeds this capacity, we cannot reason about it directly. We must reduce it.</p>
-<p>Decomposition is the most basic form of reduction. It takes a single, unmanageable whole and replaces it with multiple, manageable parts. The whole becomes a set of components; the single problem becomes a collection of smaller problems; the monolithic task becomes a sequence of subtasks.</p>
+<section id="the-cognitive-necessity-of-decomposition" class="level2" data-number="2.1">
+<h2 data-number="2.1" class="anchored" data-anchor-id="the-cognitive-necessity-of-decomposition"><span class="header-section-number">2.1</span> The Cognitive Necessity of Decomposition</h2>
+<p>Every complex object presents a fundamental challenge: it is too large to grasp all at once. The human mind can hold only a limited number of distinct elements in working memory — approximately seven, according to Miller’s classic formulation <span class="citation" data-cites="miller1956">(<a href="references.html#ref-miller1956" role="doc-biblioref">Miller 1956</a>)</span>. When an object exceeds this capacity, direct reasoning becomes impossible. We must reduce it.</p>
+<p>Decomposition is the most basic form of reduction. It replaces a single, unmanageable whole with multiple, manageable parts. The whole becomes a set of components; the single problem becomes a collection of smaller problems; the monolithic task becomes a sequence of subtasks. This transformation is not merely convenient — it is cognitively necessary whenever the object of analysis exceeds our mental capacity.</p>
+<p>The necessity of decomposition extends beyond individual cognition. Organizations, engineering teams, and scientific communities all rely on decomposition to distribute understanding across multiple minds. No single person comprehends every circuit in a modern microprocessor, yet the chip is designed, manufactured, and deployed through the coordinated efforts of thousands of specialists, each responsible for a decomposed part of the whole.</p>
+<p>In summary, decomposition is not optional when facing complexity. It is the primary strategy by which we bring objects within the reach of human cognition, whether for a single analyst or a distributed team.</p>
 </section>
-<section id="why-we-decompose" class="level2" data-number="2.2">
-<h2 data-number="2.2" class="anchored" data-anchor-id="why-we-decompose"><span class="header-section-number">2.2</span> Why We Decompose</h2>
-<p>There are four fundamental reasons to decompose:</p>
-<section id="cognitive-accessibility" class="level3" data-number="2.2.1">
-<h3 data-number="2.2.1" class="anchored" data-anchor-id="cognitive-accessibility"><span class="header-section-number">2.2.1</span> 1. Cognitive Accessibility</h3>
-<p>An object that cannot be held in mind cannot be understood, analyzed, or modified. Decomposition brings an object within the reach of human cognition by reducing the amount of information that must be considered at one time.</p>
-<p>Consider a software system consisting of one million lines of code. No human can read one million lines and understand the system. But a developer can understand a module of five thousand lines, and within that module, a function of fifty lines. Decomposition makes the system cognitively accessible by creating nested levels of detail, each level small enough to grasp.</p>
+<section id="the-four-benefits-of-decomposition" class="level2" data-number="2.2">
+<h2 data-number="2.2" class="anchored" data-anchor-id="the-four-benefits-of-decomposition"><span class="header-section-number">2.2</span> The Four Benefits of Decomposition</h2>
+<p>Decomposition serves four distinct purposes, each addressing a different dimension of complexity. Understanding these benefits helps us recognize when decomposition is appropriate and what form it should take.</p>
+<p>The first benefit is <strong>cognitive accessibility</strong>. An object that cannot be held in mind cannot be understood, analyzed, or modified. Decomposition brings an object within reach by reducing the information that must be considered at any one time. Consider a software system of one million lines of code: no human can read and understand the entire codebase. Yet a developer can understand a module of five thousand lines and, within that module, a function of fifty lines. Decomposition creates nested levels of detail, each small enough to grasp.</p>
+<p>The second benefit is <strong>parallel work</strong>. When an object is decomposed into independent parts, those parts can be worked on simultaneously. A team of ten architects can design ten components at once — but only if the decomposition correctly identifies independent units. This principle underlies modular design in engineering, parallel processing in computing, and division of labor in organizations. The quality of the decomposition directly determines the degree of parallelism achievable.</p>
+<p>The third benefit is <strong>error isolation</strong>. In a decomposed system, faults can be contained. A bug in one module does not crash the entire application. A failure in one department does not shut down the entire organization. Decomposition creates boundaries that limit the propagation of errors, making systems more robust and easier to debug. This containment property is one of the strongest arguments for decomposition in safety-critical systems.</p>
+<p>The fourth benefit is <strong>reuse and substitution</strong>. When components are well-defined, they can be reused in different contexts or replaced without affecting the rest of the system. A database module can be swapped from one engine to another if the decomposition has properly isolated the database interface. This substitutability is the foundation of component-based engineering and a primary driver of productivity in mature engineering disciplines.</p>
+<p>In summary, these four benefits — cognitive accessibility, parallel work, error isolation, and reuse and substitution — form the primary motivations for decomposition. Each addresses a specific challenge of complexity, and together they provide the rationale for decomposing almost any large object.</p>
 </section>
-<section id="parallel-work" class="level3" data-number="2.2.2">
-<h3 data-number="2.2.2" class="anchored" data-anchor-id="parallel-work"><span class="header-section-number">2.2.2</span> 2. Parallel Work</h3>
-<p>When an object is decomposed into independent parts, those parts can be worked on simultaneously. A team of ten architects can design ten components at once — but only if the decomposition correctly identifies independent units. This is the principle behind modular design in engineering, parallel processing in computing, and division of labor in organizations.</p>
+<section id="costs-thresholds-and-judgment" class="level2" data-number="2.3">
+<h2 data-number="2.3" class="anchored" data-anchor-id="costs-thresholds-and-judgment"><span class="header-section-number">2.3</span> Costs, Thresholds, and Judgment</h2>
+<p>Decomposition is not free. Every division creates a boundary, and every boundary introduces coordination cost. The parts must be integrated, interfaces must be defined, and dependencies must be managed. These costs must be weighed against the benefits.</p>
+<p>The key economic insight is that decomposition has diminishing returns. The first few divisions — splitting a monolith into a handful of modules — usually produce large gains in understandability and maintainability. Further subdivision produces smaller gains, and eventually negative returns, as the cost of managing the parts exceeds the benefit of having smaller pieces. The optimal point varies by context.</p>
+<p>A useful decision rule is to decompose only when the cost of understanding the whole exceeds the cost of managing the parts. This threshold depends on several factors: the complexity of the domain, the size of the team, the required reliability, and the rate of change. A surgeon decomposes a procedure into steps not because the procedure is too large to understand, but because the cost of error is high and each step must be verified independently. A novelist decomposes a book into chapters not because a novel exceeds cognitive capacity, but because the reader needs resting points for comprehension and reflection.</p>
+<p>In summary, decomposition requires judgment. The benefits of accessibility, parallelism, isolation, and reuse must be balanced against the costs of coordination, interface management, and integration. The art lies not in dividing, but in dividing well — only as far as necessary, and always with the whole in view.</p>
 </section>
-<section id="error-isolation" class="level3" data-number="2.2.3">
-<h3 data-number="2.2.3" class="anchored" data-anchor-id="error-isolation"><span class="header-section-number">2.2.3</span> 3. Error Isolation</h3>
-<p>In a decomposed system, faults can be contained. A bug in one module does not crash the entire application. A failure in one department does not shut down the entire organization. Decomposition creates boundaries that limit the propagation of errors, making systems more robust and easier to debug.</p>
-</section>
-<section id="reuse-and-substitution" class="level3" data-number="2.2.4">
-<h3 data-number="2.2.4" class="anchored" data-anchor-id="reuse-and-substitution"><span class="header-section-number">2.2.4</span> 4. Reuse and Substitution</h3>
-<p>When components are well-defined, they can be reused in different contexts or replaced without affecting the rest of the system. A database module can be swapped from PostgreSQL to MySQL if the decomposition has properly isolated the database interface. This substitutability is the foundation of component-based engineering.</p>
-</section>
-</section>
-<section id="the-cost-of-decomposition" class="level2" data-number="2.3">
-<h2 data-number="2.3" class="anchored" data-anchor-id="the-cost-of-decomposition"><span class="header-section-number">2.3</span> The Cost of Decomposition</h2>
-<p>Decomposition is not free. Every division creates a boundary, and every boundary introduces coordination cost. The parts must be integrated. Interfaces must be defined. Dependencies must be managed. The benefits of decomposition must be weighed against these costs.</p>
-<p>The key insight is that decomposition has diminishing returns. The first few divisions — splitting a monolith into a handful of modules — usually produce large gains in understandability and maintainability. Further subdivision produces smaller gains, and eventually negative returns, as the cost of managing the parts exceeds the benefit of having smaller pieces.</p>
-</section>
-<section id="when-decomposition-is-necessary" class="level2" data-number="2.4">
-<h2 data-number="2.4" class="anchored" data-anchor-id="when-decomposition-is-necessary"><span class="header-section-number">2.4</span> When Decomposition Is Necessary</h2>
-<p>Decomposition is not always needed. For simple objects — a single function, a short document, a small team — the cost of decomposition exceeds the benefit. The rule of thumb is: <strong>decompose when the cost of understanding the whole exceeds the cost of managing the parts.</strong></p>
-<p>This threshold varies by context. A surgeon decomposes a procedure into steps not because the procedure is technically too large, but because the cost of error is high and each step must be verified. A novelist decomposes a book into chapters not because a novel exceeds cognitive capacity, but because the reader needs resting points.</p>
-</section>
-<section id="summary" class="level2" data-number="2.5">
-<h2 data-number="2.5" class="anchored" data-anchor-id="summary"><span class="header-section-number">2.5</span> Summary</h2>
-<p>Decomposition transforms the unmanageable into the manageable. It makes complexity accessible, enables parallel work, isolates errors, and supports reuse. But it carries costs — coordination, interface definition, dependency management — that must be justified by the benefits. The art of decomposition lies not in dividing, but in dividing well.</p>
-</section>
-<section id="key-takeaways" class="level2" data-number="2.6">
-<h2 data-number="2.6" class="anchored" data-anchor-id="key-takeaways"><span class="header-section-number">2.6</span> Key Takeaways</h2>
-<ul>
-<li>Decomposition is a cognitive necessity for objects that exceed working memory.</li>
-<li>The four benefits of decomposition are accessibility, parallelism, isolation, and reusability.</li>
-<li>Every decomposition introduces coordination costs that must be justified.</li>
-<li>Decompose only when the cost of understanding the whole exceeds the cost of managing the parts.</li>
-</ul>
-</section>
-<section id="exercises" class="level2" data-number="2.7">
-<h2 data-number="2.7" class="anchored" data-anchor-id="exercises"><span class="header-section-number">2.7</span> Exercises</h2>
-<ol type="1">
-<li>Identify a complex object in your work (a system, a document, a process). How is it currently decomposed? What are the parts?</li>
-<li>For the same object, imagine a different decomposition. What would change?</li>
-<li>Find an example where decomposition has been over-applied — where the parts have become so numerous that the whole is harder to understand, not easier.</li>
-</ol>
+<section id="chapter-summary" class="level2" data-number="2.4">
+<h2 data-number="2.4" class="anchored" data-anchor-id="chapter-summary"><span class="header-section-number">2.4</span> Chapter Summary</h2>
+<p>Decomposition is the foundational operation for managing complexity. The following table summarizes the essential concepts from this chapter that every reader must internalize.</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 20%">
+<col style="width: 29%">
+<col style="width: 50%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Concept</th>
+<th>Core Insight</th>
+<th>Practical Implication</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Cognitive limit</td>
+<td>Working memory holds ~7 elements</td>
+<td>Decompose any object that exceeds this capacity</td>
+</tr>
+<tr class="even">
+<td>Four benefits</td>
+<td>Accessibility, parallelism, isolation, reuse</td>
+<td>Evaluate which benefit applies to your context before decomposing</td>
+</tr>
+<tr class="odd">
+<td>Coordination cost</td>
+<td>Every boundary introduces overhead</td>
+<td>Decompose only when the benefit exceeds the cost</td>
+</tr>
+<tr class="even">
+<td>Decision rule</td>
+<td>Decompose when understanding the whole costs more than managing the parts</td>
+<td>Apply this rule before every decomposition decision</td>
+</tr>
+<tr class="odd">
+<td>Diminishing returns</td>
+<td>First divisions yield large gains; later divisions yield less</td>
+<td>Stop decomposing when the marginal benefit turns negative</td>
+</tr>
+</tbody>
+</table>
+<p>The essential knowledge to remember: decomposition transforms the unmanageable into the manageable, but it carries costs that must be justified. The four benefits — cognitive accessibility, parallel work, error isolation, and reuse and substitution — provide the rationale. The decision rule — decompose when understanding the whole costs more than managing the parts — provides the discipline. Decomposition is not an end in itself; it is a means to the end of making complexity tractable.</p>
 
 
 <div id="refs" class="references csl-bib-body hanging-indent" role="list" style="display: none">

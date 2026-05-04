@@ -134,7 +134,7 @@ ul.task-list li input[type="checkbox"] {
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./chapter-01.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">2</span>&nbsp; <span class="chapter-title">Why Decompose?</span></span></a>
+ <span class="menu-text"><span class="chapter-number">2</span>&nbsp; <span class="chapter-title">Why Decompose</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
@@ -319,19 +319,9 @@ ul.task-list li input[type="checkbox"] {
    
   <ul>
   <li><a href="#the-network-of-dependencies" id="toc-the-network-of-dependencies" class="nav-link active" data-scroll-target="#the-network-of-dependencies"><span class="header-section-number">15.1</span> The Network of Dependencies</a></li>
-  <li><a href="#creating-a-dependency-map" id="toc-creating-a-dependency-map" class="nav-link" data-scroll-target="#creating-a-dependency-map"><span class="header-section-number">15.2</span> Creating a Dependency Map</a></li>
-  <li><a href="#visual-conventions" id="toc-visual-conventions" class="nav-link" data-scroll-target="#visual-conventions"><span class="header-section-number">15.3</span> Visual Conventions</a></li>
-  <li><a href="#example-dependency-map-for-a-web-application" id="toc-example-dependency-map-for-a-web-application" class="nav-link" data-scroll-target="#example-dependency-map-for-a-web-application"><span class="header-section-number">15.4</span> Example: Dependency Map for a Web Application</a></li>
-  <li><a href="#advanced-layered-dependency-map" id="toc-advanced-layered-dependency-map" class="nav-link" data-scroll-target="#advanced-layered-dependency-map"><span class="header-section-number">15.5</span> Advanced: Layered Dependency Map</a></li>
-  <li><a href="#dependency-map-anti-patterns" id="toc-dependency-map-anti-patterns" class="nav-link" data-scroll-target="#dependency-map-anti-patterns"><span class="header-section-number">15.6</span> Dependency Map Anti-Patterns</a>
-  <ul class="collapse">
-  <li><a href="#the-bowling-ball" id="toc-the-bowling-ball" class="nav-link" data-scroll-target="#the-bowling-ball"><span class="header-section-number">15.6.1</span> The Bowling Ball</a></li>
-  <li><a href="#the-feedback-loop" id="toc-the-feedback-loop" class="nav-link" data-scroll-target="#the-feedback-loop"><span class="header-section-number">15.6.2</span> The Feedback Loop</a></li>
-  <li><a href="#the-starfish" id="toc-the-starfish" class="nav-link" data-scroll-target="#the-starfish"><span class="header-section-number">15.6.3</span> The Starfish</a></li>
-  </ul></li>
-  <li><a href="#summary" id="toc-summary" class="nav-link" data-scroll-target="#summary"><span class="header-section-number">15.7</span> Summary</a></li>
-  <li><a href="#key-takeaways" id="toc-key-takeaways" class="nav-link" data-scroll-target="#key-takeaways"><span class="header-section-number">15.8</span> Key Takeaways</a></li>
-  <li><a href="#exercises" id="toc-exercises" class="nav-link" data-scroll-target="#exercises"><span class="header-section-number">15.9</span> Exercises</a></li>
+  <li><a href="#creating-and-analyzing-a-dependency-map" id="toc-creating-and-analyzing-a-dependency-map" class="nav-link" data-scroll-target="#creating-and-analyzing-a-dependency-map"><span class="header-section-number">15.2</span> Creating and Analyzing a Dependency Map</a></li>
+  <li><a href="#anti-patterns-in-dependency-maps" id="toc-anti-patterns-in-dependency-maps" class="nav-link" data-scroll-target="#anti-patterns-in-dependency-maps"><span class="header-section-number">15.3</span> Anti-Patterns in Dependency Maps</a></li>
+  <li><a href="#chapter-summary" id="toc-chapter-summary" class="nav-link" data-scroll-target="#chapter-summary"><span class="header-section-number">15.4</span> Chapter Summary</a></li>
   </ul>
 </nav>
     </div>
@@ -357,113 +347,130 @@ ul.task-list li input[type="checkbox"] {
 </header>
 
 
-<blockquote class="blockquote">
-<p><strong>How to represent what supports, constrains, or produces what.</strong></p>
-</blockquote>
 <section id="the-network-of-dependencies" class="level2" data-number="15.1">
 <h2 data-number="15.1" class="anchored" data-anchor-id="the-network-of-dependencies"><span class="header-section-number">15.1</span> The Network of Dependencies</h2>
-<p>While the whole-part map shows containment, the dependency map shows influence. It answers: what does each component need from other components to function? What components are affected if a given component changes?</p>
-<p>A dependency map is a directed graph: nodes are components, arrows are dependencies. The arrow points FROM the dependent TO the dependency. Component A → Component B means “A depends on B.”</p>
+<p>While the whole-part map shows containment, the dependency map shows influence. It answers two critical questions: what does each component need from other components to function, and what components are affected if a given component changes?</p>
+<p>A dependency map is a directed graph where nodes are components and arrows are dependencies. The arrow points from the dependent to the dependency: component A pointing to component B means that A depends on B. This directional convention is important because it makes the flow of influence explicit and analyzable.</p>
+<p>The dependency map reveals the hidden skeleton of a system. While the whole-part map shows what belongs together, the dependency map shows what depends on what. Together, they provide a complete picture: the whole-part map reveals anatomy, and the dependency map reveals circulation. One without the other gives an incomplete understanding.</p>
+<p>In summary, the dependency map is a directed graph that reveals the network of influence between components. It complements the whole-part map by showing what depends on what, rather than what contains what.</p>
 </section>
-<section id="creating-a-dependency-map" class="level2" data-number="15.2">
-<h2 data-number="15.2" class="anchored" data-anchor-id="creating-a-dependency-map"><span class="header-section-number">15.2</span> Creating a Dependency Map</h2>
-<p><strong>Step 1 — List the Components</strong> Start with the components from your whole-part map. You do not need every leaf of the tree — group related leaf components into the nodes of the dependency map.</p>
-<p><strong>Step 2 — Identify Dependencies</strong> For each component, ask: what other components must exist and operate correctly for this component to function? Use the dependency types from Chapter 11: compile-time, runtime, semantic, temporal, resource.</p>
-<p><strong>Step 3 — Draw the Graph</strong> Place the most-independent components at the bottom. Draw arrows upward from dependencies to dependents. The ideal result is a directed acyclic graph flowing upward.</p>
-<p><strong>Step 4 — Analyze the Graph</strong> Look for: - <strong>Roots</strong>: Components with no outgoing dependencies. These are the foundation. - <strong>Leaves</strong>: Components with no incoming dependencies. These are the highest-level users. - <strong>Cycles</strong>: Groups of components that depend on each other. These need resolution. - <strong>Hubs</strong>: Components with many incoming or outgoing edges.</p>
+<section id="creating-and-analyzing-a-dependency-map" class="level2" data-number="15.2">
+<h2 data-number="15.2" class="anchored" data-anchor-id="creating-and-analyzing-a-dependency-map"><span class="header-section-number">15.2</span> Creating and Analyzing a Dependency Map</h2>
+<p>Creating a dependency map follows four steps. First, list the components from the whole-part map, grouping related leaf components into nodes for the dependency map — not every leaf of the decomposition tree needs to be a separate node. Second, identify dependencies by asking, for each component, what other components must exist and operate correctly for this component to function. Use the full range of dependency types from Chapter 11: compile-time, runtime, semantic, temporal, and resource. Third, draw the graph with the most independent components at the bottom and arrows pointing upward from dependencies to dependents. The ideal result is a directed acyclic graph flowing upward. Fourth, analyze the graph by looking for roots (components with no outgoing dependencies — these are the foundation), leaves (components with no incoming dependencies — these are the highest-level users), cycles (groups that depend on each other — these need resolution), and hubs (components with many incoming or outgoing edges — these are high-impact or high-risk).</p>
+<p>Visual conventions enhance the readability of dependency maps. Solid arrows indicate compile-time or hard dependencies. Dashed arrows indicate runtime or soft dependencies. Dotted arrows indicate temporal or semantic dependencies. Bidirectional arrows indicate mutual dependencies — a warning sign that should be investigated. Colors can convey stability: green for stable components with many dependents and few dependencies, red for unstable components with few dependents and many dependencies.</p>
+<p>For large systems, combining the whole-part map with the dependency map creates a layered dependency map. This powerful visualization shows both containment and dependency in a single view, with layers grouped by abstraction level and dependencies flowing between components across layers.</p>
+<p>In summary, creating a dependency map is a four-step process that reveals the influence structure of a system. Visual conventions and layered combinations enhance its diagnostic power.</p>
 </section>
-<section id="visual-conventions" class="level2" data-number="15.3">
-<h2 data-number="15.3" class="anchored" data-anchor-id="visual-conventions"><span class="header-section-number">15.3</span> Visual Conventions</h2>
-<p>Different arrow styles can convey different dependency types:</p>
-<ul>
-<li>Solid arrow → compile-time or hard dependency</li>
-<li>Dashed arrow → runtime or soft dependency</li>
-<li>Dotted arrow → temporal or semantic dependency</li>
-<li>Bidirectional arrow → mutual dependency (a warning sign)</li>
-</ul>
-<p>Colors can convey stability: green for stable components (many dependents, few dependencies), red for unstable components (few dependents, many dependencies).</p>
+<section id="anti-patterns-in-dependency-maps" class="level2" data-number="15.3">
+<h2 data-number="15.3" class="anchored" data-anchor-id="anti-patterns-in-dependency-maps"><span class="header-section-number">15.3</span> Anti-Patterns in Dependency Maps</h2>
+<p>Three anti-patterns recur in dependency maps, each indicating a structural problem that will cause maintenance difficulty.</p>
+<p>The <strong>bowling ball</strong> is a single component that everything depends on. This component is usually a utility or common module that has become a dumping ground for shared code. Because everything depends on it, any change to it ripples across the entire system. The solution is to split the bowling ball into smaller, more cohesive components that serve specific subsets of its dependents.</p>
+<p>The <strong>feedback loop</strong> is a cycle in the dependency graph. Component A depends on B, B depends on C, and C depends on A. This makes the system impossible to reason about, test, or deploy in isolation. The solution is to break the cycle by introducing an abstraction that one of the components depends on instead of depending on the concrete component directly.</p>
+<p>The <strong>starfish</strong> is a component with so many outgoing dependencies that it is connected to almost every other component in the system. It is fragile because a change in any of its many dependencies can break it. The solution is to reduce the component’s scope so that it depends on fewer things, or to introduce intermediate abstractions that insulate it from changes in its many dependencies.</p>
+<p>In summary, the bowling ball, feedback loop, and starfish are three dependency anti-patterns that indicate structural problems requiring architectural intervention.</p>
 </section>
-<section id="example-dependency-map-for-a-web-application" class="level2" data-number="15.4">
-<h2 data-number="15.4" class="anchored" data-anchor-id="example-dependency-map-for-a-web-application"><span class="header-section-number">15.4</span> Example: Dependency Map for a Web Application</h2>
-<pre><code>┌─────────────┐
-│  User       │ (leaf — no one depends on it)
-│  Interface  │
-└──────┬──────┘
-       │ depends on
-┌──────▼──────┐
-│  Business   │
-│  Logic      │
-└──────┬──────┘
-       │ depends on
-┌──────▼──────┐     ┌──────────────┐
-│  Data       │────→│  External    │
-│  Access     │     │  API         │
-└──────┬──────┘     └──────────────┘
-       │ depends on
-┌──────▼──────┐
-│  Database   │ (root — no dependencies)
-└─────────────┘</code></pre>
-<p>This map shows a clean layered dependency structure with no cycles. The database is the root. The user interface is a leaf. The external API is a dependency of the data access layer.</p>
-</section>
-<section id="advanced-layered-dependency-map" class="level2" data-number="15.5">
-<h2 data-number="15.5" class="anchored" data-anchor-id="advanced-layered-dependency-map"><span class="header-section-number">15.5</span> Advanced: Layered Dependency Map</h2>
-<p>For large systems, combine the whole-part map with the dependency map. The result shows both containment and dependency:</p>
-<pre><code>Layer 3 (Presentation)
-  ├── Login UI ──────────────┐
-  ├── Dashboard UI ──────────┤
-  └── Settings UI ───────────┤
-                             │ depends on
-Layer 2 (Business Logic)     │
-  ├── Auth Service ←─────────┘
-  ├── Dashboard Service ←────┘
-  └── Settings Service ←─────┘
-              │
-              │ depends on
-Layer 1 (Data)               │
-  ├── User Repository ←──────┘
-  └── Settings Repository ←──┘
-              │
-              │ depends on
-Layer 0 (Infrastructure)
-  ├── Database
-  └── Cache</code></pre>
-<p>This layered dependency map is one of the most powerful tools for understanding a complex system.</p>
-</section>
-<section id="dependency-map-anti-patterns" class="level2" data-number="15.6">
-<h2 data-number="15.6" class="anchored" data-anchor-id="dependency-map-anti-patterns"><span class="header-section-number">15.6</span> Dependency Map Anti-Patterns</h2>
-<section id="the-bowling-ball" class="level3" data-number="15.6.1">
-<h3 data-number="15.6.1" class="anchored" data-anchor-id="the-bowling-ball"><span class="header-section-number">15.6.1</span> The Bowling Ball</h3>
-<p>A single component that everything depends on. Changes to this component ripple everywhere. The bowling ball is usually a “utility” or “common” module that has become a dumping ground.</p>
-</section>
-<section id="the-feedback-loop" class="level3" data-number="15.6.2">
-<h3 data-number="15.6.2" class="anchored" data-anchor-id="the-feedback-loop"><span class="header-section-number">15.6.2</span> The Feedback Loop</h3>
-<p>A cycle in the dependency graph. Component A depends on B, B depends on C, C depends on A. This makes the system impossible to reason about, test, or deploy in isolation.</p>
-</section>
-<section id="the-starfish" class="level3" data-number="15.6.3">
-<h3 data-number="15.6.3" class="anchored" data-anchor-id="the-starfish"><span class="header-section-number">15.6.3</span> The Starfish</h3>
-<p>A component with so many outgoing dependencies that it is connected to almost every other component. It is fragile — a change in any of its many dependencies can break it.</p>
-</section>
-</section>
-<section id="summary" class="level2" data-number="15.7">
-<h2 data-number="15.7" class="anchored" data-anchor-id="summary"><span class="header-section-number">15.7</span> Summary</h2>
-<p>A dependency map shows the network of influence between components. It reveals foundations, fragile points, and structural problems. Combining it with the whole-part map provides a complete picture of the system’s architecture.</p>
-</section>
-<section id="key-takeaways" class="level2" data-number="15.8">
-<h2 data-number="15.8" class="anchored" data-anchor-id="key-takeaways"><span class="header-section-number">15.8</span> Key Takeaways</h2>
-<ul>
-<li>Dependency maps are directed graphs showing what depends on what.</li>
-<li>The ideal structure is a DAG flowing from roots (independent) to leaves (dependent).</li>
-<li>Visual conventions (arrow styles, colors) convey dependency type and stability.</li>
-<li>Anti-patterns: bowling ball, feedback loop, starfish.</li>
-</ul>
-</section>
-<section id="exercises" class="level2" data-number="15.9">
-<h2 data-number="15.9" class="anchored" data-anchor-id="exercises"><span class="header-section-number">15.9</span> Exercises</h2>
-<ol type="1">
-<li>Create a dependency map for a system you know. Identify the roots, leaves, and any cycles.</li>
-<li>If you found a cycle, how would you break it? What would you need to extract or abstract?</li>
-<li>Identify a bowling ball component. What makes everything depend on it? How would you split it?</li>
-</ol>
+<section id="chapter-summary" class="level2" data-number="15.4">
+<h2 data-number="15.4" class="anchored" data-anchor-id="chapter-summary"><span class="header-section-number">15.4</span> Chapter Summary</h2>
+<p>The dependency map reveals the network of influence between components. The following table consolidates the essential knowledge from this chapter.</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 22%">
+<col style="width: 29%">
+<col style="width: 48%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Step</th>
+<th>Action</th>
+<th>Key Question</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>List components</td>
+<td>Group leaf components into nodes</td>
+<td>What level of granularity for the map?</td>
+</tr>
+<tr class="even">
+<td>Identify dependencies</td>
+<td>For each component, what must exist for it to function?</td>
+<td>Include all dependency types</td>
+</tr>
+<tr class="odd">
+<td>Draw the graph</td>
+<td>Independent at bottom, arrows upward</td>
+<td>Is the result a DAG?</td>
+</tr>
+<tr class="even">
+<td>Analyze</td>
+<td>Find roots, leaves, cycles, hubs</td>
+<td>What structural problems exist?</td>
+</tr>
+</tbody>
+</table>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th>Visual Convention</th>
+<th>Arrow Style</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Solid</td>
+<td>→</td>
+<td>Compile-time or hard dependency</td>
+</tr>
+<tr class="even">
+<td>Dashed</td>
+<td>→</td>
+<td>Runtime or soft dependency</td>
+</tr>
+<tr class="odd">
+<td>Dotted</td>
+<td>→</td>
+<td>Temporal or semantic dependency</td>
+</tr>
+<tr class="even">
+<td>Bidirectional</td>
+<td>↔︎</td>
+<td>Mutual dependency (warning)</td>
+</tr>
+</tbody>
+</table>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 40%">
+<col style="width: 28%">
+<col style="width: 31%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Anti-Pattern</th>
+<th>Symptom</th>
+<th>Solution</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Bowling ball</td>
+<td>One component everything depends on</td>
+<td>Split into smaller, cohesive components</td>
+</tr>
+<tr class="even">
+<td>Feedback loop</td>
+<td>A→B→C→A cycle</td>
+<td>Introduce abstraction to break the cycle</td>
+</tr>
+<tr class="odd">
+<td>Starfish</td>
+<td>One component depends on almost everything</td>
+<td>Reduce scope or introduce intermediate abstractions</td>
+</tr>
+</tbody>
+</table>
+<p>The essential knowledge to remember: a dependency map is a directed graph showing what depends on what. It is created in four steps: list components, identify dependencies, draw the graph, and analyze. The ideal structure is a directed acyclic graph with stable roots at the bottom and volatile leaves at the top. Visual conventions — solid, dashed, dotted, and bidirectional arrows — convey dependency type and severity. Three anti-patterns — the bowling ball, feedback loop, and starfish — indicate structural problems that require architectural intervention. The dependency map and the whole-part map together provide a complete picture of a system’s architecture.</p>
 
 
 </section>

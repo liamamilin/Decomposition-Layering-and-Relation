@@ -134,7 +134,7 @@ ul.task-list li input[type="checkbox"] {
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./chapter-01.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">2</span>&nbsp; <span class="chapter-title">Why Decompose?</span></span></a>
+ <span class="menu-text"><span class="chapter-number">2</span>&nbsp; <span class="chapter-title">Why Decompose</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
@@ -319,23 +319,9 @@ ul.task-list li input[type="checkbox"] {
    
   <ul>
   <li><a href="#the-isolation-risk" id="toc-the-isolation-risk" class="nav-link active" data-scroll-target="#the-isolation-risk"><span class="header-section-number">10.1</span> The Isolation Risk</a></li>
-  <li><a href="#mechanisms-of-cross-layer-connection" id="toc-mechanisms-of-cross-layer-connection" class="nav-link" data-scroll-target="#mechanisms-of-cross-layer-connection"><span class="header-section-number">10.2</span> Mechanisms of Cross-Layer Connection</a>
-  <ul class="collapse">
-  <li><a href="#interfaces" id="toc-interfaces" class="nav-link" data-scroll-target="#interfaces"><span class="header-section-number">10.2.1</span> 1. Interfaces</a></li>
-  <li><a href="#dependency-injection" id="toc-dependency-injection" class="nav-link" data-scroll-target="#dependency-injection"><span class="header-section-number">10.2.2</span> 2. Dependency Injection</a></li>
-  <li><a href="#events-and-messages" id="toc-events-and-messages" class="nav-link" data-scroll-target="#events-and-messages"><span class="header-section-number">10.2.3</span> 3. Events and Messages</a></li>
-  <li><a href="#shared-models" id="toc-shared-models" class="nav-link" data-scroll-target="#shared-models"><span class="header-section-number">10.2.4</span> 4. Shared Models</a></li>
-  </ul></li>
-  <li><a href="#the-spectrum-of-cross-layer-coupling" id="toc-the-spectrum-of-cross-layer-coupling" class="nav-link" data-scroll-target="#the-spectrum-of-cross-layer-coupling"><span class="header-section-number">10.3</span> The Spectrum of Cross-Layer Coupling</a></li>
-  <li><a href="#avoiding-cross-layer-anti-patterns" id="toc-avoiding-cross-layer-anti-patterns" class="nav-link" data-scroll-target="#avoiding-cross-layer-anti-patterns"><span class="header-section-number">10.4</span> Avoiding Cross-Layer Anti-Patterns</a>
-  <ul class="collapse">
-  <li><a href="#the-god-layer" id="toc-the-god-layer" class="nav-link" data-scroll-target="#the-god-layer"><span class="header-section-number">10.4.1</span> The God Layer</a></li>
-  <li><a href="#the-anemic-layer" id="toc-the-anemic-layer" class="nav-link" data-scroll-target="#the-anemic-layer"><span class="header-section-number">10.4.2</span> The Anemic Layer</a></li>
-  <li><a href="#the-circular-layer-connection" id="toc-the-circular-layer-connection" class="nav-link" data-scroll-target="#the-circular-layer-connection"><span class="header-section-number">10.4.3</span> The Circular Layer Connection</a></li>
-  </ul></li>
-  <li><a href="#summary" id="toc-summary" class="nav-link" data-scroll-target="#summary"><span class="header-section-number">10.5</span> Summary</a></li>
-  <li><a href="#key-takeaways" id="toc-key-takeaways" class="nav-link" data-scroll-target="#key-takeaways"><span class="header-section-number">10.6</span> Key Takeaways</a></li>
-  <li><a href="#exercises" id="toc-exercises" class="nav-link" data-scroll-target="#exercises"><span class="header-section-number">10.7</span> Exercises</a></li>
+  <li><a href="#mechanisms-of-cross-layer-connection" id="toc-mechanisms-of-cross-layer-connection" class="nav-link" data-scroll-target="#mechanisms-of-cross-layer-connection"><span class="header-section-number">10.2</span> Mechanisms of Cross-Layer Connection</a></li>
+  <li><a href="#coupling-strength-and-anti-patterns" id="toc-coupling-strength-and-anti-patterns" class="nav-link" data-scroll-target="#coupling-strength-and-anti-patterns"><span class="header-section-number">10.3</span> Coupling Strength and Anti-Patterns</a></li>
+  <li><a href="#chapter-summary" id="toc-chapter-summary" class="nav-link" data-scroll-target="#chapter-summary"><span class="header-section-number">10.4</span> Chapter Summary</a></li>
   </ul>
 </nav>
     </div>
@@ -361,90 +347,141 @@ ul.task-list li input[type="checkbox"] {
 </header>
 
 
-<blockquote class="blockquote">
-<p><strong>How layers remain connected instead of becoming isolated sections.</strong></p>
-</blockquote>
 <section id="the-isolation-risk" class="level2" data-number="10.1">
 <h2 data-number="10.1" class="anchored" data-anchor-id="the-isolation-risk"><span class="header-section-number">10.1</span> The Isolation Risk</h2>
-<p>Layers organize and separate. But separation carried too far produces isolation — layers that are so disconnected that the system loses coherence. When the presentation layer does not speak to the business logic layer, and the business logic layer does not speak to the data layer, you have not created a layered architecture; you have created three separate programs.</p>
-<p>The challenge of cross-layer connection is to maintain the benefits of separation (replaceability, focus, progressive understanding) while ensuring that the layers remain coordinated and coherent.</p>
+<p>Layers organize and separate. But separation carried too far produces isolation — layers that are so disconnected that the system loses coherence. When the presentation layer does not speak to the business logic layer, and the business logic layer does not speak to the data layer, the result is not a layered architecture but three separate programs that happen to reside in the same codebase.</p>
+<p>The challenge of cross-layer connection is to maintain the benefits of separation — replaceability, focus, progressive understanding — while ensuring that layers remain coordinated and coherent. Separation without connection produces components that cannot work together. Connection without separation produces a tangled monolith. The art of cross-layer connection lies in achieving both simultaneously.</p>
+<p>The isolation risk is particularly acute in systems designed by strict layering enthusiasts. In the pursuit of purity, architects may introduce so many indirections and abstractions between layers that the actual flow of data and control becomes impossible to trace. The system becomes layered in form but paralyzed in function.</p>
+<p>In summary, layers must remain connected to preserve system coherence. The four mechanisms described below provide structured ways to maintain connection without sacrificing separation.</p>
 </section>
 <section id="mechanisms-of-cross-layer-connection" class="level2" data-number="10.2">
 <h2 data-number="10.2" class="anchored" data-anchor-id="mechanisms-of-cross-layer-connection"><span class="header-section-number">10.2</span> Mechanisms of Cross-Layer Connection</h2>
-<section id="interfaces" class="level3" data-number="10.2.1">
-<h3 data-number="10.2.1" class="anchored" data-anchor-id="interfaces"><span class="header-section-number">10.2.1</span> 1. Interfaces</h3>
-<p>The most fundamental mechanism. Each layer exposes a well-defined interface — a contract that specifies what services it provides, what data it expects, and what effects it guarantees. The interface is the bridge between layers.</p>
-<p>A good interface has three properties:</p>
-<ul>
-<li><strong>Stability</strong> — the interface changes less frequently than the implementation behind it.</li>
-<li><strong>Completeness</strong> — the interface provides everything the higher layer needs without exposing internal details.</li>
-<li><strong>Minimality</strong> — the interface exposes only what is necessary, nothing more.</li>
-</ul>
+<p>The first and most fundamental mechanism is the <strong>interface</strong>. Each layer exposes a well-defined contract specifying what services it provides, what data it expects, and what effects it guarantees. A good interface has three properties: stability (it changes less frequently than the implementation behind it), completeness (it provides everything the higher layer needs without exposing internal details), and minimality (it exposes only what is necessary, nothing more).</p>
+<p>The second mechanism is <strong>dependency injection</strong>, which reverses the traditional control flow. Instead of a high-level layer instantiating and managing its low-level dependencies, the dependencies are provided from outside. The high-level layer defines an interface; the low-level layer implements it; a third party wires them together. This pattern, foundational to modern software architecture, allows layers to remain independent at design time while connecting at runtime.</p>
+<p>The third mechanism is <strong>events and messages</strong>. Layers communicate asynchronously through notifications rather than direct calls. An event is a notification that something has happened; layers that care about the event react to it. This decouples layers in time (they do not need to be running simultaneously) and in identity (the emitting layer does not need to know which layers will react). Event-based communication is appropriate when layers operate at different time scales or when the connection should be loose.</p>
+<p>The fourth mechanism is <strong>shared models</strong>. Layers share a common conceptual model — a set of types, definitions, and conventions that both understand. The shared model provides a common language for cross-layer communication. However, shared models carry a risk: if the model leaks across too many layers, changes ripple through the entire system. The shared model should be minimal, stable, and carefully governed.</p>
+<p>In summary, the four mechanisms — interfaces, dependency injection, events and messages, and shared models — each provide different trade-offs between connection strength and layer independence. The choice depends on the volatility of the layers, the performance requirements, and the desired degree of coupling.</p>
 </section>
-<section id="dependency-injection" class="level3" data-number="10.2.2">
-<h3 data-number="10.2.2" class="anchored" data-anchor-id="dependency-injection"><span class="header-section-number">10.2.2</span> 2. Dependency Injection</h3>
-<p>Instead of a high-level layer instantiating and managing its low-level dependencies, the dependencies are provided (injected) from outside. This reverses the control flow: the high-level layer defines an interface; the low-level layer implements it; a third party (a configuration, a framework, a container) wires them together.</p>
-<p>Dependency injection is a powerful pattern for maintaining cross-layer connection while preserving layer independence. It is the foundation of most modern software architectures.</p>
+<section id="coupling-strength-and-anti-patterns" class="level2" data-number="10.3">
+<h2 data-number="10.3" class="anchored" data-anchor-id="coupling-strength-and-anti-patterns"><span class="header-section-number">10.3</span> Coupling Strength and Anti-Patterns</h2>
+<p>Cross-layer connections vary in strength. <strong>Tight coupling</strong> means that layer A calls layer B directly, knows B’s interface intimately, and is affected by any change to B. This is simple and performant but fragile. <strong>Loose coupling</strong> means that layer A communicates through an intermediary such as an interface, event bus, or service registry. Changes to B are isolated from A as long as the intermediary remains stable. This is more complex but more resilient. <strong>Decoupled</strong> layers do not communicate directly at all but through a third layer or shared state. This is the most flexible but often the most complex to manage.</p>
+<p>The appropriate level of coupling depends on the volatility of the layers. Layers that change frequently should be loosely coupled. Layers that are stable can afford tighter coupling, which is simpler and more performant. The mistake is to apply the same coupling strategy to all layers without regard to their individual change patterns.</p>
+<p>Three anti-patterns plague cross-layer connection. The <strong>god layer</strong> accumulates all the intelligence while other layers become simple pass-throughs, creating a bottleneck that knows and does everything. Prevention requires regular auditing of logic distribution across layers. The <strong>anemic layer</strong> is a layer that should contain logic but is reduced to simple data transfer, with its logic having migrated to other layers. Prevention requires enforcing that each layer owns its responsibilities. The <strong>circular layer connection</strong> occurs when layer A calls B, B calls C, and C calls A, creating a cycle that destroys the layer hierarchy. Prevention requires enforcing a strict dependency direction: higher layers may depend on lower layers, but lower layers must never depend on higher layers.</p>
+<p>In summary, coupling strength should match volatility. The three anti-patterns — god layer, anemic layer, and circular connection — are avoidable with proper design discipline and regular architectural review.</p>
 </section>
-<section id="events-and-messages" class="level3" data-number="10.2.3">
-<h3 data-number="10.2.3" class="anchored" data-anchor-id="events-and-messages"><span class="header-section-number">10.2.3</span> 3. Events and Messages</h3>
-<p>Layers can communicate asynchronously through events or messages rather than direct calls. An event is a notification that something has happened; layers that care about the event can react to it. This decouples the layers in time (they do not need to be running simultaneously) and in identity (the emitting layer does not need to know which layers will react).</p>
-<p>Event-driven communication is appropriate when layers operate at different time scales or when the connection should be loose.</p>
-</section>
-<section id="shared-models" class="level3" data-number="10.2.4">
-<h3 data-number="10.2.4" class="anchored" data-anchor-id="shared-models"><span class="header-section-number">10.2.4</span> 4. Shared Models</h3>
-<p>Layers can share a common conceptual model — a set of types, definitions, and conventions that both layers understand. The shared model provides a common language for cross-layer communication.</p>
-<p>But shared models carry a risk: if the model leaks across too many layers, changes to the model ripple through the entire system. The shared model should be minimal and stable.</p>
-</section>
-</section>
-<section id="the-spectrum-of-cross-layer-coupling" class="level2" data-number="10.3">
-<h2 data-number="10.3" class="anchored" data-anchor-id="the-spectrum-of-cross-layer-coupling"><span class="header-section-number">10.3</span> The Spectrum of Cross-Layer Coupling</h2>
-<p>Cross-layer connections vary in strength:</p>
-<ul>
-<li><strong>Tight coupling</strong> — layer A calls layer B directly, knows B’s interface intimately, and is affected by any change to B. This is simple and performant but fragile.</li>
-<li><strong>Loose coupling</strong> — layer A communicates with layer B through an intermediary (interface, event bus, service registry). Changes to B are isolated from A as long as the intermediary remains stable. This is more complex but more resilient.</li>
-<li><strong>Decoupled</strong> — layer A and layer B do not communicate directly at all. They communicate through a third layer or through shared state. This is the most flexible but often the most complex.</li>
-</ul>
-<p>The appropriate level of coupling depends on the volatility of the layers. Layers that change frequently should be loosely coupled. Layers that are stable can afford tighter coupling.</p>
-</section>
-<section id="avoiding-cross-layer-anti-patterns" class="level2" data-number="10.4">
-<h2 data-number="10.4" class="anchored" data-anchor-id="avoiding-cross-layer-anti-patterns"><span class="header-section-number">10.4</span> Avoiding Cross-Layer Anti-Patterns</h2>
-<section id="the-god-layer" class="level3" data-number="10.4.1">
-<h3 data-number="10.4.1" class="anchored" data-anchor-id="the-god-layer"><span class="header-section-number">10.4.1</span> The God Layer</h3>
-<p>One layer accumulates all the intelligence, while the other layers become simple pass-throughs. The god layer knows everything, does everything, and becomes a bottleneck.</p>
-<p><strong>Prevention</strong>: Regularly audit the distribution of logic across layers. If one layer contains more than half the system’s logic, consider redistributing.</p>
-</section>
-<section id="the-anemic-layer" class="level3" data-number="10.4.2">
-<h3 data-number="10.4.2" class="anchored" data-anchor-id="the-anemic-layer"><span class="header-section-number">10.4.2</span> The Anemic Layer</h3>
-<p>A layer that should contain logic is reduced to simple data transfer. The business logic layer becomes a set of data structures with no behavior — the logic has migrated to other layers.</p>
-<p><strong>Prevention</strong>: Enforce the principle that each layer owns its responsibilities. If a layer’s code is mostly getters and setters, it has been anemicized.</p>
-</section>
-<section id="the-circular-layer-connection" class="level3" data-number="10.4.3">
-<h3 data-number="10.4.3" class="anchored" data-anchor-id="the-circular-layer-connection"><span class="header-section-number">10.4.3</span> The Circular Layer Connection</h3>
-<p>Layer A calls layer B, layer B calls layer C, layer C calls layer A. This creates a cycle that destroys the layer hierarchy and makes the system impossible to reason about.</p>
-<p><strong>Prevention</strong>: Enforce a strict dependency direction. A common rule: higher layers may depend on lower layers, but lower layers must never depend on higher layers.</p>
-</section>
-</section>
-<section id="summary" class="level2" data-number="10.5">
-<h2 data-number="10.5" class="anchored" data-anchor-id="summary"><span class="header-section-number">10.5</span> Summary</h2>
-<p>Cross-layer connection is the art of keeping layers connected without letting them collapse together. Interfaces, dependency injection, events, and shared models are the mechanisms. Tight, loose, and decoupled coupling serve different situations. The anti-patterns — god layer, anemic layer, circular connection — are avoidable with proper design discipline.</p>
-</section>
-<section id="key-takeaways" class="level2" data-number="10.6">
-<h2 data-number="10.6" class="anchored" data-anchor-id="key-takeaways"><span class="header-section-number">10.6</span> Key Takeaways</h2>
-<ul>
-<li>Layers must remain connected to preserve system coherence.</li>
-<li>Four connection mechanisms: interfaces, dependency injection, events, shared models.</li>
-<li>Coupling strength should match layer volatility.</li>
-<li>Three anti-patterns to avoid: god layer, anemic layer, circular connections.</li>
-</ul>
-</section>
-<section id="exercises" class="level2" data-number="10.7">
-<h2 data-number="10.7" class="anchored" data-anchor-id="exercises"><span class="header-section-number">10.7</span> Exercises</h2>
-<ol type="1">
-<li>In a layered system you know, trace how the layers connect. Which mechanisms do they use?</li>
-<li>Identify a god layer or an anemic layer in a real system. What would you do to correct it?</li>
-<li>Design an event-based cross-layer connection for a system that currently uses direct calls. What changes?</li>
-</ol>
+<section id="chapter-summary" class="level2" data-number="10.4">
+<h2 data-number="10.4" class="anchored" data-anchor-id="chapter-summary"><span class="header-section-number">10.4</span> Chapter Summary</h2>
+<p>Cross-layer connection balances separation with coordination. The following table consolidates the essential knowledge from this chapter.</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 27%">
+<col style="width: 32%">
+<col style="width: 25%">
+<col style="width: 15%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Mechanism</th>
+<th>How It Works</th>
+<th>Best For</th>
+<th>Risk</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Interface</td>
+<td>Explicit contract between layers</td>
+<td>Stable, well-understood boundaries</td>
+<td>Interface bloat if not kept minimal</td>
+</tr>
+<tr class="even">
+<td>Dependency injection</td>
+<td>Dependencies provided from outside</td>
+<td>Highly changeable lower layers</td>
+<td>Runtime configuration complexity</td>
+</tr>
+<tr class="odd">
+<td>Events and messages</td>
+<td>Asynchronous notifications</td>
+<td>Different time scales, loose coupling</td>
+<td>Event tracing difficulty</td>
+</tr>
+<tr class="even">
+<td>Shared models</td>
+<td>Common types and conventions</td>
+<td>Natural alignment between layers</td>
+<td>Model leakage across too many layers</td>
+</tr>
+</tbody>
+</table>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 37%">
+<col style="width: 27%">
+<col style="width: 35%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Coupling Type</th>
+<th>Strength</th>
+<th>When to Use</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Tight</td>
+<td>Direct, fragile</td>
+<td>Stable layers, performance-critical paths</td>
+</tr>
+<tr class="even">
+<td>Loose</td>
+<td>Indirect, resilient</td>
+<td>Volatile layers, evolving systems</td>
+</tr>
+<tr class="odd">
+<td>Decoupled</td>
+<td>No direct connection</td>
+<td>Independent subsystems, third-party integration</td>
+</tr>
+</tbody>
+</table>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 32%">
+<col style="width: 22%">
+<col style="width: 17%">
+<col style="width: 27%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Anti-Pattern</th>
+<th>Symptom</th>
+<th>Cause</th>
+<th>Prevention</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>God layer</td>
+<td>One layer has &gt;50% of logic</td>
+<td>Centralized design philosophy</td>
+<td>Audit logic distribution regularly</td>
+</tr>
+<tr class="even">
+<td>Anemic layer</td>
+<td>Layer is mostly getters/setters</td>
+<td>Logic migrated elsewhere</td>
+<td>Enforce layer responsibility ownership</td>
+</tr>
+<tr class="odd">
+<td>Circular connection</td>
+<td>A→B→C→A</td>
+<td>No dependency direction discipline</td>
+<td>Enforce one-way dependency rule</td>
+</tr>
+</tbody>
+</table>
+<p>The essential knowledge to remember: layers must remain connected to preserve system coherence. The four connection mechanisms — interfaces, dependency injection, events and messages, shared models — provide structured ways to achieve connection without sacrificing separation. Coupling strength should match layer volatility: stable layers can be tightly coupled, volatile layers should be loosely coupled. Three anti-patterns — god layer, anemic layer, and circular connection — must be actively prevented through design discipline and regular architectural review.</p>
 
 
 </section>

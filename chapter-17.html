@@ -134,7 +134,7 @@ ul.task-list li input[type="checkbox"] {
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./chapter-01.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">2</span>&nbsp; <span class="chapter-title">Why Decompose?</span></span></a>
+ <span class="menu-text"><span class="chapter-number">2</span>&nbsp; <span class="chapter-title">Why Decompose</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
@@ -319,25 +319,9 @@ ul.task-list li input[type="checkbox"] {
    
   <ul>
   <li><a href="#the-overlap-problem" id="toc-the-overlap-problem" class="nav-link active" data-scroll-target="#the-overlap-problem"><span class="header-section-number">18.1</span> The Overlap Problem</a></li>
-  <li><a href="#causes-of-overlap" id="toc-causes-of-overlap" class="nav-link" data-scroll-target="#causes-of-overlap"><span class="header-section-number">18.2</span> Causes of Overlap</a>
-  <ul class="collapse">
-  <li><a href="#historical-accumulation" id="toc-historical-accumulation" class="nav-link" data-scroll-target="#historical-accumulation"><span class="header-section-number">18.2.1</span> Historical Accumulation</a></li>
-  <li><a href="#ambiguous-ownership" id="toc-ambiguous-ownership" class="nav-link" data-scroll-target="#ambiguous-ownership"><span class="header-section-number">18.2.2</span> Ambiguous Ownership</a></li>
-  <li><a href="#scope-creep" id="toc-scope-creep" class="nav-link" data-scroll-target="#scope-creep"><span class="header-section-number">18.2.3</span> Scope Creep</a></li>
-  <li><a href="#incomplete-refactoring" id="toc-incomplete-refactoring" class="nav-link" data-scroll-target="#incomplete-refactoring"><span class="header-section-number">18.2.4</span> Incomplete Refactoring</a></li>
-  </ul></li>
-  <li><a href="#methods-for-detecting-overlap" id="toc-methods-for-detecting-overlap" class="nav-link" data-scroll-target="#methods-for-detecting-overlap"><span class="header-section-number">18.3</span> Methods for Detecting Overlap</a>
-  <ul class="collapse">
-  <li><a href="#responsibility-mapping" id="toc-responsibility-mapping" class="nav-link" data-scroll-target="#responsibility-mapping"><span class="header-section-number">18.3.1</span> Responsibility Mapping</a></li>
-  <li><a href="#interface-comparison" id="toc-interface-comparison" class="nav-link" data-scroll-target="#interface-comparison"><span class="header-section-number">18.3.2</span> Interface Comparison</a></li>
-  <li><a href="#dependency-analysis" id="toc-dependency-analysis" class="nav-link" data-scroll-target="#dependency-analysis"><span class="header-section-number">18.3.3</span> Dependency Analysis</a></li>
-  </ul></li>
-  <li><a href="#resolution-strategies" id="toc-resolution-strategies" class="nav-link" data-scroll-target="#resolution-strategies"><span class="header-section-number">18.4</span> Resolution Strategies</a></li>
-  <li><a href="#example-resolving-overlap" id="toc-example-resolving-overlap" class="nav-link" data-scroll-target="#example-resolving-overlap"><span class="header-section-number">18.5</span> Example: Resolving Overlap</a></li>
-  <li><a href="#boundary-clarity" id="toc-boundary-clarity" class="nav-link" data-scroll-target="#boundary-clarity"><span class="header-section-number">18.6</span> Boundary Clarity</a></li>
-  <li><a href="#summary" id="toc-summary" class="nav-link" data-scroll-target="#summary"><span class="header-section-number">18.7</span> Summary</a></li>
-  <li><a href="#key-takeaways" id="toc-key-takeaways" class="nav-link" data-scroll-target="#key-takeaways"><span class="header-section-number">18.8</span> Key Takeaways</a></li>
-  <li><a href="#exercises" id="toc-exercises" class="nav-link" data-scroll-target="#exercises"><span class="header-section-number">18.9</span> Exercises</a></li>
+  <li><a href="#causes-and-detection-of-overlap" id="toc-causes-and-detection-of-overlap" class="nav-link" data-scroll-target="#causes-and-detection-of-overlap"><span class="header-section-number">18.2</span> Causes and Detection of Overlap</a></li>
+  <li><a href="#resolution-strategies-and-boundary-clarity" id="toc-resolution-strategies-and-boundary-clarity" class="nav-link" data-scroll-target="#resolution-strategies-and-boundary-clarity"><span class="header-section-number">18.3</span> Resolution Strategies and Boundary Clarity</a></li>
+  <li><a href="#chapter-summary" id="toc-chapter-summary" class="nav-link" data-scroll-target="#chapter-summary"><span class="header-section-number">18.4</span> Chapter Summary</a></li>
   </ul>
 </nav>
     </div>
@@ -363,122 +347,174 @@ ul.task-list li input[type="checkbox"] {
 </header>
 
 
-<blockquote class="blockquote">
-<p><strong>How to check whether parts overlap, duplicate, or confuse each other.</strong></p>
-</blockquote>
 <section id="the-overlap-problem" class="level2" data-number="18.1">
 <h2 data-number="18.1" class="anchored" data-anchor-id="the-overlap-problem"><span class="header-section-number">18.1</span> The Overlap Problem</h2>
 <p>If completeness checks whether parts are missing, non-overlap checks whether parts are redundant. Overlapping components create confusion: which component owns a given responsibility? If two components both handle the same function, what happens when they produce different results?</p>
-<p>Overlap is not always absolute. Components may:</p>
-<ul>
-<li><strong>Fully overlap</strong>: Two components do exactly the same thing. This is pure redundancy.</li>
-<li><strong>Partially overlap</strong>: Two components share some functionality but also have unique responsibilities. This is the most common and most difficult form.</li>
-<li><strong>Boundary ambiguity</strong>: Two components have an unclear dividing line. Both could handle a function, and neither is clearly responsible.</li>
-<li><strong>Contradictory overlap</strong>: Two components both handle a function but in incompatible ways.</li>
-</ul>
+<p>Overlap manifests in four forms. <strong>Full overlap</strong> means that two components do exactly the same thing — pure redundancy, which is the easiest form to detect and resolve. <strong>Partial overlap</strong> means that two components share some functionality but also have unique responsibilities. This is the most common and most difficult form of overlap because it requires careful analysis to separate what should be shared from what should be unique. <strong>Boundary ambiguity</strong> means that two components have an unclear dividing line: both could handle a function, and neither is clearly responsible. <strong>Contradictory overlap</strong> means that two components both handle a function but in incompatible ways, creating inconsistent behavior depending on which component handles a given request.</p>
+<p>Overlap contradicts the purpose of decomposition. Decomposition is meant to divide responsibility so that each component has a clear, unique role. Overlap means that the division has failed for at least some part of the system’s responsibility.</p>
+<p>In summary, overlap creates redundancy and confusion that undermines decomposition. The four forms — full, partial, ambiguous, and contradictory — vary in detectability and severity, but all require resolution.</p>
 </section>
-<section id="causes-of-overlap" class="level2" data-number="18.2">
-<h2 data-number="18.2" class="anchored" data-anchor-id="causes-of-overlap"><span class="header-section-number">18.2</span> Causes of Overlap</h2>
-<section id="historical-accumulation" class="level3" data-number="18.2.1">
-<h3 data-number="18.2.1" class="anchored" data-anchor-id="historical-accumulation"><span class="header-section-number">18.2.1</span> Historical Accumulation</h3>
-<p>Components are added over time without removing old ones. The new component overlaps with the old one because no one cleaned up.</p>
-<p><strong>Example</strong>: A new “CacheService” is added for performance, but the old “DataAccessLayer” still maintains its own internal cache. Both cache the same data.</p>
+<section id="causes-and-detection-of-overlap" class="level2" data-number="18.2">
+<h2 data-number="18.2" class="anchored" data-anchor-id="causes-and-detection-of-overlap"><span class="header-section-number">18.2</span> Causes and Detection of Overlap</h2>
+<p>Four recurring causes produce overlap. <strong>Historical accumulation</strong> occurs when components are added over time without removing old ones. A new caching service is added for performance, but the old data access layer still maintains its own internal cache, both caching the same data. <strong>Ambiguous ownership</strong> occurs when multiple teams or individuals are responsible for overlapping areas without clear boundary definitions. Each team adds functionality independently, and the overlap grows unnoticed. <strong>Scope creep</strong> occurs when a component originally designed for one purpose grows to handle related purposes, eventually overlapping with neighboring components. <strong>Incomplete refactoring</strong> occurs when old components are partially replaced but not fully removed, leaving old and new components overlapping during a transition that never completes.</p>
+<p>Three methods detect overlap. <strong>Responsibility mapping</strong> lists every responsibility of the object and identifies which component owns it. If any responsibility has two owners, overlap exists. This method is systematic and thorough but requires a complete inventory of responsibilities. <strong>Interface comparison</strong> compares the interfaces of two components: if they expose similar operations with similar names and return types, they likely overlap. This method is fast but may miss overlap in components that have different interfaces but overlapping behavior. <strong>Dependency analysis</strong> examines whether two components depend on the same external resources or provide the same service to the same consumers, which suggests they may overlap.</p>
+<p>In summary, overlap arises from four causes and can be detected through three methods. The most reliable approach combines all three detection methods for comprehensive coverage.</p>
 </section>
-<section id="ambiguous-ownership" class="level3" data-number="18.2.2">
-<h3 data-number="18.2.2" class="anchored" data-anchor-id="ambiguous-ownership"><span class="header-section-number">18.2.2</span> Ambiguous Ownership</h3>
-<p>Multiple teams or individuals are responsible for overlapping areas. Without clear ownership boundaries, each adds functionality independently.</p>
+<section id="resolution-strategies-and-boundary-clarity" class="level2" data-number="18.3">
+<h2 data-number="18.3" class="anchored" data-anchor-id="resolution-strategies-and-boundary-clarity"><span class="header-section-number">18.3</span> Resolution Strategies and Boundary Clarity</h2>
+<p>Once overlap is detected, four resolution strategies are available. <strong>Merge</strong> combines the overlapping components into a single component. This is the simplest resolution when the overlap is significant and the components are not independently useful. <strong>Split</strong> extracts the overlapping part into its own component, removing it from both overlapping components. This is appropriate when the overlap represents a distinct concern that neither component fully owns. <strong>Delegation</strong> assigns ownership of the overlapping responsibility to one component, which the other component calls through its interface. This resolves overlap without structural change. <strong>Redefinition</strong> redraws the boundaries of both components so that the overlap is eliminated by making each component’s responsibility clear and distinct.</p>
+<p>Non-overlap is ultimately about boundary clarity. A clear boundary between two components answers three questions: what does each component own, where does one component’s responsibility end and the other’s begin, and how do they communicate across the boundary? A boundary is clear when a developer can determine which component owns a given piece of functionality without asking, when the interface between components is well-defined and minimal, and when there is no ambiguity about where a new feature should be added.</p>
+<p>In summary, four resolution strategies — merge, split, delegation, and redefinition — provide options for eliminating overlap. The ultimate goal is boundary clarity, where ownership is unambiguous and no developer needs to guess where a responsibility belongs.</p>
 </section>
-<section id="scope-creep" class="level3" data-number="18.2.3">
-<h3 data-number="18.2.3" class="anchored" data-anchor-id="scope-creep"><span class="header-section-number">18.2.3</span> Scope Creep</h3>
-<p>A component originally designed for one purpose grows to handle related purposes, eventually overlapping with neighboring components.</p>
-</section>
-<section id="incomplete-refactoring" class="level3" data-number="18.2.4">
-<h3 data-number="18.2.4" class="anchored" data-anchor-id="incomplete-refactoring"><span class="header-section-number">18.2.4</span> Incomplete Refactoring</h3>
-<p>During a reorganization, old components are partially replaced but not fully removed. The old and new overlap during a transition that never completes.</p>
-</section>
-</section>
-<section id="methods-for-detecting-overlap" class="level2" data-number="18.3">
-<h2 data-number="18.3" class="anchored" data-anchor-id="methods-for-detecting-overlap"><span class="header-section-number">18.3</span> Methods for Detecting Overlap</h2>
-<section id="responsibility-mapping" class="level3" data-number="18.3.1">
-<h3 data-number="18.3.1" class="anchored" data-anchor-id="responsibility-mapping"><span class="header-section-number">18.3.1</span> Responsibility Mapping</h3>
-<p>List every responsibility of the object. For each responsibility, identify which component owns it. If any responsibility has two owners, overlap exists.</p>
-<pre><code>Responsibility         Owner
-────────────────────────────────────────
-User authentication   Auth Module        ✓
-Payment processing    Payment Module     ✓
-Invoice generation    Payment Module     ✓
-Email notification    Notification Module  ✓
-                      ─── AND ───
-                      Payment Module     ✗  OVERLAP</code></pre>
-</section>
-<section id="interface-comparison" class="level3" data-number="18.3.2">
-<h3 data-number="18.3.2" class="anchored" data-anchor-id="interface-comparison"><span class="header-section-number">18.3.2</span> Interface Comparison</h3>
-<p>Compare the interfaces of two components. If they expose similar operations, they may overlap.</p>
-<p><strong>Check</strong>: Do any two components have methods with the same or similar names and signatures? Do they return the same or similar data types?</p>
-</section>
-<section id="dependency-analysis" class="level3" data-number="18.3.3">
-<h3 data-number="18.3.3" class="anchored" data-anchor-id="dependency-analysis"><span class="header-section-number">18.3.3</span> Dependency Analysis</h3>
-<p>If two components both depend on the same external resources or both provide the same service to the same consumers, they may overlap.</p>
-</section>
-</section>
-<section id="resolution-strategies" class="level2" data-number="18.4">
-<h2 data-number="18.4" class="anchored" data-anchor-id="resolution-strategies"><span class="header-section-number">18.4</span> Resolution Strategies</h2>
-<p>Once overlap is detected, four strategies are available:</p>
-<ul>
-<li><strong>Merge</strong>: Combine the overlapping components into a single component. This is the simplest resolution when overlap is significant.</li>
-<li><strong>Split</strong>: Separate the overlapping part into its own component and extract it from both overlapping components.</li>
-<li><strong>Delegation</strong>: One component delegates the shared responsibility to the other. The overlap is resolved by assigning ownership.</li>
-<li><strong>Redefinition</strong>: Redefine the boundaries of both components so that the overlap is eliminated by clarifying responsibilities.</li>
-</ul>
-</section>
-<section id="example-resolving-overlap" class="level2" data-number="18.5">
-<h2 data-number="18.5" class="anchored" data-anchor-id="example-resolving-overlap"><span class="header-section-number">18.5</span> Example: Resolving Overlap</h2>
-<p><strong>Scenario</strong>: A system has <code>ReportGenerator</code> and <code>DataExporter</code>. Both have a <code>formatToCSV()</code> method. The implementations are nearly identical.</p>
-<p><strong>Resolution — Merge</strong>: Create a single <code>CSVFormatter</code> component and have both <code>ReportGenerator</code> and <code>DataExporter</code> use it as a dependency.</p>
-<p><strong>Before</strong>:</p>
-<pre><code>ReportGenerator.formatToCSV()        # duplicate code
-DataExporter.formatToCSV()           # duplicate code</code></pre>
-<p><strong>After</strong>:</p>
-<pre><code>CSVFormatter.format(data) → CSV
-ReportGenerator → uses → CSVFormatter
-DataExporter → uses → CSVFormatter</code></pre>
-</section>
-<section id="boundary-clarity" class="level2" data-number="18.6">
-<h2 data-number="18.6" class="anchored" data-anchor-id="boundary-clarity"><span class="header-section-number">18.6</span> Boundary Clarity</h2>
-<p>Non-overlap is ultimately about boundary clarity. A clear boundary between two components answers:</p>
-<ul>
-<li>What does each component own?</li>
-<li>Where does one component’s responsibility end and the other’s begin?</li>
-<li>How do they communicate across the boundary?</li>
-</ul>
-<p>A boundary is clear when:</p>
-<ol type="1">
-<li>A developer can determine which component owns a given piece of functionality without asking.</li>
-<li>The interface between components is well-defined and minimal.</li>
-<li>There is no ambiguity about where a new feature should be added.</li>
-</ol>
-</section>
-<section id="summary" class="level2" data-number="18.7">
-<h2 data-number="18.7" class="anchored" data-anchor-id="summary"><span class="header-section-number">18.7</span> Summary</h2>
-<p>Overlap contradicts the purpose of decomposition. It creates confusion, redundancy, and inconsistency. Detecting overlap requires responsibility mapping, interface comparison, and dependency analysis. Resolution strategies include merge, split, delegation, and redefinition. Clear boundaries are the ultimate goal.</p>
-</section>
-<section id="key-takeaways" class="level2" data-number="18.8">
-<h2 data-number="18.8" class="anchored" data-anchor-id="key-takeaways"><span class="header-section-number">18.8</span> Key Takeaways</h2>
-<ul>
-<li>Overlap creates redundancy and confusion; it undermines decomposition.</li>
-<li>Four types: full overlap, partial overlap, boundary ambiguity, contradictory overlap.</li>
-<li>Detection methods: responsibility mapping, interface comparison, dependency analysis.</li>
-<li>Resolution strategies: merge, split, delegation, redefinition.</li>
-<li>A clear boundary leaves no doubt about ownership.</li>
-</ul>
-</section>
-<section id="exercises" class="level2" data-number="18.9">
-<h2 data-number="18.9" class="anchored" data-anchor-id="exercises"><span class="header-section-number">18.9</span> Exercises</h2>
-<ol type="1">
-<li>Identify an overlap in a system you know. What type is it? How would you resolve it?</li>
-<li>Map the responsibilities of two components that may overlap. For each responsibility, assign ownership. Where does ambiguity appear?</li>
-<li>Practice boundary redefinition: take two components with unclear boundaries and write a one-sentence description of each that makes the boundary clear.</li>
-</ol>
+<section id="chapter-summary" class="level2" data-number="18.4">
+<h2 data-number="18.4" class="anchored" data-anchor-id="chapter-summary"><span class="header-section-number">18.4</span> Chapter Summary</h2>
+<p>Non-overlap checks whether parts are redundant. The following table consolidates the essential knowledge from this chapter.</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 27%">
+<col style="width: 27%">
+<col style="width: 20%">
+<col style="width: 25%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Overlap Type</th>
+<th>Description</th>
+<th>Severity</th>
+<th>Resolution</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Full</td>
+<td>Two components do exactly the same thing</td>
+<td>High</td>
+<td>Merge</td>
+</tr>
+<tr class="even">
+<td>Partial</td>
+<td>Components share some functionality</td>
+<td>Medium</td>
+<td>Split or delegation</td>
+</tr>
+<tr class="odd">
+<td>Boundary ambiguity</td>
+<td>Unclear dividing line between components</td>
+<td>Medium</td>
+<td>Redefinition</td>
+</tr>
+<tr class="even">
+<td>Contradictory</td>
+<td>Components handle same function in incompatible ways</td>
+<td>High</td>
+<td>Merge or redefinition</td>
+</tr>
+</tbody>
+</table>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 21%">
+<col style="width: 40%">
+<col style="width: 37%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Cause</th>
+<th>Description</th>
+<th>Prevention</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Historical accumulation</td>
+<td>Adding without removing</td>
+<td>Regular cleanup of old components</td>
+</tr>
+<tr class="even">
+<td>Ambiguous ownership</td>
+<td>Multiple teams overlap</td>
+<td>Clear ownership boundaries</td>
+</tr>
+<tr class="odd">
+<td>Scope creep</td>
+<td>Component grows beyond original purpose</td>
+<td>Strict scope definition</td>
+</tr>
+<tr class="even">
+<td>Incomplete refactoring</td>
+<td>Partial replacement without removal</td>
+<td>Complete transitions</td>
+</tr>
+</tbody>
+</table>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 45%">
+<col style="width: 27%">
+<col style="width: 27%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Detection Method</th>
+<th>Approach</th>
+<th>Best For</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Responsibility mapping</td>
+<td>List all responsibilities and their owners</td>
+<td>Comprehensive detection</td>
+</tr>
+<tr class="even">
+<td>Interface comparison</td>
+<td>Compare operation names and signatures</td>
+<td>Fast, surface-level detection</td>
+</tr>
+<tr class="odd">
+<td>Dependency analysis</td>
+<td>Examine shared resources and consumers</td>
+<td>Detecting behavioral overlap</td>
+</tr>
+</tbody>
+</table>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 51%">
+<col style="width: 33%">
+<col style="width: 15%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Resolution Strategy</th>
+<th>When to Use</th>
+<th>Risk</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Merge</td>
+<td>Significant overlap, components not independently useful</td>
+<td>Losing separation of concerns</td>
+</tr>
+<tr class="even">
+<td>Split</td>
+<td>Overlap is a distinct concern</td>
+<td>Creating too many components</td>
+</tr>
+<tr class="odd">
+<td>Delegation</td>
+<td>One component clearly should own the function</td>
+<td>Creating unnecessary indirection</td>
+</tr>
+<tr class="even">
+<td>Redefinition</td>
+<td>Boundaries are unclear but functionality is distinct</td>
+<td>Requires careful communication</td>
+</tr>
+</tbody>
+</table>
+<p>The essential knowledge to remember: overlap creates redundancy and confusion that undermines the purpose of decomposition. Four forms — full, partial, ambiguous, and contradictory — vary in severity. Four causes — historical accumulation, ambiguous ownership, scope creep, and incomplete refactoring — explain why overlap occurs. Three detection methods — responsibility mapping, interface comparison, and dependency analysis — provide systematic coverage. Four resolution strategies — merge, split, delegation, and redefinition — eliminate overlap once detected. The ultimate goal is boundary clarity, where every component’s ownership is unambiguous and no developer needs to guess where a responsibility belongs. A clear boundary answers what each component owns, where its responsibility ends, and how it communicates across the boundary.</p>
 
 
 </section>
